@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file"
+DRIVE_ARCHIVE_SCOPE = "https://www.googleapis.com/auth/drive"
 FOLDER_MIME_TYPE = "application/vnd.google-apps.folder"
 
 

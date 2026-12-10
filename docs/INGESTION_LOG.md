@@ -30,3 +30,11 @@
 - Comprobación de acceso mínimo: el token `drive.file` no puede localizar por nombre la carpeta compartida preexistente `Universidad/Procesamiento Masivo de Datos/Proyecto 2do parcial`; no se creó ni modificó contenido remoto.
 - Implementación: `ingestion/migrate_drive.py` recibe explícitamente `--root-folder-id`, valida esa carpeta, crea la estructura `01 - Datos originales/MSP/Dengue/<año>`, reutiliza archivos por SHA-256 y registra un manifiesto actualizable tras cada PDF.
 - Pendiente bloqueante: obtener el ID de la carpeta raíz y autorizar el acceso de mínimo privilegio que permita utilizarla. No migrar en masa hasta verificar una copia en la ubicación definitiva.
+
+## 2026-12-10 — Validación de carpeta compartida definitiva
+
+- Raíz validada por ID: `Proyecto 2do parcial` (`1Ywx_pQzcz_WvZpdWo1tHqdGp9ZEVGp-Z`).
+- OAuth se renovó con el alcance `drive`, necesario para acceder programáticamente a una carpeta preexistente; el token anterior `drive.file` se conservó solo como respaldo local ignorado por Git.
+- Prueba definitiva: `2020_SE37.pdf` se reutilizó y movió, sin duplicarse, a `01 - Datos originales/MSP/Dengue/2020/`.
+- Verificación posterior: tamaño y SHA-256 coincidentes; descarga desde la ubicación definitiva y extracción idéntica a la local (24 registros).
+- Pendiente: lanzar la migración idempotente de los 331 PDF y registrar los resultados por archivo.

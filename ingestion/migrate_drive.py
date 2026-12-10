@@ -16,9 +16,9 @@ from pathlib import Path
 import pandas as pd
 
 try:  # Permite ejecutarlo como módulo o como script desde la raíz del repositorio.
-    from ingestion.drive_client import GoogleDriveClient, create_drive_service, sha256_file
+    from ingestion.drive_client import DRIVE_ARCHIVE_SCOPE, GoogleDriveClient, create_drive_service, sha256_file
 except ModuleNotFoundError:
-    from drive_client import GoogleDriveClient, create_drive_service, sha256_file
+    from drive_client import DRIVE_ARCHIVE_SCOPE, GoogleDriveClient, create_drive_service, sha256_file
 
 RAW_DENGUE = Path("data/raw/dengue")
 DOWNLOAD_REPORT = Path("data/extracted/reporte_descargas.csv")
@@ -43,7 +43,7 @@ def load_manifest(path: Path) -> dict[str, dict[str, str]]:
 def write_manifest(path: Path, records: dict[str, dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as target:
-        writer = csv.DictWriter(target, fieldnames=MIGRATION_COLUMNS)
+        writer = csv.DictWriter(target, fieldnames=MIGRATION_COLUMNS, lineterminator="\n")
         writer.writeheader()
         for checksum in sorted(records):
             writer.writerow({column: records[checksum].get(column, "") for column in MIGRATION_COLUMNS})
@@ -75,15 +75,20 @@ def record_for(
     }
 
 
-def migrate(root_id: str, limit: int | None = None) -> tuple[int, int]:
+def migrate(root_id: str, limit: int | None = None, only: str | None = None) -> tuple[int, int]:
     service = create_drive_service(
-        Path("secrets/credentials.json"), Path("secrets/token.json"), allow_interactive_oauth=False,
+        Path("secrets/credentials.json"), Path("secrets/token.json"),
+        scopes=(DRIVE_ARCHIVE_SCOPE,), allow_interactive_oauth=False,
     )
     client = GoogleDriveClient(service)
     root = client.folder(root_id)
     print(f"Raíz validada: {root['name']} ({root['id']})")
     urls, manifest = source_urls(), load_manifest(MANIFEST)
     paths = sorted(RAW_DENGUE.glob("*.pdf"))
+    if only is not None:
+        paths = [path for path in paths if path.name == only]
+        if not paths:
+            raise FileNotFoundError(f"No se encontró el PDF solicitado: {only}")
     if limit is not None:
         paths = paths[:limit]
     completed = failed = 0
@@ -122,8 +127,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root-folder-id", required=True, help="ID de la carpeta compartida existente en Drive")
     parser.add_argument("--limit", type=int, help="Límite de PDFs; úselo para una prueba controlada")
+    parser.add_argument("--only", help="Migra un PDF canónico concreto; útil para la prueba inicial")
     args = parser.parse_args()
-    completed, failed = migrate(args.root_folder_id, args.limit)
+    completed, failed = migrate(args.root_folder_id, args.limit, args.only)
     print(f"Migración terminada: {completed} correctos, {failed} errores")
     if failed:
         raise SystemExit(1)

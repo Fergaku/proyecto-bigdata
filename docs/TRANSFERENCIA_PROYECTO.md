@@ -113,6 +113,8 @@ La autorización OAuth y una prueba real se completaron el 10 de diciembre: `202
 
 Drive se limita al archivo documental auxiliar; HDFS será el almacenamiento principal del pipeline. La carpeta compartida definitiva debe suministrarse por ID a `ingestion/migrate_drive.py`; la exploración por nombre no es posible con el alcance OAuth mínimo `drive.file`. El migrador crea `01 - Datos originales/MSP/Dengue/<año>`, reutiliza una copia por SHA-256 en vez de duplicarla, valida tamaño y hash, y actualiza el manifiesto después de cada archivo. Los PDF locales y CSV procesados se conservan para ejecución offline.
 
+La carpeta compartida definitiva fue validada por ID y la prueba se completó en `01 - Datos originales/MSP/Dengue/2020/`: la gaceta `2020_SE37.pdf` se movió desde la zona temporal de pruebas sin duplicarla, se descargó y volvió a extraer con resultados idénticos. La automatización usa el alcance `drive` exclusivamente porque `drive.file` no puede acceder a una carpeta existente por API; el código opera solo bajo el ID raíz configurado.
+
 ## Propuesta técnica pendiente
 
 1. Crear un cliente Python reutilizable de Google Drive con configuración por variables de entorno, autenticación OAuth local, subida resumible, SHA-256, metadatos y manejo de reintentos. Antes, registrar en el log el proyecto/carpeta de Drive y pedir autorización del usuario para Google Cloud/OAuth.
