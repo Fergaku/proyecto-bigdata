@@ -8,3 +8,14 @@ __pycache__/
 
 # Datos originales descargados
 data/raw/
+
+# Credenciales y tokens locales (Google Drive / OAuth y otros servicios)
+.env
+.env.*
+!.env.example
+credentials*.json
+client_secret*.json
+token*.json
+secrets/
+*.pem
+*.key
