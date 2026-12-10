@@ -1,0 +1,52 @@
+anio,semana,archivo,estado,registros,casos_semanales,error
+2024,1,2024_SE01.pdf,error,0,,"Cobertura provincial incompleta: faltan Bolívar, Carchi, Chimborazo, Galápagos, Imbabura, Loja, Morona Santiago, Santa Elena, Tungurahua, Zamora Chinchipe"
+2024,2,2024_SE02.pdf,error,0,,"Cobertura provincial incompleta: faltan Bolívar, Carchi, Chimborazo, Galápagos, Tungurahua"
+2024,3,2024_SE03.pdf,error,0,,"Cobertura provincial incompleta: faltan Carchi, Chimborazo, Galápagos, Tungurahua"
+2024,4,2024_SE04.pdf,error,0,,"Cobertura provincial incompleta: faltan Galápagos, Tungurahua"
+2024,5,2024_SE05.pdf,error,0,,"Cobertura provincial incompleta: faltan Galápagos, Tungurahua"
+2024,6,2024_SE06.pdf,error,0,,Cobertura provincial incompleta: faltan Tungurahua
+2024,7,2024_SE07.pdf,error,0,,Cobertura provincial incompleta: faltan Tungurahua
+2024,8,2024_SE08.pdf,error,0,,Cobertura provincial incompleta: faltan Tungurahua
+2024,9,2024_SE09.pdf,error,0,,Cobertura provincial incompleta: faltan Tungurahua
+2024,10,2024_SE10.pdf,validado,24,982,
+2024,11,2024_SE11.pdf,validado,24,984,
+2024,12,2024_SE12.pdf,validado,24,984,
+2024,13,2024_SE13.pdf,validado,24,984,
+2024,15,2024_SE15.pdf,validado,24,980,
+2024,16,2024_SE16.pdf,validado,24,984,
+2024,17,2024_SE17.pdf,validado,24,984,
+2024,18,2024_SE18.pdf,validado,24,986,
+2024,19,2024_SE19.pdf,validado,24,985,
+2024,20,2024_SE20.pdf,validado,24,1684,
+2024,21,2024_SE21.pdf,validado,24,1624,
+2024,22,2024_SE22.pdf,validado,24,990,
+2024,23,2024_SE23.pdf,validado,24,990,
+2024,24,2024_SE24.pdf,validado,24,990,
+2024,25,2024_SE25.pdf,validado,24,991,
+2024,26,2024_SE26.pdf,validado,24,991,
+2024,27,2024_SE27.pdf,validado,24,991,
+2024,28,2024_SE28.pdf,validado,24,991,
+2024,29,2024_SE29.pdf,validado,24,977,
+2024,30,2024_SE30.pdf,validado,24,1097,
+2024,31,2024_SE31.pdf,validado,24,1141,
+2024,32,2024_SE32.pdf,validado,24,1156,
+2024,33,2024_SE33.pdf,validado,24,1156,
+2024,34,2024_SE34.pdf,validado,24,593,
+2024,35,2024_SE35.pdf,validado,24,568,
+2024,36,2024_SE36.pdf,validado,24,497,
+2024,37,2024_SE37.pdf,validado,24,491,
+2024,38,2024_SE38.pdf,validado,24,567,
+2024,39,2024_SE39.pdf,validado,24,452,
+2024,40,2024_SE40.pdf,validado,24,522,
+2024,41,2024_SE41.pdf,validado,24,525,
+2024,42,2024_SE42.pdf,validado,24,504,
+2024,43,2024_SE43.pdf,validado,24,556,
+2024,44,2024_SE44.pdf,validado,24,475,
+2024,45,2024_SE45.pdf,validado,24,521,
+2024,46,2024_SE46.pdf,validado,24,531,
+2024,47,2024_SE47.pdf,validado,24,640,
+2024,48,2024_SE48.pdf,validado,24,615,
+2024,49,2024_SE49.pdf,validado,24,685,
+2024,50,2024_SE50.pdf,validado,24,655,
+2024,51,2024_SE51.pdf,validado,24,696,
+2024,52,2024_SE52.pdf,validado,24,637,

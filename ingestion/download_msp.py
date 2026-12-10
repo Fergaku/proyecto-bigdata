@@ -12,8 +12,8 @@ BASE_URL = "https://www.salud.gob.ec"
 CARPETA_RAW = Path("data/raw/dengue") #carpeta donde se descargarán los archivos
 CARPETA_SALIDA = Path("data/extracted")
 
-# Empezaremos probando únicamente con 2024
-ANIOS = [2024]
+# El proceso es incremental: no vuelve a descargar PDFs válidos ya guardados.
+ANIOS = list(range(2020, 2027))
 
 session = requests.Session()
 session.headers.update({
@@ -52,16 +52,15 @@ def obtener_enlaces(anio):
                 " ", strip=True
             )
 
-        # Evitar documentos de fiebre amarilla
-        if re.search(r"fiebre\s*amarilla", texto, re.I):
+        # Excluir documentos que no son la gaceta de vectores/dengue.
+        contexto = f"{texto} {ruta_url}"
+        if re.search(r"fiebre\s*amarilla|zoon[oó]tic|leptosp", contexto, re.I):
             continue
 
         # Identificar la semana epidemiológica
         patron = r"\bSE[\s_\-–—]*(\d{1,2})\b"
 
-        coincidencia = re.search(
-            patron, texto, re.IGNORECASE
-        )
+        coincidencia = re.search(patron, texto, re.IGNORECASE)
 
         if not coincidencia:
             coincidencia = re.search(

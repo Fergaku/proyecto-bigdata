@@ -1,0 +1,45 @@
+anio,semana,provincia,enfermedad,casos,fuente
+2024,4,Santo Domingo de los Tsáchilas,dengue,178,2024_SE04.pdf
+2024,4,Manabí,dengue,106,2024_SE04.pdf
+2024,4,Los Ríos,dengue,104,2024_SE04.pdf
+2024,4,Morona Santiago,dengue,67,2024_SE04.pdf
+2024,4,Guayas,dengue,50,2024_SE04.pdf
+2024,4,Napo,dengue,48,2024_SE04.pdf
+2024,4,Sucumbíos,dengue,43,2024_SE04.pdf
+2024,4,Pastaza,dengue,31,2024_SE04.pdf
+2024,4,Esmeraldas,dengue,27,2024_SE04.pdf
+2024,4,El Oro,dengue,26,2024_SE04.pdf
+2024,4,Cañar,dengue,24,2024_SE04.pdf
+2024,4,Zamora Chinchipe,dengue,23,2024_SE04.pdf
+2024,4,Orellana,dengue,12,2024_SE04.pdf
+2024,4,Cotopaxi,dengue,10,2024_SE04.pdf
+2024,4,Loja,dengue,5,2024_SE04.pdf
+2024,4,Pichincha,dengue,4,2024_SE04.pdf
+2024,4,Santa Elena,dengue,2,2024_SE04.pdf
+2024,4,Bolívar,dengue,2,2024_SE04.pdf
+2024,4,Imbabura,dengue,1,2024_SE04.pdf
+2024,4,Chimborazo,dengue,1,2024_SE04.pdf
+2024,4,Carchi,dengue,1,2024_SE04.pdf
+2024,4,Azuay,dengue,1,2024_SE04.pdf
+2024,5,Santo Domingo de los Tsáchilas,dengue,184,2024_SE05.pdf
+2024,5,Manabí,dengue,126,2024_SE05.pdf
+2024,5,Los Ríos,dengue,116,2024_SE05.pdf
+2024,5,Napo,dengue,58,2024_SE05.pdf
+2024,5,Esmeraldas,dengue,33,2024_SE05.pdf
+2024,5,Morona Santiago,dengue,67,2024_SE05.pdf
+2024,5,Guayas,dengue,54,2024_SE05.pdf
+2024,5,Cañar,dengue,46,2024_SE05.pdf
+2024,5,Sucumbíos,dengue,48,2024_SE05.pdf
+2024,5,El Oro,dengue,27,2024_SE05.pdf
+2024,5,Pichincha,dengue,4,2024_SE05.pdf
+2024,5,Zamora Chinchipe,dengue,25,2024_SE05.pdf
+2024,5,Orellana,dengue,12,2024_SE05.pdf
+2024,5,Pastaza,dengue,39,2024_SE05.pdf
+2024,5,Cotopaxi,dengue,11,2024_SE05.pdf
+2024,5,Santa Elena,dengue,2,2024_SE05.pdf
+2024,5,Loja,dengue,6,2024_SE05.pdf
+2024,5,Azuay,dengue,1,2024_SE05.pdf
+2024,5,Bolívar,dengue,2,2024_SE05.pdf
+2024,5,Imbabura,dengue,1,2024_SE05.pdf
+2024,5,Chimborazo,dengue,1,2024_SE05.pdf
+2024,5,Carchi,dengue,1,2024_SE05.pdf

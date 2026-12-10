@@ -1,36 +1,184 @@
-archivo,error
-2024_SE01.pdf,Semana del encabezado incorrecta
-2024_SE02.pdf,Tabla incompleta o no encontrada
-2024_SE03.pdf,Tabla incompleta o no encontrada
-2024_SE04.pdf,Se esperaban 24 provincias distintas
-2024_SE05.pdf,Se esperaban 24 provincias distintas
-2024_SE06.pdf,Se esperaban 24 provincias distintas
-2024_SE07.pdf,Se esperaban 24 provincias distintas
-2024_SE08.pdf,Se esperaban 24 provincias distintas
-2024_SE09.pdf,Se esperaban 24 provincias distintas
-2024_SE20.pdf,Tabla incompleta o no encontrada
-2024_SE21.pdf,Tabla incompleta o no encontrada
-2024_SE29.pdf,Tabla incompleta o no encontrada
-2024_SE30.pdf,Tabla incompleta o no encontrada
-2024_SE31.pdf,Tabla incompleta o no encontrada
-2024_SE32.pdf,Tabla incompleta o no encontrada
-2024_SE33.pdf,Tabla incompleta o no encontrada
-2024_SE34.pdf,Tabla incompleta o no encontrada
-2024_SE35.pdf,Tabla incompleta o no encontrada
-2024_SE36.pdf,Tabla incompleta o no encontrada
-2024_SE37.pdf,Tabla incompleta o no encontrada
-2024_SE38.pdf,Tabla incompleta o no encontrada
-2024_SE39.pdf,Tabla incompleta o no encontrada
-2024_SE40.pdf,Tabla incompleta o no encontrada
-2024_SE41.pdf,Tabla incompleta o no encontrada
-2024_SE42.pdf,Tabla incompleta o no encontrada
-2024_SE43.pdf,Tabla incompleta o no encontrada
-2024_SE44.pdf,Tabla incompleta o no encontrada
-2024_SE45.pdf,Tabla incompleta o no encontrada
-2024_SE46.pdf,Tabla incompleta o no encontrada
-2024_SE47.pdf,Tabla incompleta o no encontrada
-2024_SE48.pdf,Tabla incompleta o no encontrada
-2024_SE49.pdf,Tabla incompleta o no encontrada
-2024_SE50.pdf,Tabla incompleta o no encontrada
-2024_SE51.pdf,Tabla incompleta o no encontrada
-2024_SE52.pdf,Tabla incompleta o no encontrada
+anio,semana,archivo,url,patron_error,error
+2020,19,2020_SE19.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/05/VECTORES-_SE_19_2020.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,20,2020_SE20.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/06/ETV-SE20_2020.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,21,2020_SE21.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/06/VECTORES-SE21_2020.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,22,2020_SE22.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/06/ETV-SE-22_2020.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,23,2020_SE23.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/06/ETV-SE-23_2020.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,24,2020_SE24.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/06/ETV-SE-24_2020.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,26,2020_SE26.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/ETV-SE-26.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,27,2020_SE27.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/ETV-SE-27.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,28,2020_SE28.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/Vectoriales-SE28.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,29,2020_SE29.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/VECTORES-SE-29.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M L O O R A S E N L A R L B IO A I S NA
+2020,30,2020_SE30.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/08/Vectores-SE-30.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M L O O R A S E N L A R L B IO A I S NA
+2020,31,2020_SE31.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/08/Vectores-SE-31.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M L O O R A S E N L A R L B IO A I S NA
+2020,32,2020_SE32.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/08/VECTORES-SE-32.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M C O A R Ñ O A N R A S A..
+2020,33,2020_SE33.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/08/Vectores-SE-33.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M C O A R Ñ O A N R A S A..
+2020,34,2020_SE34.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/08/Vectores-SE-34.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M L O O R A S E N L A R L B IO A I S NA
+2020,35,2020_SE35.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/09/Vectores-SE-35.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M C O A R Ñ O A N R A S A..
+2020,36,2020_SE36.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/09/VECTORES-SE-36.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M L O O R A S E N L A R L B IO A I S NA
+2020,38,2020_SE38.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/09/Vectores-SE-38.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2020,39,2020_SE39.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/10/Vectores-SE-39.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: G M U A A N Y A A B S I
+2021,14,2021_SE14.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/04/Vectores-SE-14.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2021,30,2021_SE30.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/08/Gaceta-GeneralVectoriales-SE-30.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: L E O L S O R R I O O S
+2021,31,2021_SE31.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/08/GACETA-VECTORIALES-SE-31.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: E L O L S O R R I O O S
+2021,32,2021_SE32.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/08/Gaceta-General-vectoriales-SE-32.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M O R O N A GS AAL AN P TA GI AOS G O
+2021,33,2021_SE33.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/09/GACETA-GENERAL-VECTORIALES-SEM-33.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M O R O N A GS AAL AN P TA GI AOS G O
+2021,34,2021_SE34.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/09/Gaceta-General-de-vectoriales-SE-34.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M O R O N A GS AAL AN P TA GI AOS G O
+2021,36,2021_SE36.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/09/Gaceta-General-Vectoriales-SE-36.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M O R O N A GS AAL AN P TA GI AOS G O
+2021,37,2021_SE37.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/10/Gaceta-General-Vectoriales-SE-37.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M O R O N A GS AAL AN P TA GI AOS G O
+2021,38,2021_SE38.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/10/GACETA-GENERAL-VECTORIALES-SEM-38.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA P AGOSZ A M O R A CHINCHIPE
+2021,39,2021_SE39.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/10/Gaceta-General-Vectoriales-SE-39.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 3 AGOS L O S R IO S
+2021,40,2021_SE40.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/10/Gaceta-General-de-vectoriales-SE-40.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,41,2021_SE41.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/11/GACETA-GENERAL-VECTORIALES-SE-41.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA P AGOSL O S R IO S
+2021,42,2021_SE42.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/11/Gaceta-General-Vectoriales-SE-42.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA P AGOSL O S R IO S
+2021,43,2021_SE43.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/11/Gaceta-General-Vectoriales-SE-43.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,44,2021_SE44.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/11/Gaceta-General-Vectoriales-SE-44.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,45,2021_SE45.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/12/Gaceta-General-vectoriales-SE-45.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,46,2021_SE46.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/12/GACETA-GENERAL-VECTORIALES-SE-46.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,47,2021_SE47.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/12/GACETA-DENGUE-SEMANA-47.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,48,2021_SE48.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/12/GACETA-GENERAL-VECTORIALES-SEM-48.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,49,2021_SE49.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/12/GACETA-GENERAL-VECTORIALES-SEM-49.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,50,2021_SE50.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/12/GACETA-GENERAL-VECTORIALES-SE-50.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS L O S R IO S
+2021,51,2021_SE51.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/01/GACETA-GENERAL-VECTORIALES-SE-51.pdf,nombre_y_encabezado_inconsistentes,Semana inconsistente: archivo SE 51; encabezado SE 50
+2021,52,2021_SE52.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/01/GACETA-GENERAL-VECTORIALES-SE-52.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA 8 P 5 AGOS E L O R O
+2022,1,2022_SE01.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/GACETA-GENERAL-VECTORIALES-SE-01.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M O R O N A G SALA AN P ATGIAOSGO
+2022,2,2022_SE02.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gacetas-Vectores-SE-02.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2022,3,2022_SE03.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gacetas-vectores-SE-03.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M O R A E N L A L B A I N A
+2022,4,2022_SE04.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/METAXENICAS-SE-4.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M M A O N R O A B N I A SANTIAGO
+2022,5,2022_SE05.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/VECTORES-SE-5.pdf,celda_incompleta,Fila incompleta para Galápagos
+2022,6,2022_SE06.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/GACETAS-VECTORIALES-SE-6.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: M O M R O A E N R L O A L B A N I N A A SANTIAGO
+2022,7,2022_SE07.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/03/METAXENICAS-SE-7.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSZ A M O R A C HI N C H I P E
+2022,8,2022_SE08.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/03/GACETAS-VECTORIALES-SE-81.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSZ A M O R A C HI N C H I P E
+2022,9,2022_SE09.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/03/GACETAS-VECTORIALES-SE-9.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSZ A M O R A C HI N C H I P E
+2022,10,2022_SE10.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/03/GACETAS-VECTORIALES-SE-102.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSZ A M O R A C HI N C H I P E
+2022,11,2022_SE11.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/03/GACETAS-VECTORIALES-SE-11.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSZ A M O R A C HI N C H I P E
+2022,12,2022_SE12.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/04/GACETAS-VECTORIALES-SE-12.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSZ A M O R A C HI N C H I P E
+2022,13,2022_SE13.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/04/GACETAS-VECTORIALES-SE-131.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOS Z A M O R A C H I N C H I P E
+2022,16,2022_SE16.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/05/GACETAS-VECTORIALES-SE-16.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSZ A M O RA CHINCHIPE
+2022,17,2022_SE17.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/05/GACETAS-VECTORIALES-SE-17.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSZ A M O R A CHINCHIPE
+2022,18,2022_SE18.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/05/GACETAS-VECTORIALES-SE-18.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSO R EL L A N A
+2022,19,2022_SE19.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/05/GACETAS-VECTORIALES-SE-19.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSO R EL L A N A
+2022,20,2022_SE20.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/06/GACETAS-VECTORIALES-SE-20.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALAP AGOSO R EL L A N A
+2022,21,2022_SE21.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/06/GACETAS-VECTORIALES-SE-21.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: GALA P AGOSO R EL L A N A
+2022,38,2022_SE38.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/11/Gaceta-SE-38.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: P AGOS ESMERALDAS
+2022,40,2022_SE40.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/11/Gaceta-SE-40.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,1,2023_SE01.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-1_2023.pdf,celda_incompleta,Fila incompleta para Santo Domingo de los Tsáchilas
+2023,2,2023_SE02.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-2_2023.pdf,celda_incompleta,Fila incompleta para Santo Domingo de los Tsáchilas
+2023,3,2023_SE03.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-3_2023.pdf,celda_incompleta,Fila incompleta para Santo Domingo de los Tsáchilas
+2023,4,2023_SE04.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,5,2023_SE05.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,6,2023_SE06.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-6.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,7,2023_SE07.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-7.pdf,texto_superpuesto_o_nombre_truncado,Número no reconocible: 'TS.. 3 2 107 6 9 1 9'
+2023,8,2023_SE08.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-8.pdf,texto_superpuesto_o_nombre_truncado,Número no reconocible: 'TS.. 4 4 126 1 1 0 4'
+2023,9,2023_SE09.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-VECTORES-SE-9.pdf,texto_superpuesto_o_nombre_truncado,Número no reconocible: 'TS.. 4 1 6 5 8 1'
+2023,10,2023_SE10.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-VECTORES-SE-10.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,11,2023_SE11.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-11.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,12,2023_SE12.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-12_2023.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,13,2023_SE13.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-13_2023.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,14,2023_SE14.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-14_2023.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,15,2023_SE15.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/07/Gaceta-SE-15_2023.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,16,2023_SE16.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/08/Gaceta-SE-16_2023.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,17,2023_SE17.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-Vectoriales-SE-17.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,18,2023_SE18.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-18.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,19,2023_SE19.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-19.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,20,2023_SE20.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-20.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,25,2023_SE25.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-25.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,27,2023_SE27.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-27.pdf,nombre_y_encabezado_inconsistentes,Semana inconsistente: archivo SE 27; encabezado SE 26
+2023,43,2023_SE43.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-43.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,44,2023_SE44.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-44.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,45,2023_SE45.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-45.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,46,2023_SE46.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-46.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: ZONA NO DELIMIT..
+2023,47,2023_SE47.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/12/Gaceta-de-Vectoriales-SE-47.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,48,2023_SE48.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/12/Gaceta-de-Vectoriales-SE-48.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,49,2023_SE49.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/12/Gaceta-de-Vectoriales-SE-49.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2023,50,2023_SE50.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/12/Gaceta-de-Vectoriales-SE-50.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: ZONA NO DELIMIT..
+2023,51,2023_SE51.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/Gaceta-de-Vectoriales-SE-51.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: ZONA NO DELIMIT..
+2023,52,2023_SE52.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/Gaceta-de-Vectoriales-SE-52.pdf,texto_superpuesto_o_nombre_truncado,Provincia no reconocida: ZONA NO DELIMIT..
+2024,1,2024_SE01.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/GACETA-ENF-VECTORIALES-SE-1-2024.pdf,total_provincial_no_cuadra,Suma provincial 430 != total MSP 475
+2025,1,2025_SE01.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/01/Eventos-Vectores-DNVE-SE-01.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,2,2025_SE02.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/01/Eventos-Vectores-DNVE-SE-02.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,3,2025_SE03.pdf,http://salud.gob.ec/wp-content/uploads/2025/01/Eventos-VECTORIALES_-DNVE-SE-03.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,4,2025_SE04.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/01/Eventos-Vectoriales-DNVE-SE-04.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,13,2025_SE13.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/04/Eventos-vectoriales-DNVE-SE-13.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,15,2025_SE15.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/04/Eventos-VECTORES-DNVE-SE-15.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,17,2025_SE17.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/05/Vectores-DNVE-SE-17.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,21,2025_SE21.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/05/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-21.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,22,2025_SE22.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Vectoriales-_SE-22_4_6_26.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,23,2025_SE23.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-23.pdf,total_provincial_no_cuadra,Totales incorrectos en Napo
+2025,24,2025_SE24.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-24.pdf,total_provincial_no_cuadra,Totales incorrectos en Napo
+2025,26,2025_SE26.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-26.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,27,2025_SE27.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-27.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,28,2025_SE28.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-28.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,29,2025_SE29.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-29.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,30,2025_SE30.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-30.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,31,2025_SE31.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/08/Eventos-Vectoriales_CT_-DNVE-SE-31.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,32,2025_SE32.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/08/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-32.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,33,2025_SE33.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/08/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-33-1.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,34,2025_SE34.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/08/Eventos-Vectoriales_CT_-DNVE-SE-34.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,35,2025_SE35.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/09/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-35.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,36,2025_SE36.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/09/Eventos-Vectoriales_CT_-DNVE-SE-36_.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,37,2025_SE37.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/09/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-37.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,38,2025_SE38.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/09/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-38.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,39,2025_SE39.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-39.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,40,2025_SE40.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-40-1.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,41,2025_SE41.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-41.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,42,2025_SE42.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-42.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,43,2025_SE43.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-43.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,44,2025_SE44.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/11/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-44-1.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,45,2025_SE45.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/11/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-45.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,46,2025_SE46.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/11/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-46.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,47,2025_SE47.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/11/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-47.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,48,2025_SE48.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-48.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,49,2025_SE49.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-49.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,50,2025_SE50.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-50.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,51,2025_SE51.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-51.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,52,2025_SE52.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-52.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2025,53,2025_SE53.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-53.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,1,2026_SE01.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Gaceta_-ETV_-2026-_SE01.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,2,2026_SE02.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Gaceta_-ETV_-2026-_SE02.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,3,2026_SE03.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Gaceta_-ETV_-2026-_SE03.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,4,2026_SE04.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/02/ETV_2026_SE-_04.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,5,2026_SE05.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/02/ETV_Gaceta_05.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,6,2026_SE06.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/02/ETV_Gaceta_06-2.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,7,2026_SE07.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/02/17.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,8,2026_SE08.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/03/ETV_Gaceta_08.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,9,2026_SE09.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/03/ETV_Gaceta_09.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,10,2026_SE10.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/04/ETV_Gaceta_10.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,11,2026_SE11.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/04/ETV_Gaceta_11__.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,12,2026_SE12.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/04/ETV_Gaceta_12__.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,13,2026_SE13.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/04/ETV_Gaceta_13___.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,14,2026_SE14.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/04/ETV_Gaceta_14___.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,15,2026_SE15.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/04/ETV_Gaceta_15_.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,16,2026_SE16.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/05/ETV_Gaceta_16_01.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,17,2026_SE17.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/05/ETV_Gaceta_17.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,18,2026_SE18.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/05/ETV_Gaceta_18.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,19,2026_SE19.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/05/ETV_Gaceta_19.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,20,2026_SE20.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/05/ETV_Gaceta_20_.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,21,2026_SE21.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/06/ETV_Gaceta_21.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,22,2026_SE22.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/06/ETV_Gaceta_22.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,23,2026_SE23.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/06/ETV_Gaceta_23.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,24,2026_SE24.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/06/ETV_Gaceta_24.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,25,2026_SE25.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/07/ETV_Gaceta_25.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,26,2026_SE26.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/07/ETV_Gaceta_26.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,27,2026_SE27.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/07/ETV_Gaceta_27.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,28,2026_SE28.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/07/ETV_Gaceta_SE_28.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,29,2026_SE29.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/07/ETV_Gaceta_SE-29.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,30,2026_SE30.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/08/ETV_Gaceta_30.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,31,2026_SE31.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/08/ETV_Gaceta_31.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,32,2026_SE32.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/08/ETV_Gaceta_32.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,33,2026_SE33.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/08/ETV_Gaceta_33.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,34,2026_SE34.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/09/ETV_Gaceta_34_.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,35,2026_SE35.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/09/ETV_Gaceta_35.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,36,2026_SE36.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/09/ETV_Gaceta_36.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,37,2026_SE37.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/09/ETV_Gaceta_37.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,38,2026_SE38.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/10/ETV_Gaceta_38.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,39,2026_SE39.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/10/ETV_Gaceta_39.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,40,2026_SE40.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/10/ETV_Gaceta_39-1.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,41,2026_SE41.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/10/ETV_Gaceta_41.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,42,2026_SE42.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/10/ETV_Gaceta_42.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,43,2026_SE43.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/11/ETV_Gaceta_43.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,44,2026_SE44.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/11/ETV_Gaceta_44.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,45,2026_SE45.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/11/ETV_Gaceta_45.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,46,2026_SE46.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/11/ETV_Gaceta_46_.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,47,2026_SE47.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/12/ETV_Gaceta_47.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue
+2026,48,2026_SE48.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/12/ETV_Gaceta_48.pdf,formato_sin_encabezado_reconocido,No se encontró tabla provincial de dengue

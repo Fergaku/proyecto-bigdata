@@ -1,0 +1,3553 @@
+anio,semana,codigo_provincia,provincia,archivo,estado
+2020,37,01,Azuay,2020_SE37.pdf,observada
+2020,37,02,Bolívar,2020_SE37.pdf,observada
+2020,37,03,Cañar,2020_SE37.pdf,observada
+2020,37,04,Carchi,2020_SE37.pdf,observada
+2020,37,05,Cotopaxi,2020_SE37.pdf,observada
+2020,37,06,Chimborazo,2020_SE37.pdf,observada
+2020,37,07,El Oro,2020_SE37.pdf,observada
+2020,37,08,Esmeraldas,2020_SE37.pdf,observada
+2020,37,09,Guayas,2020_SE37.pdf,observada
+2020,37,10,Imbabura,2020_SE37.pdf,observada
+2020,37,11,Loja,2020_SE37.pdf,observada
+2020,37,12,Los Ríos,2020_SE37.pdf,observada
+2020,37,13,Manabí,2020_SE37.pdf,observada
+2020,37,14,Morona Santiago,2020_SE37.pdf,observada
+2020,37,15,Napo,2020_SE37.pdf,observada
+2020,37,16,Pastaza,2020_SE37.pdf,observada
+2020,37,17,Pichincha,2020_SE37.pdf,observada
+2020,37,18,Tungurahua,2020_SE37.pdf,observada
+2020,37,19,Zamora Chinchipe,2020_SE37.pdf,observada
+2020,37,20,Galápagos,2020_SE37.pdf,observada
+2020,37,21,Sucumbíos,2020_SE37.pdf,observada
+2020,37,22,Orellana,2020_SE37.pdf,observada
+2020,37,23,Santo Domingo de los Tsáchilas,2020_SE37.pdf,observada
+2020,37,24,Santa Elena,2020_SE37.pdf,observada
+2020,40,01,Azuay,2020_SE40.pdf,observada
+2020,40,02,Bolívar,2020_SE40.pdf,observada
+2020,40,03,Cañar,2020_SE40.pdf,observada
+2020,40,04,Carchi,2020_SE40.pdf,observada
+2020,40,05,Cotopaxi,2020_SE40.pdf,observada
+2020,40,06,Chimborazo,2020_SE40.pdf,observada
+2020,40,07,El Oro,2020_SE40.pdf,observada
+2020,40,08,Esmeraldas,2020_SE40.pdf,observada
+2020,40,09,Guayas,2020_SE40.pdf,observada
+2020,40,10,Imbabura,2020_SE40.pdf,observada
+2020,40,11,Loja,2020_SE40.pdf,observada
+2020,40,12,Los Ríos,2020_SE40.pdf,observada
+2020,40,13,Manabí,2020_SE40.pdf,observada
+2020,40,14,Morona Santiago,2020_SE40.pdf,observada
+2020,40,15,Napo,2020_SE40.pdf,observada
+2020,40,16,Pastaza,2020_SE40.pdf,observada
+2020,40,17,Pichincha,2020_SE40.pdf,observada
+2020,40,18,Tungurahua,2020_SE40.pdf,ausente_en_pdf
+2020,40,19,Zamora Chinchipe,2020_SE40.pdf,observada
+2020,40,20,Galápagos,2020_SE40.pdf,observada
+2020,40,21,Sucumbíos,2020_SE40.pdf,observada
+2020,40,22,Orellana,2020_SE40.pdf,observada
+2020,40,23,Santo Domingo de los Tsáchilas,2020_SE40.pdf,observada
+2020,40,24,Santa Elena,2020_SE40.pdf,observada
+2020,41,01,Azuay,2020_SE41.pdf,observada
+2020,41,02,Bolívar,2020_SE41.pdf,observada
+2020,41,03,Cañar,2020_SE41.pdf,observada
+2020,41,04,Carchi,2020_SE41.pdf,observada
+2020,41,05,Cotopaxi,2020_SE41.pdf,observada
+2020,41,06,Chimborazo,2020_SE41.pdf,observada
+2020,41,07,El Oro,2020_SE41.pdf,observada
+2020,41,08,Esmeraldas,2020_SE41.pdf,observada
+2020,41,09,Guayas,2020_SE41.pdf,observada
+2020,41,10,Imbabura,2020_SE41.pdf,observada
+2020,41,11,Loja,2020_SE41.pdf,observada
+2020,41,12,Los Ríos,2020_SE41.pdf,observada
+2020,41,13,Manabí,2020_SE41.pdf,observada
+2020,41,14,Morona Santiago,2020_SE41.pdf,observada
+2020,41,15,Napo,2020_SE41.pdf,observada
+2020,41,16,Pastaza,2020_SE41.pdf,observada
+2020,41,17,Pichincha,2020_SE41.pdf,observada
+2020,41,18,Tungurahua,2020_SE41.pdf,ausente_en_pdf
+2020,41,19,Zamora Chinchipe,2020_SE41.pdf,observada
+2020,41,20,Galápagos,2020_SE41.pdf,observada
+2020,41,21,Sucumbíos,2020_SE41.pdf,observada
+2020,41,22,Orellana,2020_SE41.pdf,observada
+2020,41,23,Santo Domingo de los Tsáchilas,2020_SE41.pdf,observada
+2020,41,24,Santa Elena,2020_SE41.pdf,observada
+2020,42,01,Azuay,2020_SE42.pdf,observada
+2020,42,02,Bolívar,2020_SE42.pdf,observada
+2020,42,03,Cañar,2020_SE42.pdf,observada
+2020,42,04,Carchi,2020_SE42.pdf,observada
+2020,42,05,Cotopaxi,2020_SE42.pdf,observada
+2020,42,06,Chimborazo,2020_SE42.pdf,observada
+2020,42,07,El Oro,2020_SE42.pdf,observada
+2020,42,08,Esmeraldas,2020_SE42.pdf,observada
+2020,42,09,Guayas,2020_SE42.pdf,observada
+2020,42,10,Imbabura,2020_SE42.pdf,observada
+2020,42,11,Loja,2020_SE42.pdf,observada
+2020,42,12,Los Ríos,2020_SE42.pdf,observada
+2020,42,13,Manabí,2020_SE42.pdf,observada
+2020,42,14,Morona Santiago,2020_SE42.pdf,observada
+2020,42,15,Napo,2020_SE42.pdf,observada
+2020,42,16,Pastaza,2020_SE42.pdf,observada
+2020,42,17,Pichincha,2020_SE42.pdf,observada
+2020,42,18,Tungurahua,2020_SE42.pdf,observada
+2020,42,19,Zamora Chinchipe,2020_SE42.pdf,observada
+2020,42,20,Galápagos,2020_SE42.pdf,observada
+2020,42,21,Sucumbíos,2020_SE42.pdf,observada
+2020,42,22,Orellana,2020_SE42.pdf,observada
+2020,42,23,Santo Domingo de los Tsáchilas,2020_SE42.pdf,observada
+2020,42,24,Santa Elena,2020_SE42.pdf,observada
+2020,43,01,Azuay,2020_SE43.pdf,observada
+2020,43,02,Bolívar,2020_SE43.pdf,observada
+2020,43,03,Cañar,2020_SE43.pdf,observada
+2020,43,04,Carchi,2020_SE43.pdf,observada
+2020,43,05,Cotopaxi,2020_SE43.pdf,observada
+2020,43,06,Chimborazo,2020_SE43.pdf,observada
+2020,43,07,El Oro,2020_SE43.pdf,observada
+2020,43,08,Esmeraldas,2020_SE43.pdf,observada
+2020,43,09,Guayas,2020_SE43.pdf,observada
+2020,43,10,Imbabura,2020_SE43.pdf,observada
+2020,43,11,Loja,2020_SE43.pdf,observada
+2020,43,12,Los Ríos,2020_SE43.pdf,observada
+2020,43,13,Manabí,2020_SE43.pdf,observada
+2020,43,14,Morona Santiago,2020_SE43.pdf,observada
+2020,43,15,Napo,2020_SE43.pdf,observada
+2020,43,16,Pastaza,2020_SE43.pdf,observada
+2020,43,17,Pichincha,2020_SE43.pdf,observada
+2020,43,18,Tungurahua,2020_SE43.pdf,observada
+2020,43,19,Zamora Chinchipe,2020_SE43.pdf,observada
+2020,43,20,Galápagos,2020_SE43.pdf,observada
+2020,43,21,Sucumbíos,2020_SE43.pdf,observada
+2020,43,22,Orellana,2020_SE43.pdf,observada
+2020,43,23,Santo Domingo de los Tsáchilas,2020_SE43.pdf,observada
+2020,43,24,Santa Elena,2020_SE43.pdf,observada
+2020,44,01,Azuay,2020_SE44.pdf,observada
+2020,44,02,Bolívar,2020_SE44.pdf,observada
+2020,44,03,Cañar,2020_SE44.pdf,observada
+2020,44,04,Carchi,2020_SE44.pdf,observada
+2020,44,05,Cotopaxi,2020_SE44.pdf,observada
+2020,44,06,Chimborazo,2020_SE44.pdf,observada
+2020,44,07,El Oro,2020_SE44.pdf,observada
+2020,44,08,Esmeraldas,2020_SE44.pdf,observada
+2020,44,09,Guayas,2020_SE44.pdf,observada
+2020,44,10,Imbabura,2020_SE44.pdf,observada
+2020,44,11,Loja,2020_SE44.pdf,observada
+2020,44,12,Los Ríos,2020_SE44.pdf,observada
+2020,44,13,Manabí,2020_SE44.pdf,observada
+2020,44,14,Morona Santiago,2020_SE44.pdf,observada
+2020,44,15,Napo,2020_SE44.pdf,observada
+2020,44,16,Pastaza,2020_SE44.pdf,observada
+2020,44,17,Pichincha,2020_SE44.pdf,observada
+2020,44,18,Tungurahua,2020_SE44.pdf,observada
+2020,44,19,Zamora Chinchipe,2020_SE44.pdf,observada
+2020,44,20,Galápagos,2020_SE44.pdf,observada
+2020,44,21,Sucumbíos,2020_SE44.pdf,observada
+2020,44,22,Orellana,2020_SE44.pdf,observada
+2020,44,23,Santo Domingo de los Tsáchilas,2020_SE44.pdf,observada
+2020,44,24,Santa Elena,2020_SE44.pdf,observada
+2020,45,01,Azuay,2020_SE45.pdf,observada
+2020,45,02,Bolívar,2020_SE45.pdf,observada
+2020,45,03,Cañar,2020_SE45.pdf,observada
+2020,45,04,Carchi,2020_SE45.pdf,observada
+2020,45,05,Cotopaxi,2020_SE45.pdf,observada
+2020,45,06,Chimborazo,2020_SE45.pdf,observada
+2020,45,07,El Oro,2020_SE45.pdf,observada
+2020,45,08,Esmeraldas,2020_SE45.pdf,observada
+2020,45,09,Guayas,2020_SE45.pdf,observada
+2020,45,10,Imbabura,2020_SE45.pdf,observada
+2020,45,11,Loja,2020_SE45.pdf,observada
+2020,45,12,Los Ríos,2020_SE45.pdf,observada
+2020,45,13,Manabí,2020_SE45.pdf,observada
+2020,45,14,Morona Santiago,2020_SE45.pdf,observada
+2020,45,15,Napo,2020_SE45.pdf,observada
+2020,45,16,Pastaza,2020_SE45.pdf,observada
+2020,45,17,Pichincha,2020_SE45.pdf,observada
+2020,45,18,Tungurahua,2020_SE45.pdf,observada
+2020,45,19,Zamora Chinchipe,2020_SE45.pdf,observada
+2020,45,20,Galápagos,2020_SE45.pdf,observada
+2020,45,21,Sucumbíos,2020_SE45.pdf,observada
+2020,45,22,Orellana,2020_SE45.pdf,observada
+2020,45,23,Santo Domingo de los Tsáchilas,2020_SE45.pdf,observada
+2020,45,24,Santa Elena,2020_SE45.pdf,observada
+2020,46,01,Azuay,2020_SE46.pdf,observada
+2020,46,02,Bolívar,2020_SE46.pdf,observada
+2020,46,03,Cañar,2020_SE46.pdf,observada
+2020,46,04,Carchi,2020_SE46.pdf,observada
+2020,46,05,Cotopaxi,2020_SE46.pdf,observada
+2020,46,06,Chimborazo,2020_SE46.pdf,observada
+2020,46,07,El Oro,2020_SE46.pdf,observada
+2020,46,08,Esmeraldas,2020_SE46.pdf,observada
+2020,46,09,Guayas,2020_SE46.pdf,observada
+2020,46,10,Imbabura,2020_SE46.pdf,observada
+2020,46,11,Loja,2020_SE46.pdf,observada
+2020,46,12,Los Ríos,2020_SE46.pdf,observada
+2020,46,13,Manabí,2020_SE46.pdf,observada
+2020,46,14,Morona Santiago,2020_SE46.pdf,observada
+2020,46,15,Napo,2020_SE46.pdf,observada
+2020,46,16,Pastaza,2020_SE46.pdf,observada
+2020,46,17,Pichincha,2020_SE46.pdf,observada
+2020,46,18,Tungurahua,2020_SE46.pdf,observada
+2020,46,19,Zamora Chinchipe,2020_SE46.pdf,observada
+2020,46,20,Galápagos,2020_SE46.pdf,observada
+2020,46,21,Sucumbíos,2020_SE46.pdf,observada
+2020,46,22,Orellana,2020_SE46.pdf,observada
+2020,46,23,Santo Domingo de los Tsáchilas,2020_SE46.pdf,observada
+2020,46,24,Santa Elena,2020_SE46.pdf,observada
+2020,47,01,Azuay,2020_SE47.pdf,observada
+2020,47,02,Bolívar,2020_SE47.pdf,observada
+2020,47,03,Cañar,2020_SE47.pdf,observada
+2020,47,04,Carchi,2020_SE47.pdf,observada
+2020,47,05,Cotopaxi,2020_SE47.pdf,observada
+2020,47,06,Chimborazo,2020_SE47.pdf,observada
+2020,47,07,El Oro,2020_SE47.pdf,observada
+2020,47,08,Esmeraldas,2020_SE47.pdf,observada
+2020,47,09,Guayas,2020_SE47.pdf,observada
+2020,47,10,Imbabura,2020_SE47.pdf,observada
+2020,47,11,Loja,2020_SE47.pdf,observada
+2020,47,12,Los Ríos,2020_SE47.pdf,observada
+2020,47,13,Manabí,2020_SE47.pdf,observada
+2020,47,14,Morona Santiago,2020_SE47.pdf,observada
+2020,47,15,Napo,2020_SE47.pdf,observada
+2020,47,16,Pastaza,2020_SE47.pdf,observada
+2020,47,17,Pichincha,2020_SE47.pdf,observada
+2020,47,18,Tungurahua,2020_SE47.pdf,observada
+2020,47,19,Zamora Chinchipe,2020_SE47.pdf,observada
+2020,47,20,Galápagos,2020_SE47.pdf,observada
+2020,47,21,Sucumbíos,2020_SE47.pdf,observada
+2020,47,22,Orellana,2020_SE47.pdf,observada
+2020,47,23,Santo Domingo de los Tsáchilas,2020_SE47.pdf,observada
+2020,47,24,Santa Elena,2020_SE47.pdf,observada
+2020,48,01,Azuay,2020_SE48.pdf,observada
+2020,48,02,Bolívar,2020_SE48.pdf,observada
+2020,48,03,Cañar,2020_SE48.pdf,observada
+2020,48,04,Carchi,2020_SE48.pdf,observada
+2020,48,05,Cotopaxi,2020_SE48.pdf,observada
+2020,48,06,Chimborazo,2020_SE48.pdf,observada
+2020,48,07,El Oro,2020_SE48.pdf,observada
+2020,48,08,Esmeraldas,2020_SE48.pdf,observada
+2020,48,09,Guayas,2020_SE48.pdf,observada
+2020,48,10,Imbabura,2020_SE48.pdf,observada
+2020,48,11,Loja,2020_SE48.pdf,observada
+2020,48,12,Los Ríos,2020_SE48.pdf,observada
+2020,48,13,Manabí,2020_SE48.pdf,observada
+2020,48,14,Morona Santiago,2020_SE48.pdf,observada
+2020,48,15,Napo,2020_SE48.pdf,observada
+2020,48,16,Pastaza,2020_SE48.pdf,observada
+2020,48,17,Pichincha,2020_SE48.pdf,observada
+2020,48,18,Tungurahua,2020_SE48.pdf,observada
+2020,48,19,Zamora Chinchipe,2020_SE48.pdf,observada
+2020,48,20,Galápagos,2020_SE48.pdf,observada
+2020,48,21,Sucumbíos,2020_SE48.pdf,observada
+2020,48,22,Orellana,2020_SE48.pdf,observada
+2020,48,23,Santo Domingo de los Tsáchilas,2020_SE48.pdf,observada
+2020,48,24,Santa Elena,2020_SE48.pdf,observada
+2020,49,01,Azuay,2020_SE49.pdf,observada
+2020,49,02,Bolívar,2020_SE49.pdf,observada
+2020,49,03,Cañar,2020_SE49.pdf,observada
+2020,49,04,Carchi,2020_SE49.pdf,observada
+2020,49,05,Cotopaxi,2020_SE49.pdf,observada
+2020,49,06,Chimborazo,2020_SE49.pdf,observada
+2020,49,07,El Oro,2020_SE49.pdf,observada
+2020,49,08,Esmeraldas,2020_SE49.pdf,observada
+2020,49,09,Guayas,2020_SE49.pdf,observada
+2020,49,10,Imbabura,2020_SE49.pdf,observada
+2020,49,11,Loja,2020_SE49.pdf,observada
+2020,49,12,Los Ríos,2020_SE49.pdf,observada
+2020,49,13,Manabí,2020_SE49.pdf,observada
+2020,49,14,Morona Santiago,2020_SE49.pdf,observada
+2020,49,15,Napo,2020_SE49.pdf,observada
+2020,49,16,Pastaza,2020_SE49.pdf,observada
+2020,49,17,Pichincha,2020_SE49.pdf,observada
+2020,49,18,Tungurahua,2020_SE49.pdf,observada
+2020,49,19,Zamora Chinchipe,2020_SE49.pdf,observada
+2020,49,20,Galápagos,2020_SE49.pdf,observada
+2020,49,21,Sucumbíos,2020_SE49.pdf,observada
+2020,49,22,Orellana,2020_SE49.pdf,observada
+2020,49,23,Santo Domingo de los Tsáchilas,2020_SE49.pdf,observada
+2020,49,24,Santa Elena,2020_SE49.pdf,observada
+2020,50,01,Azuay,2020_SE50.pdf,observada
+2020,50,02,Bolívar,2020_SE50.pdf,observada
+2020,50,03,Cañar,2020_SE50.pdf,observada
+2020,50,04,Carchi,2020_SE50.pdf,observada
+2020,50,05,Cotopaxi,2020_SE50.pdf,observada
+2020,50,06,Chimborazo,2020_SE50.pdf,observada
+2020,50,07,El Oro,2020_SE50.pdf,observada
+2020,50,08,Esmeraldas,2020_SE50.pdf,observada
+2020,50,09,Guayas,2020_SE50.pdf,observada
+2020,50,10,Imbabura,2020_SE50.pdf,observada
+2020,50,11,Loja,2020_SE50.pdf,observada
+2020,50,12,Los Ríos,2020_SE50.pdf,observada
+2020,50,13,Manabí,2020_SE50.pdf,observada
+2020,50,14,Morona Santiago,2020_SE50.pdf,observada
+2020,50,15,Napo,2020_SE50.pdf,observada
+2020,50,16,Pastaza,2020_SE50.pdf,observada
+2020,50,17,Pichincha,2020_SE50.pdf,observada
+2020,50,18,Tungurahua,2020_SE50.pdf,observada
+2020,50,19,Zamora Chinchipe,2020_SE50.pdf,observada
+2020,50,20,Galápagos,2020_SE50.pdf,observada
+2020,50,21,Sucumbíos,2020_SE50.pdf,observada
+2020,50,22,Orellana,2020_SE50.pdf,observada
+2020,50,23,Santo Domingo de los Tsáchilas,2020_SE50.pdf,observada
+2020,50,24,Santa Elena,2020_SE50.pdf,observada
+2020,51,01,Azuay,2020_SE51.pdf,observada
+2020,51,02,Bolívar,2020_SE51.pdf,observada
+2020,51,03,Cañar,2020_SE51.pdf,observada
+2020,51,04,Carchi,2020_SE51.pdf,observada
+2020,51,05,Cotopaxi,2020_SE51.pdf,observada
+2020,51,06,Chimborazo,2020_SE51.pdf,observada
+2020,51,07,El Oro,2020_SE51.pdf,observada
+2020,51,08,Esmeraldas,2020_SE51.pdf,observada
+2020,51,09,Guayas,2020_SE51.pdf,observada
+2020,51,10,Imbabura,2020_SE51.pdf,observada
+2020,51,11,Loja,2020_SE51.pdf,observada
+2020,51,12,Los Ríos,2020_SE51.pdf,observada
+2020,51,13,Manabí,2020_SE51.pdf,observada
+2020,51,14,Morona Santiago,2020_SE51.pdf,observada
+2020,51,15,Napo,2020_SE51.pdf,observada
+2020,51,16,Pastaza,2020_SE51.pdf,observada
+2020,51,17,Pichincha,2020_SE51.pdf,observada
+2020,51,18,Tungurahua,2020_SE51.pdf,observada
+2020,51,19,Zamora Chinchipe,2020_SE51.pdf,observada
+2020,51,20,Galápagos,2020_SE51.pdf,observada
+2020,51,21,Sucumbíos,2020_SE51.pdf,observada
+2020,51,22,Orellana,2020_SE51.pdf,observada
+2020,51,23,Santo Domingo de los Tsáchilas,2020_SE51.pdf,observada
+2020,51,24,Santa Elena,2020_SE51.pdf,observada
+2020,52,01,Azuay,2020_SE52.pdf,observada
+2020,52,02,Bolívar,2020_SE52.pdf,observada
+2020,52,03,Cañar,2020_SE52.pdf,observada
+2020,52,04,Carchi,2020_SE52.pdf,observada
+2020,52,05,Cotopaxi,2020_SE52.pdf,observada
+2020,52,06,Chimborazo,2020_SE52.pdf,observada
+2020,52,07,El Oro,2020_SE52.pdf,observada
+2020,52,08,Esmeraldas,2020_SE52.pdf,observada
+2020,52,09,Guayas,2020_SE52.pdf,observada
+2020,52,10,Imbabura,2020_SE52.pdf,observada
+2020,52,11,Loja,2020_SE52.pdf,observada
+2020,52,12,Los Ríos,2020_SE52.pdf,observada
+2020,52,13,Manabí,2020_SE52.pdf,observada
+2020,52,14,Morona Santiago,2020_SE52.pdf,observada
+2020,52,15,Napo,2020_SE52.pdf,observada
+2020,52,16,Pastaza,2020_SE52.pdf,observada
+2020,52,17,Pichincha,2020_SE52.pdf,observada
+2020,52,18,Tungurahua,2020_SE52.pdf,observada
+2020,52,19,Zamora Chinchipe,2020_SE52.pdf,observada
+2020,52,20,Galápagos,2020_SE52.pdf,observada
+2020,52,21,Sucumbíos,2020_SE52.pdf,observada
+2020,52,22,Orellana,2020_SE52.pdf,observada
+2020,52,23,Santo Domingo de los Tsáchilas,2020_SE52.pdf,observada
+2020,52,24,Santa Elena,2020_SE52.pdf,observada
+2020,53,01,Azuay,2020_SE53.pdf,observada
+2020,53,02,Bolívar,2020_SE53.pdf,observada
+2020,53,03,Cañar,2020_SE53.pdf,observada
+2020,53,04,Carchi,2020_SE53.pdf,observada
+2020,53,05,Cotopaxi,2020_SE53.pdf,observada
+2020,53,06,Chimborazo,2020_SE53.pdf,observada
+2020,53,07,El Oro,2020_SE53.pdf,observada
+2020,53,08,Esmeraldas,2020_SE53.pdf,observada
+2020,53,09,Guayas,2020_SE53.pdf,observada
+2020,53,10,Imbabura,2020_SE53.pdf,observada
+2020,53,11,Loja,2020_SE53.pdf,observada
+2020,53,12,Los Ríos,2020_SE53.pdf,observada
+2020,53,13,Manabí,2020_SE53.pdf,observada
+2020,53,14,Morona Santiago,2020_SE53.pdf,observada
+2020,53,15,Napo,2020_SE53.pdf,observada
+2020,53,16,Pastaza,2020_SE53.pdf,observada
+2020,53,17,Pichincha,2020_SE53.pdf,observada
+2020,53,18,Tungurahua,2020_SE53.pdf,observada
+2020,53,19,Zamora Chinchipe,2020_SE53.pdf,observada
+2020,53,20,Galápagos,2020_SE53.pdf,observada
+2020,53,21,Sucumbíos,2020_SE53.pdf,observada
+2020,53,22,Orellana,2020_SE53.pdf,observada
+2020,53,23,Santo Domingo de los Tsáchilas,2020_SE53.pdf,observada
+2020,53,24,Santa Elena,2020_SE53.pdf,observada
+2021,1,01,Azuay,2021_SE01.pdf,ausente_en_pdf
+2021,1,02,Bolívar,2021_SE01.pdf,ausente_en_pdf
+2021,1,03,Cañar,2021_SE01.pdf,ausente_en_pdf
+2021,1,04,Carchi,2021_SE01.pdf,ausente_en_pdf
+2021,1,05,Cotopaxi,2021_SE01.pdf,observada
+2021,1,06,Chimborazo,2021_SE01.pdf,ausente_en_pdf
+2021,1,07,El Oro,2021_SE01.pdf,observada
+2021,1,08,Esmeraldas,2021_SE01.pdf,observada
+2021,1,09,Guayas,2021_SE01.pdf,observada
+2021,1,10,Imbabura,2021_SE01.pdf,ausente_en_pdf
+2021,1,11,Loja,2021_SE01.pdf,ausente_en_pdf
+2021,1,12,Los Ríos,2021_SE01.pdf,observada
+2021,1,13,Manabí,2021_SE01.pdf,observada
+2021,1,14,Morona Santiago,2021_SE01.pdf,observada
+2021,1,15,Napo,2021_SE01.pdf,observada
+2021,1,16,Pastaza,2021_SE01.pdf,observada
+2021,1,17,Pichincha,2021_SE01.pdf,observada
+2021,1,18,Tungurahua,2021_SE01.pdf,ausente_en_pdf
+2021,1,19,Zamora Chinchipe,2021_SE01.pdf,ausente_en_pdf
+2021,1,20,Galápagos,2021_SE01.pdf,ausente_en_pdf
+2021,1,21,Sucumbíos,2021_SE01.pdf,observada
+2021,1,22,Orellana,2021_SE01.pdf,observada
+2021,1,23,Santo Domingo de los Tsáchilas,2021_SE01.pdf,observada
+2021,1,24,Santa Elena,2021_SE01.pdf,ausente_en_pdf
+2021,2,01,Azuay,2021_SE02.pdf,observada
+2021,2,02,Bolívar,2021_SE02.pdf,observada
+2021,2,03,Cañar,2021_SE02.pdf,ausente_en_pdf
+2021,2,04,Carchi,2021_SE02.pdf,ausente_en_pdf
+2021,2,05,Cotopaxi,2021_SE02.pdf,observada
+2021,2,06,Chimborazo,2021_SE02.pdf,ausente_en_pdf
+2021,2,07,El Oro,2021_SE02.pdf,observada
+2021,2,08,Esmeraldas,2021_SE02.pdf,observada
+2021,2,09,Guayas,2021_SE02.pdf,observada
+2021,2,10,Imbabura,2021_SE02.pdf,ausente_en_pdf
+2021,2,11,Loja,2021_SE02.pdf,ausente_en_pdf
+2021,2,12,Los Ríos,2021_SE02.pdf,observada
+2021,2,13,Manabí,2021_SE02.pdf,observada
+2021,2,14,Morona Santiago,2021_SE02.pdf,observada
+2021,2,15,Napo,2021_SE02.pdf,observada
+2021,2,16,Pastaza,2021_SE02.pdf,observada
+2021,2,17,Pichincha,2021_SE02.pdf,observada
+2021,2,18,Tungurahua,2021_SE02.pdf,ausente_en_pdf
+2021,2,19,Zamora Chinchipe,2021_SE02.pdf,observada
+2021,2,20,Galápagos,2021_SE02.pdf,observada
+2021,2,21,Sucumbíos,2021_SE02.pdf,observada
+2021,2,22,Orellana,2021_SE02.pdf,observada
+2021,2,23,Santo Domingo de los Tsáchilas,2021_SE02.pdf,observada
+2021,2,24,Santa Elena,2021_SE02.pdf,ausente_en_pdf
+2021,3,01,Azuay,2021_SE03.pdf,observada
+2021,3,02,Bolívar,2021_SE03.pdf,observada
+2021,3,03,Cañar,2021_SE03.pdf,ausente_en_pdf
+2021,3,04,Carchi,2021_SE03.pdf,ausente_en_pdf
+2021,3,05,Cotopaxi,2021_SE03.pdf,observada
+2021,3,06,Chimborazo,2021_SE03.pdf,ausente_en_pdf
+2021,3,07,El Oro,2021_SE03.pdf,observada
+2021,3,08,Esmeraldas,2021_SE03.pdf,observada
+2021,3,09,Guayas,2021_SE03.pdf,observada
+2021,3,10,Imbabura,2021_SE03.pdf,observada
+2021,3,11,Loja,2021_SE03.pdf,observada
+2021,3,12,Los Ríos,2021_SE03.pdf,observada
+2021,3,13,Manabí,2021_SE03.pdf,observada
+2021,3,14,Morona Santiago,2021_SE03.pdf,observada
+2021,3,15,Napo,2021_SE03.pdf,observada
+2021,3,16,Pastaza,2021_SE03.pdf,observada
+2021,3,17,Pichincha,2021_SE03.pdf,observada
+2021,3,18,Tungurahua,2021_SE03.pdf,ausente_en_pdf
+2021,3,19,Zamora Chinchipe,2021_SE03.pdf,observada
+2021,3,20,Galápagos,2021_SE03.pdf,observada
+2021,3,21,Sucumbíos,2021_SE03.pdf,observada
+2021,3,22,Orellana,2021_SE03.pdf,observada
+2021,3,23,Santo Domingo de los Tsáchilas,2021_SE03.pdf,observada
+2021,3,24,Santa Elena,2021_SE03.pdf,ausente_en_pdf
+2021,4,01,Azuay,2021_SE04.pdf,observada
+2021,4,02,Bolívar,2021_SE04.pdf,observada
+2021,4,03,Cañar,2021_SE04.pdf,ausente_en_pdf
+2021,4,04,Carchi,2021_SE04.pdf,ausente_en_pdf
+2021,4,05,Cotopaxi,2021_SE04.pdf,observada
+2021,4,06,Chimborazo,2021_SE04.pdf,ausente_en_pdf
+2021,4,07,El Oro,2021_SE04.pdf,observada
+2021,4,08,Esmeraldas,2021_SE04.pdf,observada
+2021,4,09,Guayas,2021_SE04.pdf,observada
+2021,4,10,Imbabura,2021_SE04.pdf,observada
+2021,4,11,Loja,2021_SE04.pdf,observada
+2021,4,12,Los Ríos,2021_SE04.pdf,observada
+2021,4,13,Manabí,2021_SE04.pdf,observada
+2021,4,14,Morona Santiago,2021_SE04.pdf,observada
+2021,4,15,Napo,2021_SE04.pdf,observada
+2021,4,16,Pastaza,2021_SE04.pdf,observada
+2021,4,17,Pichincha,2021_SE04.pdf,observada
+2021,4,18,Tungurahua,2021_SE04.pdf,ausente_en_pdf
+2021,4,19,Zamora Chinchipe,2021_SE04.pdf,observada
+2021,4,20,Galápagos,2021_SE04.pdf,observada
+2021,4,21,Sucumbíos,2021_SE04.pdf,observada
+2021,4,22,Orellana,2021_SE04.pdf,observada
+2021,4,23,Santo Domingo de los Tsáchilas,2021_SE04.pdf,observada
+2021,4,24,Santa Elena,2021_SE04.pdf,observada
+2021,5,01,Azuay,2021_SE05.pdf,observada
+2021,5,02,Bolívar,2021_SE05.pdf,observada
+2021,5,03,Cañar,2021_SE05.pdf,ausente_en_pdf
+2021,5,04,Carchi,2021_SE05.pdf,ausente_en_pdf
+2021,5,05,Cotopaxi,2021_SE05.pdf,observada
+2021,5,06,Chimborazo,2021_SE05.pdf,ausente_en_pdf
+2021,5,07,El Oro,2021_SE05.pdf,observada
+2021,5,08,Esmeraldas,2021_SE05.pdf,observada
+2021,5,09,Guayas,2021_SE05.pdf,observada
+2021,5,10,Imbabura,2021_SE05.pdf,observada
+2021,5,11,Loja,2021_SE05.pdf,observada
+2021,5,12,Los Ríos,2021_SE05.pdf,observada
+2021,5,13,Manabí,2021_SE05.pdf,observada
+2021,5,14,Morona Santiago,2021_SE05.pdf,observada
+2021,5,15,Napo,2021_SE05.pdf,observada
+2021,5,16,Pastaza,2021_SE05.pdf,observada
+2021,5,17,Pichincha,2021_SE05.pdf,observada
+2021,5,18,Tungurahua,2021_SE05.pdf,ausente_en_pdf
+2021,5,19,Zamora Chinchipe,2021_SE05.pdf,observada
+2021,5,20,Galápagos,2021_SE05.pdf,observada
+2021,5,21,Sucumbíos,2021_SE05.pdf,observada
+2021,5,22,Orellana,2021_SE05.pdf,observada
+2021,5,23,Santo Domingo de los Tsáchilas,2021_SE05.pdf,observada
+2021,5,24,Santa Elena,2021_SE05.pdf,observada
+2021,6,01,Azuay,2021_SE06.pdf,observada
+2021,6,02,Bolívar,2021_SE06.pdf,observada
+2021,6,03,Cañar,2021_SE06.pdf,ausente_en_pdf
+2021,6,04,Carchi,2021_SE06.pdf,ausente_en_pdf
+2021,6,05,Cotopaxi,2021_SE06.pdf,observada
+2021,6,06,Chimborazo,2021_SE06.pdf,ausente_en_pdf
+2021,6,07,El Oro,2021_SE06.pdf,observada
+2021,6,08,Esmeraldas,2021_SE06.pdf,observada
+2021,6,09,Guayas,2021_SE06.pdf,observada
+2021,6,10,Imbabura,2021_SE06.pdf,observada
+2021,6,11,Loja,2021_SE06.pdf,observada
+2021,6,12,Los Ríos,2021_SE06.pdf,observada
+2021,6,13,Manabí,2021_SE06.pdf,observada
+2021,6,14,Morona Santiago,2021_SE06.pdf,observada
+2021,6,15,Napo,2021_SE06.pdf,observada
+2021,6,16,Pastaza,2021_SE06.pdf,observada
+2021,6,17,Pichincha,2021_SE06.pdf,observada
+2021,6,18,Tungurahua,2021_SE06.pdf,ausente_en_pdf
+2021,6,19,Zamora Chinchipe,2021_SE06.pdf,observada
+2021,6,20,Galápagos,2021_SE06.pdf,observada
+2021,6,21,Sucumbíos,2021_SE06.pdf,observada
+2021,6,22,Orellana,2021_SE06.pdf,observada
+2021,6,23,Santo Domingo de los Tsáchilas,2021_SE06.pdf,observada
+2021,6,24,Santa Elena,2021_SE06.pdf,observada
+2021,7,01,Azuay,2021_SE07.pdf,observada
+2021,7,02,Bolívar,2021_SE07.pdf,observada
+2021,7,03,Cañar,2021_SE07.pdf,observada
+2021,7,04,Carchi,2021_SE07.pdf,ausente_en_pdf
+2021,7,05,Cotopaxi,2021_SE07.pdf,observada
+2021,7,06,Chimborazo,2021_SE07.pdf,ausente_en_pdf
+2021,7,07,El Oro,2021_SE07.pdf,observada
+2021,7,08,Esmeraldas,2021_SE07.pdf,observada
+2021,7,09,Guayas,2021_SE07.pdf,observada
+2021,7,10,Imbabura,2021_SE07.pdf,observada
+2021,7,11,Loja,2021_SE07.pdf,observada
+2021,7,12,Los Ríos,2021_SE07.pdf,observada
+2021,7,13,Manabí,2021_SE07.pdf,observada
+2021,7,14,Morona Santiago,2021_SE07.pdf,observada
+2021,7,15,Napo,2021_SE07.pdf,observada
+2021,7,16,Pastaza,2021_SE07.pdf,observada
+2021,7,17,Pichincha,2021_SE07.pdf,observada
+2021,7,18,Tungurahua,2021_SE07.pdf,ausente_en_pdf
+2021,7,19,Zamora Chinchipe,2021_SE07.pdf,observada
+2021,7,20,Galápagos,2021_SE07.pdf,observada
+2021,7,21,Sucumbíos,2021_SE07.pdf,observada
+2021,7,22,Orellana,2021_SE07.pdf,observada
+2021,7,23,Santo Domingo de los Tsáchilas,2021_SE07.pdf,observada
+2021,7,24,Santa Elena,2021_SE07.pdf,observada
+2021,8,01,Azuay,2021_SE08.pdf,observada
+2021,8,02,Bolívar,2021_SE08.pdf,observada
+2021,8,03,Cañar,2021_SE08.pdf,observada
+2021,8,04,Carchi,2021_SE08.pdf,ausente_en_pdf
+2021,8,05,Cotopaxi,2021_SE08.pdf,observada
+2021,8,06,Chimborazo,2021_SE08.pdf,ausente_en_pdf
+2021,8,07,El Oro,2021_SE08.pdf,observada
+2021,8,08,Esmeraldas,2021_SE08.pdf,observada
+2021,8,09,Guayas,2021_SE08.pdf,observada
+2021,8,10,Imbabura,2021_SE08.pdf,observada
+2021,8,11,Loja,2021_SE08.pdf,observada
+2021,8,12,Los Ríos,2021_SE08.pdf,observada
+2021,8,13,Manabí,2021_SE08.pdf,observada
+2021,8,14,Morona Santiago,2021_SE08.pdf,observada
+2021,8,15,Napo,2021_SE08.pdf,observada
+2021,8,16,Pastaza,2021_SE08.pdf,observada
+2021,8,17,Pichincha,2021_SE08.pdf,observada
+2021,8,18,Tungurahua,2021_SE08.pdf,ausente_en_pdf
+2021,8,19,Zamora Chinchipe,2021_SE08.pdf,observada
+2021,8,20,Galápagos,2021_SE08.pdf,observada
+2021,8,21,Sucumbíos,2021_SE08.pdf,observada
+2021,8,22,Orellana,2021_SE08.pdf,observada
+2021,8,23,Santo Domingo de los Tsáchilas,2021_SE08.pdf,observada
+2021,8,24,Santa Elena,2021_SE08.pdf,observada
+2021,9,01,Azuay,2021_SE09.pdf,observada
+2021,9,02,Bolívar,2021_SE09.pdf,observada
+2021,9,03,Cañar,2021_SE09.pdf,observada
+2021,9,04,Carchi,2021_SE09.pdf,ausente_en_pdf
+2021,9,05,Cotopaxi,2021_SE09.pdf,observada
+2021,9,06,Chimborazo,2021_SE09.pdf,ausente_en_pdf
+2021,9,07,El Oro,2021_SE09.pdf,observada
+2021,9,08,Esmeraldas,2021_SE09.pdf,observada
+2021,9,09,Guayas,2021_SE09.pdf,observada
+2021,9,10,Imbabura,2021_SE09.pdf,observada
+2021,9,11,Loja,2021_SE09.pdf,observada
+2021,9,12,Los Ríos,2021_SE09.pdf,observada
+2021,9,13,Manabí,2021_SE09.pdf,observada
+2021,9,14,Morona Santiago,2021_SE09.pdf,observada
+2021,9,15,Napo,2021_SE09.pdf,observada
+2021,9,16,Pastaza,2021_SE09.pdf,observada
+2021,9,17,Pichincha,2021_SE09.pdf,observada
+2021,9,18,Tungurahua,2021_SE09.pdf,ausente_en_pdf
+2021,9,19,Zamora Chinchipe,2021_SE09.pdf,observada
+2021,9,20,Galápagos,2021_SE09.pdf,observada
+2021,9,21,Sucumbíos,2021_SE09.pdf,observada
+2021,9,22,Orellana,2021_SE09.pdf,observada
+2021,9,23,Santo Domingo de los Tsáchilas,2021_SE09.pdf,observada
+2021,9,24,Santa Elena,2021_SE09.pdf,observada
+2021,10,01,Azuay,2021_SE10.pdf,observada
+2021,10,02,Bolívar,2021_SE10.pdf,observada
+2021,10,03,Cañar,2021_SE10.pdf,observada
+2021,10,04,Carchi,2021_SE10.pdf,ausente_en_pdf
+2021,10,05,Cotopaxi,2021_SE10.pdf,observada
+2021,10,06,Chimborazo,2021_SE10.pdf,ausente_en_pdf
+2021,10,07,El Oro,2021_SE10.pdf,observada
+2021,10,08,Esmeraldas,2021_SE10.pdf,observada
+2021,10,09,Guayas,2021_SE10.pdf,observada
+2021,10,10,Imbabura,2021_SE10.pdf,observada
+2021,10,11,Loja,2021_SE10.pdf,observada
+2021,10,12,Los Ríos,2021_SE10.pdf,observada
+2021,10,13,Manabí,2021_SE10.pdf,observada
+2021,10,14,Morona Santiago,2021_SE10.pdf,observada
+2021,10,15,Napo,2021_SE10.pdf,observada
+2021,10,16,Pastaza,2021_SE10.pdf,observada
+2021,10,17,Pichincha,2021_SE10.pdf,observada
+2021,10,18,Tungurahua,2021_SE10.pdf,observada
+2021,10,19,Zamora Chinchipe,2021_SE10.pdf,observada
+2021,10,20,Galápagos,2021_SE10.pdf,observada
+2021,10,21,Sucumbíos,2021_SE10.pdf,observada
+2021,10,22,Orellana,2021_SE10.pdf,observada
+2021,10,23,Santo Domingo de los Tsáchilas,2021_SE10.pdf,observada
+2021,10,24,Santa Elena,2021_SE10.pdf,observada
+2021,11,01,Azuay,2021_SE11.pdf,observada
+2021,11,02,Bolívar,2021_SE11.pdf,observada
+2021,11,03,Cañar,2021_SE11.pdf,observada
+2021,11,04,Carchi,2021_SE11.pdf,ausente_en_pdf
+2021,11,05,Cotopaxi,2021_SE11.pdf,observada
+2021,11,06,Chimborazo,2021_SE11.pdf,ausente_en_pdf
+2021,11,07,El Oro,2021_SE11.pdf,observada
+2021,11,08,Esmeraldas,2021_SE11.pdf,observada
+2021,11,09,Guayas,2021_SE11.pdf,observada
+2021,11,10,Imbabura,2021_SE11.pdf,observada
+2021,11,11,Loja,2021_SE11.pdf,observada
+2021,11,12,Los Ríos,2021_SE11.pdf,observada
+2021,11,13,Manabí,2021_SE11.pdf,observada
+2021,11,14,Morona Santiago,2021_SE11.pdf,observada
+2021,11,15,Napo,2021_SE11.pdf,observada
+2021,11,16,Pastaza,2021_SE11.pdf,observada
+2021,11,17,Pichincha,2021_SE11.pdf,observada
+2021,11,18,Tungurahua,2021_SE11.pdf,observada
+2021,11,19,Zamora Chinchipe,2021_SE11.pdf,observada
+2021,11,20,Galápagos,2021_SE11.pdf,observada
+2021,11,21,Sucumbíos,2021_SE11.pdf,observada
+2021,11,22,Orellana,2021_SE11.pdf,observada
+2021,11,23,Santo Domingo de los Tsáchilas,2021_SE11.pdf,observada
+2021,11,24,Santa Elena,2021_SE11.pdf,observada
+2021,12,01,Azuay,2021_SE12.pdf,observada
+2021,12,02,Bolívar,2021_SE12.pdf,observada
+2021,12,03,Cañar,2021_SE12.pdf,observada
+2021,12,04,Carchi,2021_SE12.pdf,ausente_en_pdf
+2021,12,05,Cotopaxi,2021_SE12.pdf,observada
+2021,12,06,Chimborazo,2021_SE12.pdf,ausente_en_pdf
+2021,12,07,El Oro,2021_SE12.pdf,observada
+2021,12,08,Esmeraldas,2021_SE12.pdf,observada
+2021,12,09,Guayas,2021_SE12.pdf,observada
+2021,12,10,Imbabura,2021_SE12.pdf,observada
+2021,12,11,Loja,2021_SE12.pdf,observada
+2021,12,12,Los Ríos,2021_SE12.pdf,observada
+2021,12,13,Manabí,2021_SE12.pdf,observada
+2021,12,14,Morona Santiago,2021_SE12.pdf,observada
+2021,12,15,Napo,2021_SE12.pdf,observada
+2021,12,16,Pastaza,2021_SE12.pdf,observada
+2021,12,17,Pichincha,2021_SE12.pdf,observada
+2021,12,18,Tungurahua,2021_SE12.pdf,observada
+2021,12,19,Zamora Chinchipe,2021_SE12.pdf,observada
+2021,12,20,Galápagos,2021_SE12.pdf,observada
+2021,12,21,Sucumbíos,2021_SE12.pdf,observada
+2021,12,22,Orellana,2021_SE12.pdf,observada
+2021,12,23,Santo Domingo de los Tsáchilas,2021_SE12.pdf,observada
+2021,12,24,Santa Elena,2021_SE12.pdf,observada
+2021,13,01,Azuay,2021_SE13.pdf,observada
+2021,13,02,Bolívar,2021_SE13.pdf,observada
+2021,13,03,Cañar,2021_SE13.pdf,observada
+2021,13,04,Carchi,2021_SE13.pdf,ausente_en_pdf
+2021,13,05,Cotopaxi,2021_SE13.pdf,observada
+2021,13,06,Chimborazo,2021_SE13.pdf,ausente_en_pdf
+2021,13,07,El Oro,2021_SE13.pdf,observada
+2021,13,08,Esmeraldas,2021_SE13.pdf,observada
+2021,13,09,Guayas,2021_SE13.pdf,observada
+2021,13,10,Imbabura,2021_SE13.pdf,observada
+2021,13,11,Loja,2021_SE13.pdf,observada
+2021,13,12,Los Ríos,2021_SE13.pdf,observada
+2021,13,13,Manabí,2021_SE13.pdf,observada
+2021,13,14,Morona Santiago,2021_SE13.pdf,observada
+2021,13,15,Napo,2021_SE13.pdf,observada
+2021,13,16,Pastaza,2021_SE13.pdf,observada
+2021,13,17,Pichincha,2021_SE13.pdf,observada
+2021,13,18,Tungurahua,2021_SE13.pdf,observada
+2021,13,19,Zamora Chinchipe,2021_SE13.pdf,observada
+2021,13,20,Galápagos,2021_SE13.pdf,observada
+2021,13,21,Sucumbíos,2021_SE13.pdf,observada
+2021,13,22,Orellana,2021_SE13.pdf,observada
+2021,13,23,Santo Domingo de los Tsáchilas,2021_SE13.pdf,observada
+2021,13,24,Santa Elena,2021_SE13.pdf,observada
+2021,15,01,Azuay,2021_SE15.pdf,observada
+2021,15,02,Bolívar,2021_SE15.pdf,observada
+2021,15,03,Cañar,2021_SE15.pdf,observada
+2021,15,04,Carchi,2021_SE15.pdf,ausente_en_pdf
+2021,15,05,Cotopaxi,2021_SE15.pdf,observada
+2021,15,06,Chimborazo,2021_SE15.pdf,ausente_en_pdf
+2021,15,07,El Oro,2021_SE15.pdf,observada
+2021,15,08,Esmeraldas,2021_SE15.pdf,observada
+2021,15,09,Guayas,2021_SE15.pdf,observada
+2021,15,10,Imbabura,2021_SE15.pdf,observada
+2021,15,11,Loja,2021_SE15.pdf,observada
+2021,15,12,Los Ríos,2021_SE15.pdf,observada
+2021,15,13,Manabí,2021_SE15.pdf,observada
+2021,15,14,Morona Santiago,2021_SE15.pdf,observada
+2021,15,15,Napo,2021_SE15.pdf,observada
+2021,15,16,Pastaza,2021_SE15.pdf,observada
+2021,15,17,Pichincha,2021_SE15.pdf,observada
+2021,15,18,Tungurahua,2021_SE15.pdf,observada
+2021,15,19,Zamora Chinchipe,2021_SE15.pdf,observada
+2021,15,20,Galápagos,2021_SE15.pdf,observada
+2021,15,21,Sucumbíos,2021_SE15.pdf,observada
+2021,15,22,Orellana,2021_SE15.pdf,observada
+2021,15,23,Santo Domingo de los Tsáchilas,2021_SE15.pdf,observada
+2021,15,24,Santa Elena,2021_SE15.pdf,observada
+2021,16,01,Azuay,2021_SE16.pdf,observada
+2021,16,02,Bolívar,2021_SE16.pdf,observada
+2021,16,03,Cañar,2021_SE16.pdf,observada
+2021,16,04,Carchi,2021_SE16.pdf,ausente_en_pdf
+2021,16,05,Cotopaxi,2021_SE16.pdf,observada
+2021,16,06,Chimborazo,2021_SE16.pdf,observada
+2021,16,07,El Oro,2021_SE16.pdf,observada
+2021,16,08,Esmeraldas,2021_SE16.pdf,observada
+2021,16,09,Guayas,2021_SE16.pdf,observada
+2021,16,10,Imbabura,2021_SE16.pdf,observada
+2021,16,11,Loja,2021_SE16.pdf,observada
+2021,16,12,Los Ríos,2021_SE16.pdf,observada
+2021,16,13,Manabí,2021_SE16.pdf,observada
+2021,16,14,Morona Santiago,2021_SE16.pdf,observada
+2021,16,15,Napo,2021_SE16.pdf,observada
+2021,16,16,Pastaza,2021_SE16.pdf,observada
+2021,16,17,Pichincha,2021_SE16.pdf,observada
+2021,16,18,Tungurahua,2021_SE16.pdf,observada
+2021,16,19,Zamora Chinchipe,2021_SE16.pdf,observada
+2021,16,20,Galápagos,2021_SE16.pdf,observada
+2021,16,21,Sucumbíos,2021_SE16.pdf,observada
+2021,16,22,Orellana,2021_SE16.pdf,observada
+2021,16,23,Santo Domingo de los Tsáchilas,2021_SE16.pdf,observada
+2021,16,24,Santa Elena,2021_SE16.pdf,observada
+2021,18,01,Azuay,2021_SE18.pdf,observada
+2021,18,02,Bolívar,2021_SE18.pdf,observada
+2021,18,03,Cañar,2021_SE18.pdf,observada
+2021,18,04,Carchi,2021_SE18.pdf,ausente_en_pdf
+2021,18,05,Cotopaxi,2021_SE18.pdf,observada
+2021,18,06,Chimborazo,2021_SE18.pdf,observada
+2021,18,07,El Oro,2021_SE18.pdf,observada
+2021,18,08,Esmeraldas,2021_SE18.pdf,observada
+2021,18,09,Guayas,2021_SE18.pdf,observada
+2021,18,10,Imbabura,2021_SE18.pdf,observada
+2021,18,11,Loja,2021_SE18.pdf,observada
+2021,18,12,Los Ríos,2021_SE18.pdf,observada
+2021,18,13,Manabí,2021_SE18.pdf,observada
+2021,18,14,Morona Santiago,2021_SE18.pdf,observada
+2021,18,15,Napo,2021_SE18.pdf,observada
+2021,18,16,Pastaza,2021_SE18.pdf,observada
+2021,18,17,Pichincha,2021_SE18.pdf,observada
+2021,18,18,Tungurahua,2021_SE18.pdf,observada
+2021,18,19,Zamora Chinchipe,2021_SE18.pdf,observada
+2021,18,20,Galápagos,2021_SE18.pdf,observada
+2021,18,21,Sucumbíos,2021_SE18.pdf,observada
+2021,18,22,Orellana,2021_SE18.pdf,observada
+2021,18,23,Santo Domingo de los Tsáchilas,2021_SE18.pdf,observada
+2021,18,24,Santa Elena,2021_SE18.pdf,observada
+2021,19,01,Azuay,2021_SE19.pdf,observada
+2021,19,02,Bolívar,2021_SE19.pdf,observada
+2021,19,03,Cañar,2021_SE19.pdf,observada
+2021,19,04,Carchi,2021_SE19.pdf,ausente_en_pdf
+2021,19,05,Cotopaxi,2021_SE19.pdf,observada
+2021,19,06,Chimborazo,2021_SE19.pdf,observada
+2021,19,07,El Oro,2021_SE19.pdf,observada
+2021,19,08,Esmeraldas,2021_SE19.pdf,observada
+2021,19,09,Guayas,2021_SE19.pdf,observada
+2021,19,10,Imbabura,2021_SE19.pdf,observada
+2021,19,11,Loja,2021_SE19.pdf,observada
+2021,19,12,Los Ríos,2021_SE19.pdf,observada
+2021,19,13,Manabí,2021_SE19.pdf,observada
+2021,19,14,Morona Santiago,2021_SE19.pdf,observada
+2021,19,15,Napo,2021_SE19.pdf,observada
+2021,19,16,Pastaza,2021_SE19.pdf,observada
+2021,19,17,Pichincha,2021_SE19.pdf,observada
+2021,19,18,Tungurahua,2021_SE19.pdf,observada
+2021,19,19,Zamora Chinchipe,2021_SE19.pdf,observada
+2021,19,20,Galápagos,2021_SE19.pdf,observada
+2021,19,21,Sucumbíos,2021_SE19.pdf,observada
+2021,19,22,Orellana,2021_SE19.pdf,observada
+2021,19,23,Santo Domingo de los Tsáchilas,2021_SE19.pdf,observada
+2021,19,24,Santa Elena,2021_SE19.pdf,observada
+2021,20,01,Azuay,2021_SE20.pdf,observada
+2021,20,02,Bolívar,2021_SE20.pdf,observada
+2021,20,03,Cañar,2021_SE20.pdf,observada
+2021,20,04,Carchi,2021_SE20.pdf,ausente_en_pdf
+2021,20,05,Cotopaxi,2021_SE20.pdf,observada
+2021,20,06,Chimborazo,2021_SE20.pdf,observada
+2021,20,07,El Oro,2021_SE20.pdf,observada
+2021,20,08,Esmeraldas,2021_SE20.pdf,observada
+2021,20,09,Guayas,2021_SE20.pdf,observada
+2021,20,10,Imbabura,2021_SE20.pdf,observada
+2021,20,11,Loja,2021_SE20.pdf,observada
+2021,20,12,Los Ríos,2021_SE20.pdf,observada
+2021,20,13,Manabí,2021_SE20.pdf,observada
+2021,20,14,Morona Santiago,2021_SE20.pdf,observada
+2021,20,15,Napo,2021_SE20.pdf,observada
+2021,20,16,Pastaza,2021_SE20.pdf,observada
+2021,20,17,Pichincha,2021_SE20.pdf,observada
+2021,20,18,Tungurahua,2021_SE20.pdf,observada
+2021,20,19,Zamora Chinchipe,2021_SE20.pdf,observada
+2021,20,20,Galápagos,2021_SE20.pdf,observada
+2021,20,21,Sucumbíos,2021_SE20.pdf,observada
+2021,20,22,Orellana,2021_SE20.pdf,observada
+2021,20,23,Santo Domingo de los Tsáchilas,2021_SE20.pdf,observada
+2021,20,24,Santa Elena,2021_SE20.pdf,observada
+2021,21,01,Azuay,2021_SE21.pdf,observada
+2021,21,02,Bolívar,2021_SE21.pdf,observada
+2021,21,03,Cañar,2021_SE21.pdf,observada
+2021,21,04,Carchi,2021_SE21.pdf,ausente_en_pdf
+2021,21,05,Cotopaxi,2021_SE21.pdf,observada
+2021,21,06,Chimborazo,2021_SE21.pdf,observada
+2021,21,07,El Oro,2021_SE21.pdf,observada
+2021,21,08,Esmeraldas,2021_SE21.pdf,observada
+2021,21,09,Guayas,2021_SE21.pdf,observada
+2021,21,10,Imbabura,2021_SE21.pdf,observada
+2021,21,11,Loja,2021_SE21.pdf,observada
+2021,21,12,Los Ríos,2021_SE21.pdf,observada
+2021,21,13,Manabí,2021_SE21.pdf,observada
+2021,21,14,Morona Santiago,2021_SE21.pdf,observada
+2021,21,15,Napo,2021_SE21.pdf,observada
+2021,21,16,Pastaza,2021_SE21.pdf,observada
+2021,21,17,Pichincha,2021_SE21.pdf,observada
+2021,21,18,Tungurahua,2021_SE21.pdf,observada
+2021,21,19,Zamora Chinchipe,2021_SE21.pdf,observada
+2021,21,20,Galápagos,2021_SE21.pdf,observada
+2021,21,21,Sucumbíos,2021_SE21.pdf,observada
+2021,21,22,Orellana,2021_SE21.pdf,observada
+2021,21,23,Santo Domingo de los Tsáchilas,2021_SE21.pdf,observada
+2021,21,24,Santa Elena,2021_SE21.pdf,observada
+2021,22,01,Azuay,2021_SE22.pdf,observada
+2021,22,02,Bolívar,2021_SE22.pdf,observada
+2021,22,03,Cañar,2021_SE22.pdf,observada
+2021,22,04,Carchi,2021_SE22.pdf,ausente_en_pdf
+2021,22,05,Cotopaxi,2021_SE22.pdf,observada
+2021,22,06,Chimborazo,2021_SE22.pdf,observada
+2021,22,07,El Oro,2021_SE22.pdf,observada
+2021,22,08,Esmeraldas,2021_SE22.pdf,observada
+2021,22,09,Guayas,2021_SE22.pdf,observada
+2021,22,10,Imbabura,2021_SE22.pdf,observada
+2021,22,11,Loja,2021_SE22.pdf,observada
+2021,22,12,Los Ríos,2021_SE22.pdf,observada
+2021,22,13,Manabí,2021_SE22.pdf,observada
+2021,22,14,Morona Santiago,2021_SE22.pdf,observada
+2021,22,15,Napo,2021_SE22.pdf,observada
+2021,22,16,Pastaza,2021_SE22.pdf,observada
+2021,22,17,Pichincha,2021_SE22.pdf,observada
+2021,22,18,Tungurahua,2021_SE22.pdf,observada
+2021,22,19,Zamora Chinchipe,2021_SE22.pdf,observada
+2021,22,20,Galápagos,2021_SE22.pdf,observada
+2021,22,21,Sucumbíos,2021_SE22.pdf,observada
+2021,22,22,Orellana,2021_SE22.pdf,observada
+2021,22,23,Santo Domingo de los Tsáchilas,2021_SE22.pdf,observada
+2021,22,24,Santa Elena,2021_SE22.pdf,observada
+2021,23,01,Azuay,2021_SE23.pdf,observada
+2021,23,02,Bolívar,2021_SE23.pdf,observada
+2021,23,03,Cañar,2021_SE23.pdf,observada
+2021,23,04,Carchi,2021_SE23.pdf,ausente_en_pdf
+2021,23,05,Cotopaxi,2021_SE23.pdf,observada
+2021,23,06,Chimborazo,2021_SE23.pdf,observada
+2021,23,07,El Oro,2021_SE23.pdf,observada
+2021,23,08,Esmeraldas,2021_SE23.pdf,observada
+2021,23,09,Guayas,2021_SE23.pdf,observada
+2021,23,10,Imbabura,2021_SE23.pdf,observada
+2021,23,11,Loja,2021_SE23.pdf,observada
+2021,23,12,Los Ríos,2021_SE23.pdf,observada
+2021,23,13,Manabí,2021_SE23.pdf,observada
+2021,23,14,Morona Santiago,2021_SE23.pdf,observada
+2021,23,15,Napo,2021_SE23.pdf,observada
+2021,23,16,Pastaza,2021_SE23.pdf,observada
+2021,23,17,Pichincha,2021_SE23.pdf,observada
+2021,23,18,Tungurahua,2021_SE23.pdf,observada
+2021,23,19,Zamora Chinchipe,2021_SE23.pdf,observada
+2021,23,20,Galápagos,2021_SE23.pdf,observada
+2021,23,21,Sucumbíos,2021_SE23.pdf,observada
+2021,23,22,Orellana,2021_SE23.pdf,observada
+2021,23,23,Santo Domingo de los Tsáchilas,2021_SE23.pdf,observada
+2021,23,24,Santa Elena,2021_SE23.pdf,observada
+2021,24,01,Azuay,2021_SE24.pdf,observada
+2021,24,02,Bolívar,2021_SE24.pdf,observada
+2021,24,03,Cañar,2021_SE24.pdf,observada
+2021,24,04,Carchi,2021_SE24.pdf,ausente_en_pdf
+2021,24,05,Cotopaxi,2021_SE24.pdf,observada
+2021,24,06,Chimborazo,2021_SE24.pdf,observada
+2021,24,07,El Oro,2021_SE24.pdf,observada
+2021,24,08,Esmeraldas,2021_SE24.pdf,observada
+2021,24,09,Guayas,2021_SE24.pdf,observada
+2021,24,10,Imbabura,2021_SE24.pdf,observada
+2021,24,11,Loja,2021_SE24.pdf,observada
+2021,24,12,Los Ríos,2021_SE24.pdf,observada
+2021,24,13,Manabí,2021_SE24.pdf,observada
+2021,24,14,Morona Santiago,2021_SE24.pdf,observada
+2021,24,15,Napo,2021_SE24.pdf,observada
+2021,24,16,Pastaza,2021_SE24.pdf,observada
+2021,24,17,Pichincha,2021_SE24.pdf,observada
+2021,24,18,Tungurahua,2021_SE24.pdf,observada
+2021,24,19,Zamora Chinchipe,2021_SE24.pdf,observada
+2021,24,20,Galápagos,2021_SE24.pdf,observada
+2021,24,21,Sucumbíos,2021_SE24.pdf,observada
+2021,24,22,Orellana,2021_SE24.pdf,observada
+2021,24,23,Santo Domingo de los Tsáchilas,2021_SE24.pdf,observada
+2021,24,24,Santa Elena,2021_SE24.pdf,observada
+2021,25,01,Azuay,2021_SE25.pdf,observada
+2021,25,02,Bolívar,2021_SE25.pdf,observada
+2021,25,03,Cañar,2021_SE25.pdf,observada
+2021,25,04,Carchi,2021_SE25.pdf,ausente_en_pdf
+2021,25,05,Cotopaxi,2021_SE25.pdf,observada
+2021,25,06,Chimborazo,2021_SE25.pdf,observada
+2021,25,07,El Oro,2021_SE25.pdf,observada
+2021,25,08,Esmeraldas,2021_SE25.pdf,observada
+2021,25,09,Guayas,2021_SE25.pdf,observada
+2021,25,10,Imbabura,2021_SE25.pdf,observada
+2021,25,11,Loja,2021_SE25.pdf,observada
+2021,25,12,Los Ríos,2021_SE25.pdf,observada
+2021,25,13,Manabí,2021_SE25.pdf,observada
+2021,25,14,Morona Santiago,2021_SE25.pdf,observada
+2021,25,15,Napo,2021_SE25.pdf,observada
+2021,25,16,Pastaza,2021_SE25.pdf,observada
+2021,25,17,Pichincha,2021_SE25.pdf,observada
+2021,25,18,Tungurahua,2021_SE25.pdf,observada
+2021,25,19,Zamora Chinchipe,2021_SE25.pdf,observada
+2021,25,20,Galápagos,2021_SE25.pdf,observada
+2021,25,21,Sucumbíos,2021_SE25.pdf,observada
+2021,25,22,Orellana,2021_SE25.pdf,observada
+2021,25,23,Santo Domingo de los Tsáchilas,2021_SE25.pdf,observada
+2021,25,24,Santa Elena,2021_SE25.pdf,observada
+2021,26,01,Azuay,2021_SE26.pdf,observada
+2021,26,02,Bolívar,2021_SE26.pdf,observada
+2021,26,03,Cañar,2021_SE26.pdf,observada
+2021,26,04,Carchi,2021_SE26.pdf,ausente_en_pdf
+2021,26,05,Cotopaxi,2021_SE26.pdf,observada
+2021,26,06,Chimborazo,2021_SE26.pdf,observada
+2021,26,07,El Oro,2021_SE26.pdf,observada
+2021,26,08,Esmeraldas,2021_SE26.pdf,observada
+2021,26,09,Guayas,2021_SE26.pdf,observada
+2021,26,10,Imbabura,2021_SE26.pdf,observada
+2021,26,11,Loja,2021_SE26.pdf,observada
+2021,26,12,Los Ríos,2021_SE26.pdf,observada
+2021,26,13,Manabí,2021_SE26.pdf,observada
+2021,26,14,Morona Santiago,2021_SE26.pdf,observada
+2021,26,15,Napo,2021_SE26.pdf,observada
+2021,26,16,Pastaza,2021_SE26.pdf,observada
+2021,26,17,Pichincha,2021_SE26.pdf,observada
+2021,26,18,Tungurahua,2021_SE26.pdf,observada
+2021,26,19,Zamora Chinchipe,2021_SE26.pdf,observada
+2021,26,20,Galápagos,2021_SE26.pdf,observada
+2021,26,21,Sucumbíos,2021_SE26.pdf,observada
+2021,26,22,Orellana,2021_SE26.pdf,observada
+2021,26,23,Santo Domingo de los Tsáchilas,2021_SE26.pdf,observada
+2021,26,24,Santa Elena,2021_SE26.pdf,observada
+2021,27,01,Azuay,2021_SE27.pdf,observada
+2021,27,02,Bolívar,2021_SE27.pdf,observada
+2021,27,03,Cañar,2021_SE27.pdf,observada
+2021,27,04,Carchi,2021_SE27.pdf,ausente_en_pdf
+2021,27,05,Cotopaxi,2021_SE27.pdf,observada
+2021,27,06,Chimborazo,2021_SE27.pdf,observada
+2021,27,07,El Oro,2021_SE27.pdf,observada
+2021,27,08,Esmeraldas,2021_SE27.pdf,observada
+2021,27,09,Guayas,2021_SE27.pdf,observada
+2021,27,10,Imbabura,2021_SE27.pdf,observada
+2021,27,11,Loja,2021_SE27.pdf,observada
+2021,27,12,Los Ríos,2021_SE27.pdf,observada
+2021,27,13,Manabí,2021_SE27.pdf,observada
+2021,27,14,Morona Santiago,2021_SE27.pdf,observada
+2021,27,15,Napo,2021_SE27.pdf,observada
+2021,27,16,Pastaza,2021_SE27.pdf,observada
+2021,27,17,Pichincha,2021_SE27.pdf,observada
+2021,27,18,Tungurahua,2021_SE27.pdf,observada
+2021,27,19,Zamora Chinchipe,2021_SE27.pdf,observada
+2021,27,20,Galápagos,2021_SE27.pdf,observada
+2021,27,21,Sucumbíos,2021_SE27.pdf,observada
+2021,27,22,Orellana,2021_SE27.pdf,observada
+2021,27,23,Santo Domingo de los Tsáchilas,2021_SE27.pdf,observada
+2021,27,24,Santa Elena,2021_SE27.pdf,observada
+2021,28,01,Azuay,2021_SE28.pdf,observada
+2021,28,02,Bolívar,2021_SE28.pdf,observada
+2021,28,03,Cañar,2021_SE28.pdf,observada
+2021,28,04,Carchi,2021_SE28.pdf,ausente_en_pdf
+2021,28,05,Cotopaxi,2021_SE28.pdf,observada
+2021,28,06,Chimborazo,2021_SE28.pdf,observada
+2021,28,07,El Oro,2021_SE28.pdf,observada
+2021,28,08,Esmeraldas,2021_SE28.pdf,observada
+2021,28,09,Guayas,2021_SE28.pdf,observada
+2021,28,10,Imbabura,2021_SE28.pdf,observada
+2021,28,11,Loja,2021_SE28.pdf,observada
+2021,28,12,Los Ríos,2021_SE28.pdf,observada
+2021,28,13,Manabí,2021_SE28.pdf,observada
+2021,28,14,Morona Santiago,2021_SE28.pdf,observada
+2021,28,15,Napo,2021_SE28.pdf,observada
+2021,28,16,Pastaza,2021_SE28.pdf,observada
+2021,28,17,Pichincha,2021_SE28.pdf,observada
+2021,28,18,Tungurahua,2021_SE28.pdf,observada
+2021,28,19,Zamora Chinchipe,2021_SE28.pdf,observada
+2021,28,20,Galápagos,2021_SE28.pdf,observada
+2021,28,21,Sucumbíos,2021_SE28.pdf,observada
+2021,28,22,Orellana,2021_SE28.pdf,observada
+2021,28,23,Santo Domingo de los Tsáchilas,2021_SE28.pdf,observada
+2021,28,24,Santa Elena,2021_SE28.pdf,observada
+2021,29,01,Azuay,2021_SE29.pdf,observada
+2021,29,02,Bolívar,2021_SE29.pdf,observada
+2021,29,03,Cañar,2021_SE29.pdf,observada
+2021,29,04,Carchi,2021_SE29.pdf,ausente_en_pdf
+2021,29,05,Cotopaxi,2021_SE29.pdf,observada
+2021,29,06,Chimborazo,2021_SE29.pdf,observada
+2021,29,07,El Oro,2021_SE29.pdf,observada
+2021,29,08,Esmeraldas,2021_SE29.pdf,observada
+2021,29,09,Guayas,2021_SE29.pdf,observada
+2021,29,10,Imbabura,2021_SE29.pdf,observada
+2021,29,11,Loja,2021_SE29.pdf,observada
+2021,29,12,Los Ríos,2021_SE29.pdf,observada
+2021,29,13,Manabí,2021_SE29.pdf,observada
+2021,29,14,Morona Santiago,2021_SE29.pdf,observada
+2021,29,15,Napo,2021_SE29.pdf,observada
+2021,29,16,Pastaza,2021_SE29.pdf,observada
+2021,29,17,Pichincha,2021_SE29.pdf,observada
+2021,29,18,Tungurahua,2021_SE29.pdf,observada
+2021,29,19,Zamora Chinchipe,2021_SE29.pdf,observada
+2021,29,20,Galápagos,2021_SE29.pdf,observada
+2021,29,21,Sucumbíos,2021_SE29.pdf,observada
+2021,29,22,Orellana,2021_SE29.pdf,observada
+2021,29,23,Santo Domingo de los Tsáchilas,2021_SE29.pdf,observada
+2021,29,24,Santa Elena,2021_SE29.pdf,observada
+2022,23,01,Azuay,2022_SE23.pdf,observada
+2022,23,02,Bolívar,2022_SE23.pdf,observada
+2022,23,03,Cañar,2022_SE23.pdf,observada
+2022,23,04,Carchi,2022_SE23.pdf,ausente_en_pdf
+2022,23,05,Cotopaxi,2022_SE23.pdf,observada
+2022,23,06,Chimborazo,2022_SE23.pdf,observada
+2022,23,07,El Oro,2022_SE23.pdf,observada
+2022,23,08,Esmeraldas,2022_SE23.pdf,observada
+2022,23,09,Guayas,2022_SE23.pdf,observada
+2022,23,10,Imbabura,2022_SE23.pdf,ausente_en_pdf
+2022,23,11,Loja,2022_SE23.pdf,observada
+2022,23,12,Los Ríos,2022_SE23.pdf,observada
+2022,23,13,Manabí,2022_SE23.pdf,observada
+2022,23,14,Morona Santiago,2022_SE23.pdf,observada
+2022,23,15,Napo,2022_SE23.pdf,observada
+2022,23,16,Pastaza,2022_SE23.pdf,observada
+2022,23,17,Pichincha,2022_SE23.pdf,observada
+2022,23,18,Tungurahua,2022_SE23.pdf,observada
+2022,23,19,Zamora Chinchipe,2022_SE23.pdf,observada
+2022,23,20,Galápagos,2022_SE23.pdf,observada
+2022,23,21,Sucumbíos,2022_SE23.pdf,observada
+2022,23,22,Orellana,2022_SE23.pdf,observada
+2022,23,23,Santo Domingo de los Tsáchilas,2022_SE23.pdf,observada
+2022,23,24,Santa Elena,2022_SE23.pdf,observada
+2022,24,01,Azuay,2022_SE24.pdf,observada
+2022,24,02,Bolívar,2022_SE24.pdf,observada
+2022,24,03,Cañar,2022_SE24.pdf,observada
+2022,24,04,Carchi,2022_SE24.pdf,ausente_en_pdf
+2022,24,05,Cotopaxi,2022_SE24.pdf,observada
+2022,24,06,Chimborazo,2022_SE24.pdf,observada
+2022,24,07,El Oro,2022_SE24.pdf,observada
+2022,24,08,Esmeraldas,2022_SE24.pdf,observada
+2022,24,09,Guayas,2022_SE24.pdf,observada
+2022,24,10,Imbabura,2022_SE24.pdf,ausente_en_pdf
+2022,24,11,Loja,2022_SE24.pdf,observada
+2022,24,12,Los Ríos,2022_SE24.pdf,observada
+2022,24,13,Manabí,2022_SE24.pdf,observada
+2022,24,14,Morona Santiago,2022_SE24.pdf,observada
+2022,24,15,Napo,2022_SE24.pdf,observada
+2022,24,16,Pastaza,2022_SE24.pdf,observada
+2022,24,17,Pichincha,2022_SE24.pdf,observada
+2022,24,18,Tungurahua,2022_SE24.pdf,observada
+2022,24,19,Zamora Chinchipe,2022_SE24.pdf,observada
+2022,24,20,Galápagos,2022_SE24.pdf,observada
+2022,24,21,Sucumbíos,2022_SE24.pdf,observada
+2022,24,22,Orellana,2022_SE24.pdf,observada
+2022,24,23,Santo Domingo de los Tsáchilas,2022_SE24.pdf,observada
+2022,24,24,Santa Elena,2022_SE24.pdf,observada
+2022,25,01,Azuay,2022_SE25.pdf,observada
+2022,25,02,Bolívar,2022_SE25.pdf,observada
+2022,25,03,Cañar,2022_SE25.pdf,observada
+2022,25,04,Carchi,2022_SE25.pdf,ausente_en_pdf
+2022,25,05,Cotopaxi,2022_SE25.pdf,observada
+2022,25,06,Chimborazo,2022_SE25.pdf,observada
+2022,25,07,El Oro,2022_SE25.pdf,observada
+2022,25,08,Esmeraldas,2022_SE25.pdf,observada
+2022,25,09,Guayas,2022_SE25.pdf,observada
+2022,25,10,Imbabura,2022_SE25.pdf,ausente_en_pdf
+2022,25,11,Loja,2022_SE25.pdf,observada
+2022,25,12,Los Ríos,2022_SE25.pdf,observada
+2022,25,13,Manabí,2022_SE25.pdf,observada
+2022,25,14,Morona Santiago,2022_SE25.pdf,observada
+2022,25,15,Napo,2022_SE25.pdf,observada
+2022,25,16,Pastaza,2022_SE25.pdf,observada
+2022,25,17,Pichincha,2022_SE25.pdf,observada
+2022,25,18,Tungurahua,2022_SE25.pdf,observada
+2022,25,19,Zamora Chinchipe,2022_SE25.pdf,observada
+2022,25,20,Galápagos,2022_SE25.pdf,observada
+2022,25,21,Sucumbíos,2022_SE25.pdf,observada
+2022,25,22,Orellana,2022_SE25.pdf,observada
+2022,25,23,Santo Domingo de los Tsáchilas,2022_SE25.pdf,observada
+2022,25,24,Santa Elena,2022_SE25.pdf,observada
+2022,26,01,Azuay,2022_SE26.pdf,observada
+2022,26,02,Bolívar,2022_SE26.pdf,observada
+2022,26,03,Cañar,2022_SE26.pdf,observada
+2022,26,04,Carchi,2022_SE26.pdf,ausente_en_pdf
+2022,26,05,Cotopaxi,2022_SE26.pdf,observada
+2022,26,06,Chimborazo,2022_SE26.pdf,observada
+2022,26,07,El Oro,2022_SE26.pdf,observada
+2022,26,08,Esmeraldas,2022_SE26.pdf,observada
+2022,26,09,Guayas,2022_SE26.pdf,observada
+2022,26,10,Imbabura,2022_SE26.pdf,ausente_en_pdf
+2022,26,11,Loja,2022_SE26.pdf,observada
+2022,26,12,Los Ríos,2022_SE26.pdf,observada
+2022,26,13,Manabí,2022_SE26.pdf,observada
+2022,26,14,Morona Santiago,2022_SE26.pdf,observada
+2022,26,15,Napo,2022_SE26.pdf,observada
+2022,26,16,Pastaza,2022_SE26.pdf,observada
+2022,26,17,Pichincha,2022_SE26.pdf,observada
+2022,26,18,Tungurahua,2022_SE26.pdf,observada
+2022,26,19,Zamora Chinchipe,2022_SE26.pdf,observada
+2022,26,20,Galápagos,2022_SE26.pdf,observada
+2022,26,21,Sucumbíos,2022_SE26.pdf,observada
+2022,26,22,Orellana,2022_SE26.pdf,observada
+2022,26,23,Santo Domingo de los Tsáchilas,2022_SE26.pdf,observada
+2022,26,24,Santa Elena,2022_SE26.pdf,observada
+2022,27,01,Azuay,2022_SE27.pdf,observada
+2022,27,02,Bolívar,2022_SE27.pdf,observada
+2022,27,03,Cañar,2022_SE27.pdf,observada
+2022,27,04,Carchi,2022_SE27.pdf,ausente_en_pdf
+2022,27,05,Cotopaxi,2022_SE27.pdf,observada
+2022,27,06,Chimborazo,2022_SE27.pdf,observada
+2022,27,07,El Oro,2022_SE27.pdf,observada
+2022,27,08,Esmeraldas,2022_SE27.pdf,observada
+2022,27,09,Guayas,2022_SE27.pdf,observada
+2022,27,10,Imbabura,2022_SE27.pdf,ausente_en_pdf
+2022,27,11,Loja,2022_SE27.pdf,observada
+2022,27,12,Los Ríos,2022_SE27.pdf,observada
+2022,27,13,Manabí,2022_SE27.pdf,observada
+2022,27,14,Morona Santiago,2022_SE27.pdf,observada
+2022,27,15,Napo,2022_SE27.pdf,observada
+2022,27,16,Pastaza,2022_SE27.pdf,observada
+2022,27,17,Pichincha,2022_SE27.pdf,observada
+2022,27,18,Tungurahua,2022_SE27.pdf,observada
+2022,27,19,Zamora Chinchipe,2022_SE27.pdf,observada
+2022,27,20,Galápagos,2022_SE27.pdf,observada
+2022,27,21,Sucumbíos,2022_SE27.pdf,observada
+2022,27,22,Orellana,2022_SE27.pdf,observada
+2022,27,23,Santo Domingo de los Tsáchilas,2022_SE27.pdf,observada
+2022,27,24,Santa Elena,2022_SE27.pdf,observada
+2022,28,01,Azuay,2022_SE28.pdf,observada
+2022,28,02,Bolívar,2022_SE28.pdf,observada
+2022,28,03,Cañar,2022_SE28.pdf,observada
+2022,28,04,Carchi,2022_SE28.pdf,ausente_en_pdf
+2022,28,05,Cotopaxi,2022_SE28.pdf,observada
+2022,28,06,Chimborazo,2022_SE28.pdf,observada
+2022,28,07,El Oro,2022_SE28.pdf,observada
+2022,28,08,Esmeraldas,2022_SE28.pdf,observada
+2022,28,09,Guayas,2022_SE28.pdf,observada
+2022,28,10,Imbabura,2022_SE28.pdf,ausente_en_pdf
+2022,28,11,Loja,2022_SE28.pdf,observada
+2022,28,12,Los Ríos,2022_SE28.pdf,observada
+2022,28,13,Manabí,2022_SE28.pdf,observada
+2022,28,14,Morona Santiago,2022_SE28.pdf,observada
+2022,28,15,Napo,2022_SE28.pdf,observada
+2022,28,16,Pastaza,2022_SE28.pdf,observada
+2022,28,17,Pichincha,2022_SE28.pdf,observada
+2022,28,18,Tungurahua,2022_SE28.pdf,observada
+2022,28,19,Zamora Chinchipe,2022_SE28.pdf,observada
+2022,28,20,Galápagos,2022_SE28.pdf,observada
+2022,28,21,Sucumbíos,2022_SE28.pdf,observada
+2022,28,22,Orellana,2022_SE28.pdf,observada
+2022,28,23,Santo Domingo de los Tsáchilas,2022_SE28.pdf,observada
+2022,28,24,Santa Elena,2022_SE28.pdf,observada
+2022,29,01,Azuay,2022_SE29.pdf,observada
+2022,29,02,Bolívar,2022_SE29.pdf,observada
+2022,29,03,Cañar,2022_SE29.pdf,observada
+2022,29,04,Carchi,2022_SE29.pdf,ausente_en_pdf
+2022,29,05,Cotopaxi,2022_SE29.pdf,observada
+2022,29,06,Chimborazo,2022_SE29.pdf,observada
+2022,29,07,El Oro,2022_SE29.pdf,observada
+2022,29,08,Esmeraldas,2022_SE29.pdf,observada
+2022,29,09,Guayas,2022_SE29.pdf,observada
+2022,29,10,Imbabura,2022_SE29.pdf,ausente_en_pdf
+2022,29,11,Loja,2022_SE29.pdf,observada
+2022,29,12,Los Ríos,2022_SE29.pdf,observada
+2022,29,13,Manabí,2022_SE29.pdf,observada
+2022,29,14,Morona Santiago,2022_SE29.pdf,observada
+2022,29,15,Napo,2022_SE29.pdf,observada
+2022,29,16,Pastaza,2022_SE29.pdf,observada
+2022,29,17,Pichincha,2022_SE29.pdf,observada
+2022,29,18,Tungurahua,2022_SE29.pdf,observada
+2022,29,19,Zamora Chinchipe,2022_SE29.pdf,observada
+2022,29,20,Galápagos,2022_SE29.pdf,observada
+2022,29,21,Sucumbíos,2022_SE29.pdf,observada
+2022,29,22,Orellana,2022_SE29.pdf,observada
+2022,29,23,Santo Domingo de los Tsáchilas,2022_SE29.pdf,observada
+2022,29,24,Santa Elena,2022_SE29.pdf,observada
+2022,30,01,Azuay,2022_SE30.pdf,observada
+2022,30,02,Bolívar,2022_SE30.pdf,observada
+2022,30,03,Cañar,2022_SE30.pdf,observada
+2022,30,04,Carchi,2022_SE30.pdf,observada
+2022,30,05,Cotopaxi,2022_SE30.pdf,observada
+2022,30,06,Chimborazo,2022_SE30.pdf,observada
+2022,30,07,El Oro,2022_SE30.pdf,observada
+2022,30,08,Esmeraldas,2022_SE30.pdf,observada
+2022,30,09,Guayas,2022_SE30.pdf,observada
+2022,30,10,Imbabura,2022_SE30.pdf,observada
+2022,30,11,Loja,2022_SE30.pdf,observada
+2022,30,12,Los Ríos,2022_SE30.pdf,observada
+2022,30,13,Manabí,2022_SE30.pdf,observada
+2022,30,14,Morona Santiago,2022_SE30.pdf,observada
+2022,30,15,Napo,2022_SE30.pdf,observada
+2022,30,16,Pastaza,2022_SE30.pdf,observada
+2022,30,17,Pichincha,2022_SE30.pdf,observada
+2022,30,18,Tungurahua,2022_SE30.pdf,observada
+2022,30,19,Zamora Chinchipe,2022_SE30.pdf,observada
+2022,30,20,Galápagos,2022_SE30.pdf,observada
+2022,30,21,Sucumbíos,2022_SE30.pdf,observada
+2022,30,22,Orellana,2022_SE30.pdf,observada
+2022,30,23,Santo Domingo de los Tsáchilas,2022_SE30.pdf,observada
+2022,30,24,Santa Elena,2022_SE30.pdf,observada
+2022,31,01,Azuay,2022_SE31.pdf,observada
+2022,31,02,Bolívar,2022_SE31.pdf,observada
+2022,31,03,Cañar,2022_SE31.pdf,observada
+2022,31,04,Carchi,2022_SE31.pdf,observada
+2022,31,05,Cotopaxi,2022_SE31.pdf,observada
+2022,31,06,Chimborazo,2022_SE31.pdf,observada
+2022,31,07,El Oro,2022_SE31.pdf,observada
+2022,31,08,Esmeraldas,2022_SE31.pdf,observada
+2022,31,09,Guayas,2022_SE31.pdf,observada
+2022,31,10,Imbabura,2022_SE31.pdf,observada
+2022,31,11,Loja,2022_SE31.pdf,observada
+2022,31,12,Los Ríos,2022_SE31.pdf,observada
+2022,31,13,Manabí,2022_SE31.pdf,observada
+2022,31,14,Morona Santiago,2022_SE31.pdf,observada
+2022,31,15,Napo,2022_SE31.pdf,observada
+2022,31,16,Pastaza,2022_SE31.pdf,observada
+2022,31,17,Pichincha,2022_SE31.pdf,observada
+2022,31,18,Tungurahua,2022_SE31.pdf,observada
+2022,31,19,Zamora Chinchipe,2022_SE31.pdf,observada
+2022,31,20,Galápagos,2022_SE31.pdf,observada
+2022,31,21,Sucumbíos,2022_SE31.pdf,observada
+2022,31,22,Orellana,2022_SE31.pdf,observada
+2022,31,23,Santo Domingo de los Tsáchilas,2022_SE31.pdf,observada
+2022,31,24,Santa Elena,2022_SE31.pdf,observada
+2022,32,01,Azuay,2022_SE32.pdf,observada
+2022,32,02,Bolívar,2022_SE32.pdf,observada
+2022,32,03,Cañar,2022_SE32.pdf,observada
+2022,32,04,Carchi,2022_SE32.pdf,observada
+2022,32,05,Cotopaxi,2022_SE32.pdf,observada
+2022,32,06,Chimborazo,2022_SE32.pdf,observada
+2022,32,07,El Oro,2022_SE32.pdf,observada
+2022,32,08,Esmeraldas,2022_SE32.pdf,observada
+2022,32,09,Guayas,2022_SE32.pdf,observada
+2022,32,10,Imbabura,2022_SE32.pdf,observada
+2022,32,11,Loja,2022_SE32.pdf,observada
+2022,32,12,Los Ríos,2022_SE32.pdf,observada
+2022,32,13,Manabí,2022_SE32.pdf,observada
+2022,32,14,Morona Santiago,2022_SE32.pdf,observada
+2022,32,15,Napo,2022_SE32.pdf,observada
+2022,32,16,Pastaza,2022_SE32.pdf,observada
+2022,32,17,Pichincha,2022_SE32.pdf,observada
+2022,32,18,Tungurahua,2022_SE32.pdf,observada
+2022,32,19,Zamora Chinchipe,2022_SE32.pdf,observada
+2022,32,20,Galápagos,2022_SE32.pdf,observada
+2022,32,21,Sucumbíos,2022_SE32.pdf,observada
+2022,32,22,Orellana,2022_SE32.pdf,observada
+2022,32,23,Santo Domingo de los Tsáchilas,2022_SE32.pdf,observada
+2022,32,24,Santa Elena,2022_SE32.pdf,observada
+2022,33,01,Azuay,2022_SE33.pdf,observada
+2022,33,02,Bolívar,2022_SE33.pdf,observada
+2022,33,03,Cañar,2022_SE33.pdf,observada
+2022,33,04,Carchi,2022_SE33.pdf,observada
+2022,33,05,Cotopaxi,2022_SE33.pdf,observada
+2022,33,06,Chimborazo,2022_SE33.pdf,observada
+2022,33,07,El Oro,2022_SE33.pdf,observada
+2022,33,08,Esmeraldas,2022_SE33.pdf,observada
+2022,33,09,Guayas,2022_SE33.pdf,observada
+2022,33,10,Imbabura,2022_SE33.pdf,observada
+2022,33,11,Loja,2022_SE33.pdf,observada
+2022,33,12,Los Ríos,2022_SE33.pdf,observada
+2022,33,13,Manabí,2022_SE33.pdf,observada
+2022,33,14,Morona Santiago,2022_SE33.pdf,observada
+2022,33,15,Napo,2022_SE33.pdf,observada
+2022,33,16,Pastaza,2022_SE33.pdf,observada
+2022,33,17,Pichincha,2022_SE33.pdf,observada
+2022,33,18,Tungurahua,2022_SE33.pdf,observada
+2022,33,19,Zamora Chinchipe,2022_SE33.pdf,observada
+2022,33,20,Galápagos,2022_SE33.pdf,observada
+2022,33,21,Sucumbíos,2022_SE33.pdf,observada
+2022,33,22,Orellana,2022_SE33.pdf,observada
+2022,33,23,Santo Domingo de los Tsáchilas,2022_SE33.pdf,observada
+2022,33,24,Santa Elena,2022_SE33.pdf,observada
+2022,34,01,Azuay,2022_SE34.pdf,observada
+2022,34,02,Bolívar,2022_SE34.pdf,observada
+2022,34,03,Cañar,2022_SE34.pdf,observada
+2022,34,04,Carchi,2022_SE34.pdf,observada
+2022,34,05,Cotopaxi,2022_SE34.pdf,observada
+2022,34,06,Chimborazo,2022_SE34.pdf,observada
+2022,34,07,El Oro,2022_SE34.pdf,observada
+2022,34,08,Esmeraldas,2022_SE34.pdf,observada
+2022,34,09,Guayas,2022_SE34.pdf,observada
+2022,34,10,Imbabura,2022_SE34.pdf,observada
+2022,34,11,Loja,2022_SE34.pdf,observada
+2022,34,12,Los Ríos,2022_SE34.pdf,observada
+2022,34,13,Manabí,2022_SE34.pdf,observada
+2022,34,14,Morona Santiago,2022_SE34.pdf,observada
+2022,34,15,Napo,2022_SE34.pdf,observada
+2022,34,16,Pastaza,2022_SE34.pdf,observada
+2022,34,17,Pichincha,2022_SE34.pdf,observada
+2022,34,18,Tungurahua,2022_SE34.pdf,observada
+2022,34,19,Zamora Chinchipe,2022_SE34.pdf,observada
+2022,34,20,Galápagos,2022_SE34.pdf,observada
+2022,34,21,Sucumbíos,2022_SE34.pdf,observada
+2022,34,22,Orellana,2022_SE34.pdf,observada
+2022,34,23,Santo Domingo de los Tsáchilas,2022_SE34.pdf,observada
+2022,34,24,Santa Elena,2022_SE34.pdf,observada
+2022,35,01,Azuay,2022_SE35.pdf,observada
+2022,35,02,Bolívar,2022_SE35.pdf,observada
+2022,35,03,Cañar,2022_SE35.pdf,observada
+2022,35,04,Carchi,2022_SE35.pdf,observada
+2022,35,05,Cotopaxi,2022_SE35.pdf,observada
+2022,35,06,Chimborazo,2022_SE35.pdf,observada
+2022,35,07,El Oro,2022_SE35.pdf,observada
+2022,35,08,Esmeraldas,2022_SE35.pdf,observada
+2022,35,09,Guayas,2022_SE35.pdf,observada
+2022,35,10,Imbabura,2022_SE35.pdf,observada
+2022,35,11,Loja,2022_SE35.pdf,observada
+2022,35,12,Los Ríos,2022_SE35.pdf,observada
+2022,35,13,Manabí,2022_SE35.pdf,observada
+2022,35,14,Morona Santiago,2022_SE35.pdf,observada
+2022,35,15,Napo,2022_SE35.pdf,observada
+2022,35,16,Pastaza,2022_SE35.pdf,observada
+2022,35,17,Pichincha,2022_SE35.pdf,observada
+2022,35,18,Tungurahua,2022_SE35.pdf,observada
+2022,35,19,Zamora Chinchipe,2022_SE35.pdf,observada
+2022,35,20,Galápagos,2022_SE35.pdf,observada
+2022,35,21,Sucumbíos,2022_SE35.pdf,observada
+2022,35,22,Orellana,2022_SE35.pdf,observada
+2022,35,23,Santo Domingo de los Tsáchilas,2022_SE35.pdf,observada
+2022,35,24,Santa Elena,2022_SE35.pdf,observada
+2022,36,01,Azuay,2022_SE36.pdf,observada
+2022,36,02,Bolívar,2022_SE36.pdf,observada
+2022,36,03,Cañar,2022_SE36.pdf,observada
+2022,36,04,Carchi,2022_SE36.pdf,observada
+2022,36,05,Cotopaxi,2022_SE36.pdf,observada
+2022,36,06,Chimborazo,2022_SE36.pdf,observada
+2022,36,07,El Oro,2022_SE36.pdf,observada
+2022,36,08,Esmeraldas,2022_SE36.pdf,observada
+2022,36,09,Guayas,2022_SE36.pdf,observada
+2022,36,10,Imbabura,2022_SE36.pdf,observada
+2022,36,11,Loja,2022_SE36.pdf,observada
+2022,36,12,Los Ríos,2022_SE36.pdf,observada
+2022,36,13,Manabí,2022_SE36.pdf,observada
+2022,36,14,Morona Santiago,2022_SE36.pdf,observada
+2022,36,15,Napo,2022_SE36.pdf,observada
+2022,36,16,Pastaza,2022_SE36.pdf,observada
+2022,36,17,Pichincha,2022_SE36.pdf,observada
+2022,36,18,Tungurahua,2022_SE36.pdf,observada
+2022,36,19,Zamora Chinchipe,2022_SE36.pdf,observada
+2022,36,20,Galápagos,2022_SE36.pdf,observada
+2022,36,21,Sucumbíos,2022_SE36.pdf,observada
+2022,36,22,Orellana,2022_SE36.pdf,observada
+2022,36,23,Santo Domingo de los Tsáchilas,2022_SE36.pdf,observada
+2022,36,24,Santa Elena,2022_SE36.pdf,observada
+2022,37,01,Azuay,2022_SE37.pdf,observada
+2022,37,02,Bolívar,2022_SE37.pdf,observada
+2022,37,03,Cañar,2022_SE37.pdf,observada
+2022,37,04,Carchi,2022_SE37.pdf,observada
+2022,37,05,Cotopaxi,2022_SE37.pdf,observada
+2022,37,06,Chimborazo,2022_SE37.pdf,observada
+2022,37,07,El Oro,2022_SE37.pdf,observada
+2022,37,08,Esmeraldas,2022_SE37.pdf,observada
+2022,37,09,Guayas,2022_SE37.pdf,observada
+2022,37,10,Imbabura,2022_SE37.pdf,observada
+2022,37,11,Loja,2022_SE37.pdf,observada
+2022,37,12,Los Ríos,2022_SE37.pdf,observada
+2022,37,13,Manabí,2022_SE37.pdf,observada
+2022,37,14,Morona Santiago,2022_SE37.pdf,observada
+2022,37,15,Napo,2022_SE37.pdf,observada
+2022,37,16,Pastaza,2022_SE37.pdf,observada
+2022,37,17,Pichincha,2022_SE37.pdf,observada
+2022,37,18,Tungurahua,2022_SE37.pdf,observada
+2022,37,19,Zamora Chinchipe,2022_SE37.pdf,observada
+2022,37,20,Galápagos,2022_SE37.pdf,observada
+2022,37,21,Sucumbíos,2022_SE37.pdf,observada
+2022,37,22,Orellana,2022_SE37.pdf,observada
+2022,37,23,Santo Domingo de los Tsáchilas,2022_SE37.pdf,observada
+2022,37,24,Santa Elena,2022_SE37.pdf,observada
+2022,39,01,Azuay,2022_SE39.pdf,observada
+2022,39,02,Bolívar,2022_SE39.pdf,observada
+2022,39,03,Cañar,2022_SE39.pdf,observada
+2022,39,04,Carchi,2022_SE39.pdf,observada
+2022,39,05,Cotopaxi,2022_SE39.pdf,observada
+2022,39,06,Chimborazo,2022_SE39.pdf,observada
+2022,39,07,El Oro,2022_SE39.pdf,observada
+2022,39,08,Esmeraldas,2022_SE39.pdf,observada
+2022,39,09,Guayas,2022_SE39.pdf,observada
+2022,39,10,Imbabura,2022_SE39.pdf,observada
+2022,39,11,Loja,2022_SE39.pdf,observada
+2022,39,12,Los Ríos,2022_SE39.pdf,observada
+2022,39,13,Manabí,2022_SE39.pdf,observada
+2022,39,14,Morona Santiago,2022_SE39.pdf,observada
+2022,39,15,Napo,2022_SE39.pdf,observada
+2022,39,16,Pastaza,2022_SE39.pdf,observada
+2022,39,17,Pichincha,2022_SE39.pdf,observada
+2022,39,18,Tungurahua,2022_SE39.pdf,observada
+2022,39,19,Zamora Chinchipe,2022_SE39.pdf,observada
+2022,39,20,Galápagos,2022_SE39.pdf,observada
+2022,39,21,Sucumbíos,2022_SE39.pdf,observada
+2022,39,22,Orellana,2022_SE39.pdf,observada
+2022,39,23,Santo Domingo de los Tsáchilas,2022_SE39.pdf,observada
+2022,39,24,Santa Elena,2022_SE39.pdf,observada
+2022,41,01,Azuay,2022_SE41.pdf,observada
+2022,41,02,Bolívar,2022_SE41.pdf,observada
+2022,41,03,Cañar,2022_SE41.pdf,observada
+2022,41,04,Carchi,2022_SE41.pdf,observada
+2022,41,05,Cotopaxi,2022_SE41.pdf,observada
+2022,41,06,Chimborazo,2022_SE41.pdf,observada
+2022,41,07,El Oro,2022_SE41.pdf,observada
+2022,41,08,Esmeraldas,2022_SE41.pdf,observada
+2022,41,09,Guayas,2022_SE41.pdf,observada
+2022,41,10,Imbabura,2022_SE41.pdf,observada
+2022,41,11,Loja,2022_SE41.pdf,observada
+2022,41,12,Los Ríos,2022_SE41.pdf,observada
+2022,41,13,Manabí,2022_SE41.pdf,observada
+2022,41,14,Morona Santiago,2022_SE41.pdf,observada
+2022,41,15,Napo,2022_SE41.pdf,observada
+2022,41,16,Pastaza,2022_SE41.pdf,observada
+2022,41,17,Pichincha,2022_SE41.pdf,observada
+2022,41,18,Tungurahua,2022_SE41.pdf,observada
+2022,41,19,Zamora Chinchipe,2022_SE41.pdf,observada
+2022,41,20,Galápagos,2022_SE41.pdf,observada
+2022,41,21,Sucumbíos,2022_SE41.pdf,observada
+2022,41,22,Orellana,2022_SE41.pdf,observada
+2022,41,23,Santo Domingo de los Tsáchilas,2022_SE41.pdf,observada
+2022,41,24,Santa Elena,2022_SE41.pdf,observada
+2022,42,01,Azuay,2022_SE42.pdf,observada
+2022,42,02,Bolívar,2022_SE42.pdf,observada
+2022,42,03,Cañar,2022_SE42.pdf,observada
+2022,42,04,Carchi,2022_SE42.pdf,observada
+2022,42,05,Cotopaxi,2022_SE42.pdf,observada
+2022,42,06,Chimborazo,2022_SE42.pdf,observada
+2022,42,07,El Oro,2022_SE42.pdf,observada
+2022,42,08,Esmeraldas,2022_SE42.pdf,observada
+2022,42,09,Guayas,2022_SE42.pdf,observada
+2022,42,10,Imbabura,2022_SE42.pdf,observada
+2022,42,11,Loja,2022_SE42.pdf,observada
+2022,42,12,Los Ríos,2022_SE42.pdf,observada
+2022,42,13,Manabí,2022_SE42.pdf,observada
+2022,42,14,Morona Santiago,2022_SE42.pdf,observada
+2022,42,15,Napo,2022_SE42.pdf,observada
+2022,42,16,Pastaza,2022_SE42.pdf,observada
+2022,42,17,Pichincha,2022_SE42.pdf,observada
+2022,42,18,Tungurahua,2022_SE42.pdf,observada
+2022,42,19,Zamora Chinchipe,2022_SE42.pdf,observada
+2022,42,20,Galápagos,2022_SE42.pdf,observada
+2022,42,21,Sucumbíos,2022_SE42.pdf,observada
+2022,42,22,Orellana,2022_SE42.pdf,observada
+2022,42,23,Santo Domingo de los Tsáchilas,2022_SE42.pdf,observada
+2022,42,24,Santa Elena,2022_SE42.pdf,observada
+2022,43,01,Azuay,2022_SE43.pdf,observada
+2022,43,02,Bolívar,2022_SE43.pdf,observada
+2022,43,03,Cañar,2022_SE43.pdf,observada
+2022,43,04,Carchi,2022_SE43.pdf,observada
+2022,43,05,Cotopaxi,2022_SE43.pdf,observada
+2022,43,06,Chimborazo,2022_SE43.pdf,observada
+2022,43,07,El Oro,2022_SE43.pdf,observada
+2022,43,08,Esmeraldas,2022_SE43.pdf,observada
+2022,43,09,Guayas,2022_SE43.pdf,observada
+2022,43,10,Imbabura,2022_SE43.pdf,observada
+2022,43,11,Loja,2022_SE43.pdf,observada
+2022,43,12,Los Ríos,2022_SE43.pdf,observada
+2022,43,13,Manabí,2022_SE43.pdf,observada
+2022,43,14,Morona Santiago,2022_SE43.pdf,observada
+2022,43,15,Napo,2022_SE43.pdf,observada
+2022,43,16,Pastaza,2022_SE43.pdf,observada
+2022,43,17,Pichincha,2022_SE43.pdf,observada
+2022,43,18,Tungurahua,2022_SE43.pdf,observada
+2022,43,19,Zamora Chinchipe,2022_SE43.pdf,observada
+2022,43,20,Galápagos,2022_SE43.pdf,observada
+2022,43,21,Sucumbíos,2022_SE43.pdf,observada
+2022,43,22,Orellana,2022_SE43.pdf,observada
+2022,43,23,Santo Domingo de los Tsáchilas,2022_SE43.pdf,observada
+2022,43,24,Santa Elena,2022_SE43.pdf,observada
+2022,44,01,Azuay,2022_SE44.pdf,observada
+2022,44,02,Bolívar,2022_SE44.pdf,observada
+2022,44,03,Cañar,2022_SE44.pdf,observada
+2022,44,04,Carchi,2022_SE44.pdf,observada
+2022,44,05,Cotopaxi,2022_SE44.pdf,observada
+2022,44,06,Chimborazo,2022_SE44.pdf,observada
+2022,44,07,El Oro,2022_SE44.pdf,observada
+2022,44,08,Esmeraldas,2022_SE44.pdf,observada
+2022,44,09,Guayas,2022_SE44.pdf,observada
+2022,44,10,Imbabura,2022_SE44.pdf,observada
+2022,44,11,Loja,2022_SE44.pdf,observada
+2022,44,12,Los Ríos,2022_SE44.pdf,observada
+2022,44,13,Manabí,2022_SE44.pdf,observada
+2022,44,14,Morona Santiago,2022_SE44.pdf,observada
+2022,44,15,Napo,2022_SE44.pdf,observada
+2022,44,16,Pastaza,2022_SE44.pdf,observada
+2022,44,17,Pichincha,2022_SE44.pdf,observada
+2022,44,18,Tungurahua,2022_SE44.pdf,observada
+2022,44,19,Zamora Chinchipe,2022_SE44.pdf,observada
+2022,44,20,Galápagos,2022_SE44.pdf,observada
+2022,44,21,Sucumbíos,2022_SE44.pdf,observada
+2022,44,22,Orellana,2022_SE44.pdf,observada
+2022,44,23,Santo Domingo de los Tsáchilas,2022_SE44.pdf,observada
+2022,44,24,Santa Elena,2022_SE44.pdf,observada
+2022,45,01,Azuay,2022_SE45.pdf,observada
+2022,45,02,Bolívar,2022_SE45.pdf,observada
+2022,45,03,Cañar,2022_SE45.pdf,observada
+2022,45,04,Carchi,2022_SE45.pdf,observada
+2022,45,05,Cotopaxi,2022_SE45.pdf,observada
+2022,45,06,Chimborazo,2022_SE45.pdf,observada
+2022,45,07,El Oro,2022_SE45.pdf,observada
+2022,45,08,Esmeraldas,2022_SE45.pdf,observada
+2022,45,09,Guayas,2022_SE45.pdf,observada
+2022,45,10,Imbabura,2022_SE45.pdf,observada
+2022,45,11,Loja,2022_SE45.pdf,observada
+2022,45,12,Los Ríos,2022_SE45.pdf,observada
+2022,45,13,Manabí,2022_SE45.pdf,observada
+2022,45,14,Morona Santiago,2022_SE45.pdf,observada
+2022,45,15,Napo,2022_SE45.pdf,observada
+2022,45,16,Pastaza,2022_SE45.pdf,observada
+2022,45,17,Pichincha,2022_SE45.pdf,observada
+2022,45,18,Tungurahua,2022_SE45.pdf,observada
+2022,45,19,Zamora Chinchipe,2022_SE45.pdf,observada
+2022,45,20,Galápagos,2022_SE45.pdf,observada
+2022,45,21,Sucumbíos,2022_SE45.pdf,observada
+2022,45,22,Orellana,2022_SE45.pdf,observada
+2022,45,23,Santo Domingo de los Tsáchilas,2022_SE45.pdf,observada
+2022,45,24,Santa Elena,2022_SE45.pdf,observada
+2022,46,01,Azuay,2022_SE46.pdf,observada
+2022,46,02,Bolívar,2022_SE46.pdf,observada
+2022,46,03,Cañar,2022_SE46.pdf,observada
+2022,46,04,Carchi,2022_SE46.pdf,observada
+2022,46,05,Cotopaxi,2022_SE46.pdf,observada
+2022,46,06,Chimborazo,2022_SE46.pdf,observada
+2022,46,07,El Oro,2022_SE46.pdf,observada
+2022,46,08,Esmeraldas,2022_SE46.pdf,observada
+2022,46,09,Guayas,2022_SE46.pdf,observada
+2022,46,10,Imbabura,2022_SE46.pdf,observada
+2022,46,11,Loja,2022_SE46.pdf,observada
+2022,46,12,Los Ríos,2022_SE46.pdf,observada
+2022,46,13,Manabí,2022_SE46.pdf,observada
+2022,46,14,Morona Santiago,2022_SE46.pdf,observada
+2022,46,15,Napo,2022_SE46.pdf,observada
+2022,46,16,Pastaza,2022_SE46.pdf,observada
+2022,46,17,Pichincha,2022_SE46.pdf,observada
+2022,46,18,Tungurahua,2022_SE46.pdf,observada
+2022,46,19,Zamora Chinchipe,2022_SE46.pdf,observada
+2022,46,20,Galápagos,2022_SE46.pdf,observada
+2022,46,21,Sucumbíos,2022_SE46.pdf,observada
+2022,46,22,Orellana,2022_SE46.pdf,observada
+2022,46,23,Santo Domingo de los Tsáchilas,2022_SE46.pdf,observada
+2022,46,24,Santa Elena,2022_SE46.pdf,observada
+2022,47,01,Azuay,2022_SE47.pdf,observada
+2022,47,02,Bolívar,2022_SE47.pdf,observada
+2022,47,03,Cañar,2022_SE47.pdf,observada
+2022,47,04,Carchi,2022_SE47.pdf,observada
+2022,47,05,Cotopaxi,2022_SE47.pdf,observada
+2022,47,06,Chimborazo,2022_SE47.pdf,observada
+2022,47,07,El Oro,2022_SE47.pdf,observada
+2022,47,08,Esmeraldas,2022_SE47.pdf,observada
+2022,47,09,Guayas,2022_SE47.pdf,observada
+2022,47,10,Imbabura,2022_SE47.pdf,observada
+2022,47,11,Loja,2022_SE47.pdf,observada
+2022,47,12,Los Ríos,2022_SE47.pdf,observada
+2022,47,13,Manabí,2022_SE47.pdf,observada
+2022,47,14,Morona Santiago,2022_SE47.pdf,observada
+2022,47,15,Napo,2022_SE47.pdf,observada
+2022,47,16,Pastaza,2022_SE47.pdf,observada
+2022,47,17,Pichincha,2022_SE47.pdf,observada
+2022,47,18,Tungurahua,2022_SE47.pdf,observada
+2022,47,19,Zamora Chinchipe,2022_SE47.pdf,observada
+2022,47,20,Galápagos,2022_SE47.pdf,observada
+2022,47,21,Sucumbíos,2022_SE47.pdf,observada
+2022,47,22,Orellana,2022_SE47.pdf,observada
+2022,47,23,Santo Domingo de los Tsáchilas,2022_SE47.pdf,observada
+2022,47,24,Santa Elena,2022_SE47.pdf,observada
+2022,48,01,Azuay,2022_SE48.pdf,observada
+2022,48,02,Bolívar,2022_SE48.pdf,observada
+2022,48,03,Cañar,2022_SE48.pdf,observada
+2022,48,04,Carchi,2022_SE48.pdf,observada
+2022,48,05,Cotopaxi,2022_SE48.pdf,observada
+2022,48,06,Chimborazo,2022_SE48.pdf,observada
+2022,48,07,El Oro,2022_SE48.pdf,observada
+2022,48,08,Esmeraldas,2022_SE48.pdf,observada
+2022,48,09,Guayas,2022_SE48.pdf,observada
+2022,48,10,Imbabura,2022_SE48.pdf,observada
+2022,48,11,Loja,2022_SE48.pdf,observada
+2022,48,12,Los Ríos,2022_SE48.pdf,observada
+2022,48,13,Manabí,2022_SE48.pdf,observada
+2022,48,14,Morona Santiago,2022_SE48.pdf,observada
+2022,48,15,Napo,2022_SE48.pdf,observada
+2022,48,16,Pastaza,2022_SE48.pdf,observada
+2022,48,17,Pichincha,2022_SE48.pdf,observada
+2022,48,18,Tungurahua,2022_SE48.pdf,observada
+2022,48,19,Zamora Chinchipe,2022_SE48.pdf,observada
+2022,48,20,Galápagos,2022_SE48.pdf,observada
+2022,48,21,Sucumbíos,2022_SE48.pdf,observada
+2022,48,22,Orellana,2022_SE48.pdf,observada
+2022,48,23,Santo Domingo de los Tsáchilas,2022_SE48.pdf,observada
+2022,48,24,Santa Elena,2022_SE48.pdf,observada
+2022,49,01,Azuay,2022_SE49.pdf,observada
+2022,49,02,Bolívar,2022_SE49.pdf,observada
+2022,49,03,Cañar,2022_SE49.pdf,observada
+2022,49,04,Carchi,2022_SE49.pdf,observada
+2022,49,05,Cotopaxi,2022_SE49.pdf,observada
+2022,49,06,Chimborazo,2022_SE49.pdf,observada
+2022,49,07,El Oro,2022_SE49.pdf,observada
+2022,49,08,Esmeraldas,2022_SE49.pdf,observada
+2022,49,09,Guayas,2022_SE49.pdf,observada
+2022,49,10,Imbabura,2022_SE49.pdf,observada
+2022,49,11,Loja,2022_SE49.pdf,observada
+2022,49,12,Los Ríos,2022_SE49.pdf,observada
+2022,49,13,Manabí,2022_SE49.pdf,observada
+2022,49,14,Morona Santiago,2022_SE49.pdf,observada
+2022,49,15,Napo,2022_SE49.pdf,observada
+2022,49,16,Pastaza,2022_SE49.pdf,observada
+2022,49,17,Pichincha,2022_SE49.pdf,observada
+2022,49,18,Tungurahua,2022_SE49.pdf,observada
+2022,49,19,Zamora Chinchipe,2022_SE49.pdf,observada
+2022,49,20,Galápagos,2022_SE49.pdf,observada
+2022,49,21,Sucumbíos,2022_SE49.pdf,observada
+2022,49,22,Orellana,2022_SE49.pdf,observada
+2022,49,23,Santo Domingo de los Tsáchilas,2022_SE49.pdf,observada
+2022,49,24,Santa Elena,2022_SE49.pdf,observada
+2022,50,01,Azuay,2022_SE50.pdf,observada
+2022,50,02,Bolívar,2022_SE50.pdf,observada
+2022,50,03,Cañar,2022_SE50.pdf,observada
+2022,50,04,Carchi,2022_SE50.pdf,observada
+2022,50,05,Cotopaxi,2022_SE50.pdf,observada
+2022,50,06,Chimborazo,2022_SE50.pdf,observada
+2022,50,07,El Oro,2022_SE50.pdf,observada
+2022,50,08,Esmeraldas,2022_SE50.pdf,observada
+2022,50,09,Guayas,2022_SE50.pdf,observada
+2022,50,10,Imbabura,2022_SE50.pdf,observada
+2022,50,11,Loja,2022_SE50.pdf,observada
+2022,50,12,Los Ríos,2022_SE50.pdf,observada
+2022,50,13,Manabí,2022_SE50.pdf,observada
+2022,50,14,Morona Santiago,2022_SE50.pdf,observada
+2022,50,15,Napo,2022_SE50.pdf,observada
+2022,50,16,Pastaza,2022_SE50.pdf,observada
+2022,50,17,Pichincha,2022_SE50.pdf,observada
+2022,50,18,Tungurahua,2022_SE50.pdf,observada
+2022,50,19,Zamora Chinchipe,2022_SE50.pdf,observada
+2022,50,20,Galápagos,2022_SE50.pdf,observada
+2022,50,21,Sucumbíos,2022_SE50.pdf,observada
+2022,50,22,Orellana,2022_SE50.pdf,observada
+2022,50,23,Santo Domingo de los Tsáchilas,2022_SE50.pdf,observada
+2022,50,24,Santa Elena,2022_SE50.pdf,observada
+2022,51,01,Azuay,2022_SE51.pdf,observada
+2022,51,02,Bolívar,2022_SE51.pdf,observada
+2022,51,03,Cañar,2022_SE51.pdf,observada
+2022,51,04,Carchi,2022_SE51.pdf,observada
+2022,51,05,Cotopaxi,2022_SE51.pdf,observada
+2022,51,06,Chimborazo,2022_SE51.pdf,observada
+2022,51,07,El Oro,2022_SE51.pdf,observada
+2022,51,08,Esmeraldas,2022_SE51.pdf,observada
+2022,51,09,Guayas,2022_SE51.pdf,observada
+2022,51,10,Imbabura,2022_SE51.pdf,observada
+2022,51,11,Loja,2022_SE51.pdf,observada
+2022,51,12,Los Ríos,2022_SE51.pdf,observada
+2022,51,13,Manabí,2022_SE51.pdf,observada
+2022,51,14,Morona Santiago,2022_SE51.pdf,observada
+2022,51,15,Napo,2022_SE51.pdf,observada
+2022,51,16,Pastaza,2022_SE51.pdf,observada
+2022,51,17,Pichincha,2022_SE51.pdf,observada
+2022,51,18,Tungurahua,2022_SE51.pdf,observada
+2022,51,19,Zamora Chinchipe,2022_SE51.pdf,observada
+2022,51,20,Galápagos,2022_SE51.pdf,observada
+2022,51,21,Sucumbíos,2022_SE51.pdf,observada
+2022,51,22,Orellana,2022_SE51.pdf,observada
+2022,51,23,Santo Domingo de los Tsáchilas,2022_SE51.pdf,observada
+2022,51,24,Santa Elena,2022_SE51.pdf,observada
+2022,52,01,Azuay,2022_SE52.pdf,observada
+2022,52,02,Bolívar,2022_SE52.pdf,observada
+2022,52,03,Cañar,2022_SE52.pdf,observada
+2022,52,04,Carchi,2022_SE52.pdf,observada
+2022,52,05,Cotopaxi,2022_SE52.pdf,observada
+2022,52,06,Chimborazo,2022_SE52.pdf,observada
+2022,52,07,El Oro,2022_SE52.pdf,observada
+2022,52,08,Esmeraldas,2022_SE52.pdf,observada
+2022,52,09,Guayas,2022_SE52.pdf,observada
+2022,52,10,Imbabura,2022_SE52.pdf,observada
+2022,52,11,Loja,2022_SE52.pdf,observada
+2022,52,12,Los Ríos,2022_SE52.pdf,observada
+2022,52,13,Manabí,2022_SE52.pdf,observada
+2022,52,14,Morona Santiago,2022_SE52.pdf,observada
+2022,52,15,Napo,2022_SE52.pdf,observada
+2022,52,16,Pastaza,2022_SE52.pdf,observada
+2022,52,17,Pichincha,2022_SE52.pdf,observada
+2022,52,18,Tungurahua,2022_SE52.pdf,observada
+2022,52,19,Zamora Chinchipe,2022_SE52.pdf,observada
+2022,52,20,Galápagos,2022_SE52.pdf,observada
+2022,52,21,Sucumbíos,2022_SE52.pdf,observada
+2022,52,22,Orellana,2022_SE52.pdf,observada
+2022,52,23,Santo Domingo de los Tsáchilas,2022_SE52.pdf,observada
+2022,52,24,Santa Elena,2022_SE52.pdf,observada
+2023,24,01,Azuay,2023_SE24.pdf,observada
+2023,24,02,Bolívar,2023_SE24.pdf,observada
+2023,24,03,Cañar,2023_SE24.pdf,observada
+2023,24,04,Carchi,2023_SE24.pdf,observada
+2023,24,05,Cotopaxi,2023_SE24.pdf,observada
+2023,24,06,Chimborazo,2023_SE24.pdf,observada
+2023,24,07,El Oro,2023_SE24.pdf,observada
+2023,24,08,Esmeraldas,2023_SE24.pdf,observada
+2023,24,09,Guayas,2023_SE24.pdf,observada
+2023,24,10,Imbabura,2023_SE24.pdf,observada
+2023,24,11,Loja,2023_SE24.pdf,observada
+2023,24,12,Los Ríos,2023_SE24.pdf,observada
+2023,24,13,Manabí,2023_SE24.pdf,observada
+2023,24,14,Morona Santiago,2023_SE24.pdf,observada
+2023,24,15,Napo,2023_SE24.pdf,observada
+2023,24,16,Pastaza,2023_SE24.pdf,observada
+2023,24,17,Pichincha,2023_SE24.pdf,observada
+2023,24,18,Tungurahua,2023_SE24.pdf,observada
+2023,24,19,Zamora Chinchipe,2023_SE24.pdf,observada
+2023,24,20,Galápagos,2023_SE24.pdf,observada
+2023,24,21,Sucumbíos,2023_SE24.pdf,observada
+2023,24,22,Orellana,2023_SE24.pdf,observada
+2023,24,23,Santo Domingo de los Tsáchilas,2023_SE24.pdf,observada
+2023,24,24,Santa Elena,2023_SE24.pdf,observada
+2023,26,01,Azuay,2023_SE26.pdf,observada
+2023,26,02,Bolívar,2023_SE26.pdf,observada
+2023,26,03,Cañar,2023_SE26.pdf,observada
+2023,26,04,Carchi,2023_SE26.pdf,observada
+2023,26,05,Cotopaxi,2023_SE26.pdf,observada
+2023,26,06,Chimborazo,2023_SE26.pdf,observada
+2023,26,07,El Oro,2023_SE26.pdf,observada
+2023,26,08,Esmeraldas,2023_SE26.pdf,observada
+2023,26,09,Guayas,2023_SE26.pdf,observada
+2023,26,10,Imbabura,2023_SE26.pdf,observada
+2023,26,11,Loja,2023_SE26.pdf,observada
+2023,26,12,Los Ríos,2023_SE26.pdf,observada
+2023,26,13,Manabí,2023_SE26.pdf,observada
+2023,26,14,Morona Santiago,2023_SE26.pdf,observada
+2023,26,15,Napo,2023_SE26.pdf,observada
+2023,26,16,Pastaza,2023_SE26.pdf,observada
+2023,26,17,Pichincha,2023_SE26.pdf,observada
+2023,26,18,Tungurahua,2023_SE26.pdf,observada
+2023,26,19,Zamora Chinchipe,2023_SE26.pdf,observada
+2023,26,20,Galápagos,2023_SE26.pdf,observada
+2023,26,21,Sucumbíos,2023_SE26.pdf,observada
+2023,26,22,Orellana,2023_SE26.pdf,observada
+2023,26,23,Santo Domingo de los Tsáchilas,2023_SE26.pdf,observada
+2023,26,24,Santa Elena,2023_SE26.pdf,observada
+2023,29,01,Azuay,2023_SE29.pdf,observada
+2023,29,02,Bolívar,2023_SE29.pdf,observada
+2023,29,03,Cañar,2023_SE29.pdf,observada
+2023,29,04,Carchi,2023_SE29.pdf,observada
+2023,29,05,Cotopaxi,2023_SE29.pdf,observada
+2023,29,06,Chimborazo,2023_SE29.pdf,observada
+2023,29,07,El Oro,2023_SE29.pdf,observada
+2023,29,08,Esmeraldas,2023_SE29.pdf,observada
+2023,29,09,Guayas,2023_SE29.pdf,observada
+2023,29,10,Imbabura,2023_SE29.pdf,observada
+2023,29,11,Loja,2023_SE29.pdf,observada
+2023,29,12,Los Ríos,2023_SE29.pdf,observada
+2023,29,13,Manabí,2023_SE29.pdf,observada
+2023,29,14,Morona Santiago,2023_SE29.pdf,observada
+2023,29,15,Napo,2023_SE29.pdf,observada
+2023,29,16,Pastaza,2023_SE29.pdf,observada
+2023,29,17,Pichincha,2023_SE29.pdf,observada
+2023,29,18,Tungurahua,2023_SE29.pdf,observada
+2023,29,19,Zamora Chinchipe,2023_SE29.pdf,observada
+2023,29,20,Galápagos,2023_SE29.pdf,observada
+2023,29,21,Sucumbíos,2023_SE29.pdf,observada
+2023,29,22,Orellana,2023_SE29.pdf,observada
+2023,29,23,Santo Domingo de los Tsáchilas,2023_SE29.pdf,observada
+2023,29,24,Santa Elena,2023_SE29.pdf,observada
+2023,30,01,Azuay,2023_SE30.pdf,observada
+2023,30,02,Bolívar,2023_SE30.pdf,observada
+2023,30,03,Cañar,2023_SE30.pdf,observada
+2023,30,04,Carchi,2023_SE30.pdf,observada
+2023,30,05,Cotopaxi,2023_SE30.pdf,observada
+2023,30,06,Chimborazo,2023_SE30.pdf,observada
+2023,30,07,El Oro,2023_SE30.pdf,observada
+2023,30,08,Esmeraldas,2023_SE30.pdf,observada
+2023,30,09,Guayas,2023_SE30.pdf,observada
+2023,30,10,Imbabura,2023_SE30.pdf,observada
+2023,30,11,Loja,2023_SE30.pdf,observada
+2023,30,12,Los Ríos,2023_SE30.pdf,observada
+2023,30,13,Manabí,2023_SE30.pdf,observada
+2023,30,14,Morona Santiago,2023_SE30.pdf,observada
+2023,30,15,Napo,2023_SE30.pdf,observada
+2023,30,16,Pastaza,2023_SE30.pdf,observada
+2023,30,17,Pichincha,2023_SE30.pdf,observada
+2023,30,18,Tungurahua,2023_SE30.pdf,observada
+2023,30,19,Zamora Chinchipe,2023_SE30.pdf,observada
+2023,30,20,Galápagos,2023_SE30.pdf,observada
+2023,30,21,Sucumbíos,2023_SE30.pdf,observada
+2023,30,22,Orellana,2023_SE30.pdf,observada
+2023,30,23,Santo Domingo de los Tsáchilas,2023_SE30.pdf,observada
+2023,30,24,Santa Elena,2023_SE30.pdf,observada
+2023,31,01,Azuay,2023_SE31.pdf,observada
+2023,31,02,Bolívar,2023_SE31.pdf,observada
+2023,31,03,Cañar,2023_SE31.pdf,observada
+2023,31,04,Carchi,2023_SE31.pdf,observada
+2023,31,05,Cotopaxi,2023_SE31.pdf,observada
+2023,31,06,Chimborazo,2023_SE31.pdf,observada
+2023,31,07,El Oro,2023_SE31.pdf,observada
+2023,31,08,Esmeraldas,2023_SE31.pdf,observada
+2023,31,09,Guayas,2023_SE31.pdf,observada
+2023,31,10,Imbabura,2023_SE31.pdf,observada
+2023,31,11,Loja,2023_SE31.pdf,observada
+2023,31,12,Los Ríos,2023_SE31.pdf,observada
+2023,31,13,Manabí,2023_SE31.pdf,observada
+2023,31,14,Morona Santiago,2023_SE31.pdf,observada
+2023,31,15,Napo,2023_SE31.pdf,observada
+2023,31,16,Pastaza,2023_SE31.pdf,observada
+2023,31,17,Pichincha,2023_SE31.pdf,observada
+2023,31,18,Tungurahua,2023_SE31.pdf,observada
+2023,31,19,Zamora Chinchipe,2023_SE31.pdf,observada
+2023,31,20,Galápagos,2023_SE31.pdf,observada
+2023,31,21,Sucumbíos,2023_SE31.pdf,observada
+2023,31,22,Orellana,2023_SE31.pdf,observada
+2023,31,23,Santo Domingo de los Tsáchilas,2023_SE31.pdf,observada
+2023,31,24,Santa Elena,2023_SE31.pdf,observada
+2023,32,01,Azuay,2023_SE32.pdf,observada
+2023,32,02,Bolívar,2023_SE32.pdf,observada
+2023,32,03,Cañar,2023_SE32.pdf,observada
+2023,32,04,Carchi,2023_SE32.pdf,observada
+2023,32,05,Cotopaxi,2023_SE32.pdf,observada
+2023,32,06,Chimborazo,2023_SE32.pdf,observada
+2023,32,07,El Oro,2023_SE32.pdf,observada
+2023,32,08,Esmeraldas,2023_SE32.pdf,observada
+2023,32,09,Guayas,2023_SE32.pdf,observada
+2023,32,10,Imbabura,2023_SE32.pdf,observada
+2023,32,11,Loja,2023_SE32.pdf,observada
+2023,32,12,Los Ríos,2023_SE32.pdf,observada
+2023,32,13,Manabí,2023_SE32.pdf,observada
+2023,32,14,Morona Santiago,2023_SE32.pdf,observada
+2023,32,15,Napo,2023_SE32.pdf,observada
+2023,32,16,Pastaza,2023_SE32.pdf,observada
+2023,32,17,Pichincha,2023_SE32.pdf,observada
+2023,32,18,Tungurahua,2023_SE32.pdf,observada
+2023,32,19,Zamora Chinchipe,2023_SE32.pdf,observada
+2023,32,20,Galápagos,2023_SE32.pdf,observada
+2023,32,21,Sucumbíos,2023_SE32.pdf,observada
+2023,32,22,Orellana,2023_SE32.pdf,observada
+2023,32,23,Santo Domingo de los Tsáchilas,2023_SE32.pdf,observada
+2023,32,24,Santa Elena,2023_SE32.pdf,observada
+2023,33,01,Azuay,2023_SE33.pdf,observada
+2023,33,02,Bolívar,2023_SE33.pdf,observada
+2023,33,03,Cañar,2023_SE33.pdf,observada
+2023,33,04,Carchi,2023_SE33.pdf,observada
+2023,33,05,Cotopaxi,2023_SE33.pdf,observada
+2023,33,06,Chimborazo,2023_SE33.pdf,observada
+2023,33,07,El Oro,2023_SE33.pdf,observada
+2023,33,08,Esmeraldas,2023_SE33.pdf,observada
+2023,33,09,Guayas,2023_SE33.pdf,observada
+2023,33,10,Imbabura,2023_SE33.pdf,observada
+2023,33,11,Loja,2023_SE33.pdf,observada
+2023,33,12,Los Ríos,2023_SE33.pdf,observada
+2023,33,13,Manabí,2023_SE33.pdf,observada
+2023,33,14,Morona Santiago,2023_SE33.pdf,observada
+2023,33,15,Napo,2023_SE33.pdf,observada
+2023,33,16,Pastaza,2023_SE33.pdf,observada
+2023,33,17,Pichincha,2023_SE33.pdf,observada
+2023,33,18,Tungurahua,2023_SE33.pdf,observada
+2023,33,19,Zamora Chinchipe,2023_SE33.pdf,observada
+2023,33,20,Galápagos,2023_SE33.pdf,observada
+2023,33,21,Sucumbíos,2023_SE33.pdf,observada
+2023,33,22,Orellana,2023_SE33.pdf,observada
+2023,33,23,Santo Domingo de los Tsáchilas,2023_SE33.pdf,observada
+2023,33,24,Santa Elena,2023_SE33.pdf,observada
+2023,34,01,Azuay,2023_SE34.pdf,observada
+2023,34,02,Bolívar,2023_SE34.pdf,observada
+2023,34,03,Cañar,2023_SE34.pdf,observada
+2023,34,04,Carchi,2023_SE34.pdf,observada
+2023,34,05,Cotopaxi,2023_SE34.pdf,observada
+2023,34,06,Chimborazo,2023_SE34.pdf,observada
+2023,34,07,El Oro,2023_SE34.pdf,observada
+2023,34,08,Esmeraldas,2023_SE34.pdf,observada
+2023,34,09,Guayas,2023_SE34.pdf,observada
+2023,34,10,Imbabura,2023_SE34.pdf,observada
+2023,34,11,Loja,2023_SE34.pdf,observada
+2023,34,12,Los Ríos,2023_SE34.pdf,observada
+2023,34,13,Manabí,2023_SE34.pdf,observada
+2023,34,14,Morona Santiago,2023_SE34.pdf,observada
+2023,34,15,Napo,2023_SE34.pdf,observada
+2023,34,16,Pastaza,2023_SE34.pdf,observada
+2023,34,17,Pichincha,2023_SE34.pdf,observada
+2023,34,18,Tungurahua,2023_SE34.pdf,observada
+2023,34,19,Zamora Chinchipe,2023_SE34.pdf,observada
+2023,34,20,Galápagos,2023_SE34.pdf,observada
+2023,34,21,Sucumbíos,2023_SE34.pdf,observada
+2023,34,22,Orellana,2023_SE34.pdf,observada
+2023,34,23,Santo Domingo de los Tsáchilas,2023_SE34.pdf,observada
+2023,34,24,Santa Elena,2023_SE34.pdf,observada
+2023,36,01,Azuay,2023_SE36.pdf,observada
+2023,36,02,Bolívar,2023_SE36.pdf,observada
+2023,36,03,Cañar,2023_SE36.pdf,observada
+2023,36,04,Carchi,2023_SE36.pdf,observada
+2023,36,05,Cotopaxi,2023_SE36.pdf,observada
+2023,36,06,Chimborazo,2023_SE36.pdf,observada
+2023,36,07,El Oro,2023_SE36.pdf,observada
+2023,36,08,Esmeraldas,2023_SE36.pdf,observada
+2023,36,09,Guayas,2023_SE36.pdf,observada
+2023,36,10,Imbabura,2023_SE36.pdf,observada
+2023,36,11,Loja,2023_SE36.pdf,observada
+2023,36,12,Los Ríos,2023_SE36.pdf,observada
+2023,36,13,Manabí,2023_SE36.pdf,observada
+2023,36,14,Morona Santiago,2023_SE36.pdf,observada
+2023,36,15,Napo,2023_SE36.pdf,observada
+2023,36,16,Pastaza,2023_SE36.pdf,observada
+2023,36,17,Pichincha,2023_SE36.pdf,observada
+2023,36,18,Tungurahua,2023_SE36.pdf,observada
+2023,36,19,Zamora Chinchipe,2023_SE36.pdf,observada
+2023,36,20,Galápagos,2023_SE36.pdf,observada
+2023,36,21,Sucumbíos,2023_SE36.pdf,observada
+2023,36,22,Orellana,2023_SE36.pdf,observada
+2023,36,23,Santo Domingo de los Tsáchilas,2023_SE36.pdf,observada
+2023,36,24,Santa Elena,2023_SE36.pdf,observada
+2023,37,01,Azuay,2023_SE37.pdf,observada
+2023,37,02,Bolívar,2023_SE37.pdf,observada
+2023,37,03,Cañar,2023_SE37.pdf,observada
+2023,37,04,Carchi,2023_SE37.pdf,observada
+2023,37,05,Cotopaxi,2023_SE37.pdf,observada
+2023,37,06,Chimborazo,2023_SE37.pdf,observada
+2023,37,07,El Oro,2023_SE37.pdf,observada
+2023,37,08,Esmeraldas,2023_SE37.pdf,observada
+2023,37,09,Guayas,2023_SE37.pdf,observada
+2023,37,10,Imbabura,2023_SE37.pdf,observada
+2023,37,11,Loja,2023_SE37.pdf,observada
+2023,37,12,Los Ríos,2023_SE37.pdf,observada
+2023,37,13,Manabí,2023_SE37.pdf,observada
+2023,37,14,Morona Santiago,2023_SE37.pdf,observada
+2023,37,15,Napo,2023_SE37.pdf,observada
+2023,37,16,Pastaza,2023_SE37.pdf,observada
+2023,37,17,Pichincha,2023_SE37.pdf,observada
+2023,37,18,Tungurahua,2023_SE37.pdf,observada
+2023,37,19,Zamora Chinchipe,2023_SE37.pdf,observada
+2023,37,20,Galápagos,2023_SE37.pdf,observada
+2023,37,21,Sucumbíos,2023_SE37.pdf,observada
+2023,37,22,Orellana,2023_SE37.pdf,observada
+2023,37,23,Santo Domingo de los Tsáchilas,2023_SE37.pdf,observada
+2023,37,24,Santa Elena,2023_SE37.pdf,observada
+2023,38,01,Azuay,2023_SE38.pdf,observada
+2023,38,02,Bolívar,2023_SE38.pdf,observada
+2023,38,03,Cañar,2023_SE38.pdf,observada
+2023,38,04,Carchi,2023_SE38.pdf,observada
+2023,38,05,Cotopaxi,2023_SE38.pdf,observada
+2023,38,06,Chimborazo,2023_SE38.pdf,observada
+2023,38,07,El Oro,2023_SE38.pdf,observada
+2023,38,08,Esmeraldas,2023_SE38.pdf,observada
+2023,38,09,Guayas,2023_SE38.pdf,observada
+2023,38,10,Imbabura,2023_SE38.pdf,observada
+2023,38,11,Loja,2023_SE38.pdf,observada
+2023,38,12,Los Ríos,2023_SE38.pdf,observada
+2023,38,13,Manabí,2023_SE38.pdf,observada
+2023,38,14,Morona Santiago,2023_SE38.pdf,observada
+2023,38,15,Napo,2023_SE38.pdf,observada
+2023,38,16,Pastaza,2023_SE38.pdf,observada
+2023,38,17,Pichincha,2023_SE38.pdf,observada
+2023,38,18,Tungurahua,2023_SE38.pdf,observada
+2023,38,19,Zamora Chinchipe,2023_SE38.pdf,observada
+2023,38,20,Galápagos,2023_SE38.pdf,observada
+2023,38,21,Sucumbíos,2023_SE38.pdf,observada
+2023,38,22,Orellana,2023_SE38.pdf,observada
+2023,38,23,Santo Domingo de los Tsáchilas,2023_SE38.pdf,observada
+2023,38,24,Santa Elena,2023_SE38.pdf,observada
+2023,39,01,Azuay,2023_SE39.pdf,observada
+2023,39,02,Bolívar,2023_SE39.pdf,observada
+2023,39,03,Cañar,2023_SE39.pdf,observada
+2023,39,04,Carchi,2023_SE39.pdf,observada
+2023,39,05,Cotopaxi,2023_SE39.pdf,observada
+2023,39,06,Chimborazo,2023_SE39.pdf,observada
+2023,39,07,El Oro,2023_SE39.pdf,observada
+2023,39,08,Esmeraldas,2023_SE39.pdf,observada
+2023,39,09,Guayas,2023_SE39.pdf,observada
+2023,39,10,Imbabura,2023_SE39.pdf,observada
+2023,39,11,Loja,2023_SE39.pdf,observada
+2023,39,12,Los Ríos,2023_SE39.pdf,observada
+2023,39,13,Manabí,2023_SE39.pdf,observada
+2023,39,14,Morona Santiago,2023_SE39.pdf,observada
+2023,39,15,Napo,2023_SE39.pdf,observada
+2023,39,16,Pastaza,2023_SE39.pdf,observada
+2023,39,17,Pichincha,2023_SE39.pdf,observada
+2023,39,18,Tungurahua,2023_SE39.pdf,observada
+2023,39,19,Zamora Chinchipe,2023_SE39.pdf,observada
+2023,39,20,Galápagos,2023_SE39.pdf,observada
+2023,39,21,Sucumbíos,2023_SE39.pdf,observada
+2023,39,22,Orellana,2023_SE39.pdf,observada
+2023,39,23,Santo Domingo de los Tsáchilas,2023_SE39.pdf,observada
+2023,39,24,Santa Elena,2023_SE39.pdf,observada
+2023,40,01,Azuay,2023_SE40.pdf,observada
+2023,40,02,Bolívar,2023_SE40.pdf,observada
+2023,40,03,Cañar,2023_SE40.pdf,observada
+2023,40,04,Carchi,2023_SE40.pdf,observada
+2023,40,05,Cotopaxi,2023_SE40.pdf,observada
+2023,40,06,Chimborazo,2023_SE40.pdf,observada
+2023,40,07,El Oro,2023_SE40.pdf,observada
+2023,40,08,Esmeraldas,2023_SE40.pdf,observada
+2023,40,09,Guayas,2023_SE40.pdf,observada
+2023,40,10,Imbabura,2023_SE40.pdf,observada
+2023,40,11,Loja,2023_SE40.pdf,observada
+2023,40,12,Los Ríos,2023_SE40.pdf,observada
+2023,40,13,Manabí,2023_SE40.pdf,observada
+2023,40,14,Morona Santiago,2023_SE40.pdf,observada
+2023,40,15,Napo,2023_SE40.pdf,observada
+2023,40,16,Pastaza,2023_SE40.pdf,observada
+2023,40,17,Pichincha,2023_SE40.pdf,observada
+2023,40,18,Tungurahua,2023_SE40.pdf,observada
+2023,40,19,Zamora Chinchipe,2023_SE40.pdf,observada
+2023,40,20,Galápagos,2023_SE40.pdf,observada
+2023,40,21,Sucumbíos,2023_SE40.pdf,observada
+2023,40,22,Orellana,2023_SE40.pdf,observada
+2023,40,23,Santo Domingo de los Tsáchilas,2023_SE40.pdf,observada
+2023,40,24,Santa Elena,2023_SE40.pdf,observada
+2023,41,01,Azuay,2023_SE41.pdf,observada
+2023,41,02,Bolívar,2023_SE41.pdf,observada
+2023,41,03,Cañar,2023_SE41.pdf,observada
+2023,41,04,Carchi,2023_SE41.pdf,observada
+2023,41,05,Cotopaxi,2023_SE41.pdf,observada
+2023,41,06,Chimborazo,2023_SE41.pdf,observada
+2023,41,07,El Oro,2023_SE41.pdf,observada
+2023,41,08,Esmeraldas,2023_SE41.pdf,observada
+2023,41,09,Guayas,2023_SE41.pdf,observada
+2023,41,10,Imbabura,2023_SE41.pdf,observada
+2023,41,11,Loja,2023_SE41.pdf,observada
+2023,41,12,Los Ríos,2023_SE41.pdf,observada
+2023,41,13,Manabí,2023_SE41.pdf,observada
+2023,41,14,Morona Santiago,2023_SE41.pdf,observada
+2023,41,15,Napo,2023_SE41.pdf,observada
+2023,41,16,Pastaza,2023_SE41.pdf,observada
+2023,41,17,Pichincha,2023_SE41.pdf,observada
+2023,41,18,Tungurahua,2023_SE41.pdf,observada
+2023,41,19,Zamora Chinchipe,2023_SE41.pdf,observada
+2023,41,20,Galápagos,2023_SE41.pdf,observada
+2023,41,21,Sucumbíos,2023_SE41.pdf,observada
+2023,41,22,Orellana,2023_SE41.pdf,observada
+2023,41,23,Santo Domingo de los Tsáchilas,2023_SE41.pdf,observada
+2023,41,24,Santa Elena,2023_SE41.pdf,observada
+2023,42,01,Azuay,2023_SE42.pdf,observada
+2023,42,02,Bolívar,2023_SE42.pdf,observada
+2023,42,03,Cañar,2023_SE42.pdf,observada
+2023,42,04,Carchi,2023_SE42.pdf,observada
+2023,42,05,Cotopaxi,2023_SE42.pdf,observada
+2023,42,06,Chimborazo,2023_SE42.pdf,observada
+2023,42,07,El Oro,2023_SE42.pdf,observada
+2023,42,08,Esmeraldas,2023_SE42.pdf,observada
+2023,42,09,Guayas,2023_SE42.pdf,observada
+2023,42,10,Imbabura,2023_SE42.pdf,observada
+2023,42,11,Loja,2023_SE42.pdf,observada
+2023,42,12,Los Ríos,2023_SE42.pdf,observada
+2023,42,13,Manabí,2023_SE42.pdf,observada
+2023,42,14,Morona Santiago,2023_SE42.pdf,observada
+2023,42,15,Napo,2023_SE42.pdf,observada
+2023,42,16,Pastaza,2023_SE42.pdf,observada
+2023,42,17,Pichincha,2023_SE42.pdf,observada
+2023,42,18,Tungurahua,2023_SE42.pdf,observada
+2023,42,19,Zamora Chinchipe,2023_SE42.pdf,observada
+2023,42,20,Galápagos,2023_SE42.pdf,observada
+2023,42,21,Sucumbíos,2023_SE42.pdf,observada
+2023,42,22,Orellana,2023_SE42.pdf,observada
+2023,42,23,Santo Domingo de los Tsáchilas,2023_SE42.pdf,observada
+2023,42,24,Santa Elena,2023_SE42.pdf,observada
+2024,2,01,Azuay,2024_SE02.pdf,observada
+2024,2,02,Bolívar,2024_SE02.pdf,ausente_en_pdf
+2024,2,03,Cañar,2024_SE02.pdf,observada
+2024,2,04,Carchi,2024_SE02.pdf,ausente_en_pdf
+2024,2,05,Cotopaxi,2024_SE02.pdf,observada
+2024,2,06,Chimborazo,2024_SE02.pdf,ausente_en_pdf
+2024,2,07,El Oro,2024_SE02.pdf,observada
+2024,2,08,Esmeraldas,2024_SE02.pdf,observada
+2024,2,09,Guayas,2024_SE02.pdf,observada
+2024,2,10,Imbabura,2024_SE02.pdf,observada
+2024,2,11,Loja,2024_SE02.pdf,observada
+2024,2,12,Los Ríos,2024_SE02.pdf,observada
+2024,2,13,Manabí,2024_SE02.pdf,observada
+2024,2,14,Morona Santiago,2024_SE02.pdf,observada
+2024,2,15,Napo,2024_SE02.pdf,observada
+2024,2,16,Pastaza,2024_SE02.pdf,observada
+2024,2,17,Pichincha,2024_SE02.pdf,observada
+2024,2,18,Tungurahua,2024_SE02.pdf,ausente_en_pdf
+2024,2,19,Zamora Chinchipe,2024_SE02.pdf,observada
+2024,2,20,Galápagos,2024_SE02.pdf,ausente_en_pdf
+2024,2,21,Sucumbíos,2024_SE02.pdf,observada
+2024,2,22,Orellana,2024_SE02.pdf,observada
+2024,2,23,Santo Domingo de los Tsáchilas,2024_SE02.pdf,observada
+2024,2,24,Santa Elena,2024_SE02.pdf,observada
+2024,3,01,Azuay,2024_SE03.pdf,observada
+2024,3,02,Bolívar,2024_SE03.pdf,observada
+2024,3,03,Cañar,2024_SE03.pdf,observada
+2024,3,04,Carchi,2024_SE03.pdf,ausente_en_pdf
+2024,3,05,Cotopaxi,2024_SE03.pdf,observada
+2024,3,06,Chimborazo,2024_SE03.pdf,ausente_en_pdf
+2024,3,07,El Oro,2024_SE03.pdf,observada
+2024,3,08,Esmeraldas,2024_SE03.pdf,observada
+2024,3,09,Guayas,2024_SE03.pdf,observada
+2024,3,10,Imbabura,2024_SE03.pdf,observada
+2024,3,11,Loja,2024_SE03.pdf,observada
+2024,3,12,Los Ríos,2024_SE03.pdf,observada
+2024,3,13,Manabí,2024_SE03.pdf,observada
+2024,3,14,Morona Santiago,2024_SE03.pdf,observada
+2024,3,15,Napo,2024_SE03.pdf,observada
+2024,3,16,Pastaza,2024_SE03.pdf,observada
+2024,3,17,Pichincha,2024_SE03.pdf,observada
+2024,3,18,Tungurahua,2024_SE03.pdf,ausente_en_pdf
+2024,3,19,Zamora Chinchipe,2024_SE03.pdf,observada
+2024,3,20,Galápagos,2024_SE03.pdf,ausente_en_pdf
+2024,3,21,Sucumbíos,2024_SE03.pdf,observada
+2024,3,22,Orellana,2024_SE03.pdf,observada
+2024,3,23,Santo Domingo de los Tsáchilas,2024_SE03.pdf,observada
+2024,3,24,Santa Elena,2024_SE03.pdf,observada
+2024,4,01,Azuay,2024_SE04.pdf,observada
+2024,4,02,Bolívar,2024_SE04.pdf,observada
+2024,4,03,Cañar,2024_SE04.pdf,observada
+2024,4,04,Carchi,2024_SE04.pdf,observada
+2024,4,05,Cotopaxi,2024_SE04.pdf,observada
+2024,4,06,Chimborazo,2024_SE04.pdf,observada
+2024,4,07,El Oro,2024_SE04.pdf,observada
+2024,4,08,Esmeraldas,2024_SE04.pdf,observada
+2024,4,09,Guayas,2024_SE04.pdf,observada
+2024,4,10,Imbabura,2024_SE04.pdf,observada
+2024,4,11,Loja,2024_SE04.pdf,observada
+2024,4,12,Los Ríos,2024_SE04.pdf,observada
+2024,4,13,Manabí,2024_SE04.pdf,observada
+2024,4,14,Morona Santiago,2024_SE04.pdf,observada
+2024,4,15,Napo,2024_SE04.pdf,observada
+2024,4,16,Pastaza,2024_SE04.pdf,observada
+2024,4,17,Pichincha,2024_SE04.pdf,observada
+2024,4,18,Tungurahua,2024_SE04.pdf,ausente_en_pdf
+2024,4,19,Zamora Chinchipe,2024_SE04.pdf,observada
+2024,4,20,Galápagos,2024_SE04.pdf,ausente_en_pdf
+2024,4,21,Sucumbíos,2024_SE04.pdf,observada
+2024,4,22,Orellana,2024_SE04.pdf,observada
+2024,4,23,Santo Domingo de los Tsáchilas,2024_SE04.pdf,observada
+2024,4,24,Santa Elena,2024_SE04.pdf,observada
+2024,5,01,Azuay,2024_SE05.pdf,observada
+2024,5,02,Bolívar,2024_SE05.pdf,observada
+2024,5,03,Cañar,2024_SE05.pdf,observada
+2024,5,04,Carchi,2024_SE05.pdf,observada
+2024,5,05,Cotopaxi,2024_SE05.pdf,observada
+2024,5,06,Chimborazo,2024_SE05.pdf,observada
+2024,5,07,El Oro,2024_SE05.pdf,observada
+2024,5,08,Esmeraldas,2024_SE05.pdf,observada
+2024,5,09,Guayas,2024_SE05.pdf,observada
+2024,5,10,Imbabura,2024_SE05.pdf,observada
+2024,5,11,Loja,2024_SE05.pdf,observada
+2024,5,12,Los Ríos,2024_SE05.pdf,observada
+2024,5,13,Manabí,2024_SE05.pdf,observada
+2024,5,14,Morona Santiago,2024_SE05.pdf,observada
+2024,5,15,Napo,2024_SE05.pdf,observada
+2024,5,16,Pastaza,2024_SE05.pdf,observada
+2024,5,17,Pichincha,2024_SE05.pdf,observada
+2024,5,18,Tungurahua,2024_SE05.pdf,ausente_en_pdf
+2024,5,19,Zamora Chinchipe,2024_SE05.pdf,observada
+2024,5,20,Galápagos,2024_SE05.pdf,ausente_en_pdf
+2024,5,21,Sucumbíos,2024_SE05.pdf,observada
+2024,5,22,Orellana,2024_SE05.pdf,observada
+2024,5,23,Santo Domingo de los Tsáchilas,2024_SE05.pdf,observada
+2024,5,24,Santa Elena,2024_SE05.pdf,observada
+2024,6,01,Azuay,2024_SE06.pdf,observada
+2024,6,02,Bolívar,2024_SE06.pdf,observada
+2024,6,03,Cañar,2024_SE06.pdf,observada
+2024,6,04,Carchi,2024_SE06.pdf,observada
+2024,6,05,Cotopaxi,2024_SE06.pdf,observada
+2024,6,06,Chimborazo,2024_SE06.pdf,observada
+2024,6,07,El Oro,2024_SE06.pdf,observada
+2024,6,08,Esmeraldas,2024_SE06.pdf,observada
+2024,6,09,Guayas,2024_SE06.pdf,observada
+2024,6,10,Imbabura,2024_SE06.pdf,observada
+2024,6,11,Loja,2024_SE06.pdf,observada
+2024,6,12,Los Ríos,2024_SE06.pdf,observada
+2024,6,13,Manabí,2024_SE06.pdf,observada
+2024,6,14,Morona Santiago,2024_SE06.pdf,observada
+2024,6,15,Napo,2024_SE06.pdf,observada
+2024,6,16,Pastaza,2024_SE06.pdf,observada
+2024,6,17,Pichincha,2024_SE06.pdf,observada
+2024,6,18,Tungurahua,2024_SE06.pdf,ausente_en_pdf
+2024,6,19,Zamora Chinchipe,2024_SE06.pdf,observada
+2024,6,20,Galápagos,2024_SE06.pdf,observada
+2024,6,21,Sucumbíos,2024_SE06.pdf,observada
+2024,6,22,Orellana,2024_SE06.pdf,observada
+2024,6,23,Santo Domingo de los Tsáchilas,2024_SE06.pdf,observada
+2024,6,24,Santa Elena,2024_SE06.pdf,observada
+2024,7,01,Azuay,2024_SE07.pdf,observada
+2024,7,02,Bolívar,2024_SE07.pdf,observada
+2024,7,03,Cañar,2024_SE07.pdf,observada
+2024,7,04,Carchi,2024_SE07.pdf,observada
+2024,7,05,Cotopaxi,2024_SE07.pdf,observada
+2024,7,06,Chimborazo,2024_SE07.pdf,observada
+2024,7,07,El Oro,2024_SE07.pdf,observada
+2024,7,08,Esmeraldas,2024_SE07.pdf,observada
+2024,7,09,Guayas,2024_SE07.pdf,observada
+2024,7,10,Imbabura,2024_SE07.pdf,observada
+2024,7,11,Loja,2024_SE07.pdf,observada
+2024,7,12,Los Ríos,2024_SE07.pdf,observada
+2024,7,13,Manabí,2024_SE07.pdf,observada
+2024,7,14,Morona Santiago,2024_SE07.pdf,observada
+2024,7,15,Napo,2024_SE07.pdf,observada
+2024,7,16,Pastaza,2024_SE07.pdf,observada
+2024,7,17,Pichincha,2024_SE07.pdf,observada
+2024,7,18,Tungurahua,2024_SE07.pdf,ausente_en_pdf
+2024,7,19,Zamora Chinchipe,2024_SE07.pdf,observada
+2024,7,20,Galápagos,2024_SE07.pdf,observada
+2024,7,21,Sucumbíos,2024_SE07.pdf,observada
+2024,7,22,Orellana,2024_SE07.pdf,observada
+2024,7,23,Santo Domingo de los Tsáchilas,2024_SE07.pdf,observada
+2024,7,24,Santa Elena,2024_SE07.pdf,observada
+2024,8,01,Azuay,2024_SE08.pdf,observada
+2024,8,02,Bolívar,2024_SE08.pdf,observada
+2024,8,03,Cañar,2024_SE08.pdf,observada
+2024,8,04,Carchi,2024_SE08.pdf,observada
+2024,8,05,Cotopaxi,2024_SE08.pdf,observada
+2024,8,06,Chimborazo,2024_SE08.pdf,observada
+2024,8,07,El Oro,2024_SE08.pdf,observada
+2024,8,08,Esmeraldas,2024_SE08.pdf,observada
+2024,8,09,Guayas,2024_SE08.pdf,observada
+2024,8,10,Imbabura,2024_SE08.pdf,observada
+2024,8,11,Loja,2024_SE08.pdf,observada
+2024,8,12,Los Ríos,2024_SE08.pdf,observada
+2024,8,13,Manabí,2024_SE08.pdf,observada
+2024,8,14,Morona Santiago,2024_SE08.pdf,observada
+2024,8,15,Napo,2024_SE08.pdf,observada
+2024,8,16,Pastaza,2024_SE08.pdf,observada
+2024,8,17,Pichincha,2024_SE08.pdf,observada
+2024,8,18,Tungurahua,2024_SE08.pdf,ausente_en_pdf
+2024,8,19,Zamora Chinchipe,2024_SE08.pdf,observada
+2024,8,20,Galápagos,2024_SE08.pdf,observada
+2024,8,21,Sucumbíos,2024_SE08.pdf,observada
+2024,8,22,Orellana,2024_SE08.pdf,observada
+2024,8,23,Santo Domingo de los Tsáchilas,2024_SE08.pdf,observada
+2024,8,24,Santa Elena,2024_SE08.pdf,observada
+2024,9,01,Azuay,2024_SE09.pdf,observada
+2024,9,02,Bolívar,2024_SE09.pdf,observada
+2024,9,03,Cañar,2024_SE09.pdf,observada
+2024,9,04,Carchi,2024_SE09.pdf,observada
+2024,9,05,Cotopaxi,2024_SE09.pdf,observada
+2024,9,06,Chimborazo,2024_SE09.pdf,observada
+2024,9,07,El Oro,2024_SE09.pdf,observada
+2024,9,08,Esmeraldas,2024_SE09.pdf,observada
+2024,9,09,Guayas,2024_SE09.pdf,observada
+2024,9,10,Imbabura,2024_SE09.pdf,observada
+2024,9,11,Loja,2024_SE09.pdf,observada
+2024,9,12,Los Ríos,2024_SE09.pdf,observada
+2024,9,13,Manabí,2024_SE09.pdf,observada
+2024,9,14,Morona Santiago,2024_SE09.pdf,observada
+2024,9,15,Napo,2024_SE09.pdf,observada
+2024,9,16,Pastaza,2024_SE09.pdf,observada
+2024,9,17,Pichincha,2024_SE09.pdf,observada
+2024,9,18,Tungurahua,2024_SE09.pdf,ausente_en_pdf
+2024,9,19,Zamora Chinchipe,2024_SE09.pdf,observada
+2024,9,20,Galápagos,2024_SE09.pdf,observada
+2024,9,21,Sucumbíos,2024_SE09.pdf,observada
+2024,9,22,Orellana,2024_SE09.pdf,observada
+2024,9,23,Santo Domingo de los Tsáchilas,2024_SE09.pdf,observada
+2024,9,24,Santa Elena,2024_SE09.pdf,observada
+2024,10,01,Azuay,2024_SE10.pdf,observada
+2024,10,02,Bolívar,2024_SE10.pdf,observada
+2024,10,03,Cañar,2024_SE10.pdf,observada
+2024,10,04,Carchi,2024_SE10.pdf,observada
+2024,10,05,Cotopaxi,2024_SE10.pdf,observada
+2024,10,06,Chimborazo,2024_SE10.pdf,observada
+2024,10,07,El Oro,2024_SE10.pdf,observada
+2024,10,08,Esmeraldas,2024_SE10.pdf,observada
+2024,10,09,Guayas,2024_SE10.pdf,observada
+2024,10,10,Imbabura,2024_SE10.pdf,observada
+2024,10,11,Loja,2024_SE10.pdf,observada
+2024,10,12,Los Ríos,2024_SE10.pdf,observada
+2024,10,13,Manabí,2024_SE10.pdf,observada
+2024,10,14,Morona Santiago,2024_SE10.pdf,observada
+2024,10,15,Napo,2024_SE10.pdf,observada
+2024,10,16,Pastaza,2024_SE10.pdf,observada
+2024,10,17,Pichincha,2024_SE10.pdf,observada
+2024,10,18,Tungurahua,2024_SE10.pdf,observada
+2024,10,19,Zamora Chinchipe,2024_SE10.pdf,observada
+2024,10,20,Galápagos,2024_SE10.pdf,observada
+2024,10,21,Sucumbíos,2024_SE10.pdf,observada
+2024,10,22,Orellana,2024_SE10.pdf,observada
+2024,10,23,Santo Domingo de los Tsáchilas,2024_SE10.pdf,observada
+2024,10,24,Santa Elena,2024_SE10.pdf,observada
+2024,11,01,Azuay,2024_SE11.pdf,observada
+2024,11,02,Bolívar,2024_SE11.pdf,observada
+2024,11,03,Cañar,2024_SE11.pdf,observada
+2024,11,04,Carchi,2024_SE11.pdf,observada
+2024,11,05,Cotopaxi,2024_SE11.pdf,observada
+2024,11,06,Chimborazo,2024_SE11.pdf,observada
+2024,11,07,El Oro,2024_SE11.pdf,observada
+2024,11,08,Esmeraldas,2024_SE11.pdf,observada
+2024,11,09,Guayas,2024_SE11.pdf,observada
+2024,11,10,Imbabura,2024_SE11.pdf,observada
+2024,11,11,Loja,2024_SE11.pdf,observada
+2024,11,12,Los Ríos,2024_SE11.pdf,observada
+2024,11,13,Manabí,2024_SE11.pdf,observada
+2024,11,14,Morona Santiago,2024_SE11.pdf,observada
+2024,11,15,Napo,2024_SE11.pdf,observada
+2024,11,16,Pastaza,2024_SE11.pdf,observada
+2024,11,17,Pichincha,2024_SE11.pdf,observada
+2024,11,18,Tungurahua,2024_SE11.pdf,observada
+2024,11,19,Zamora Chinchipe,2024_SE11.pdf,observada
+2024,11,20,Galápagos,2024_SE11.pdf,observada
+2024,11,21,Sucumbíos,2024_SE11.pdf,observada
+2024,11,22,Orellana,2024_SE11.pdf,observada
+2024,11,23,Santo Domingo de los Tsáchilas,2024_SE11.pdf,observada
+2024,11,24,Santa Elena,2024_SE11.pdf,observada
+2024,12,01,Azuay,2024_SE12.pdf,observada
+2024,12,02,Bolívar,2024_SE12.pdf,observada
+2024,12,03,Cañar,2024_SE12.pdf,observada
+2024,12,04,Carchi,2024_SE12.pdf,observada
+2024,12,05,Cotopaxi,2024_SE12.pdf,observada
+2024,12,06,Chimborazo,2024_SE12.pdf,observada
+2024,12,07,El Oro,2024_SE12.pdf,observada
+2024,12,08,Esmeraldas,2024_SE12.pdf,observada
+2024,12,09,Guayas,2024_SE12.pdf,observada
+2024,12,10,Imbabura,2024_SE12.pdf,observada
+2024,12,11,Loja,2024_SE12.pdf,observada
+2024,12,12,Los Ríos,2024_SE12.pdf,observada
+2024,12,13,Manabí,2024_SE12.pdf,observada
+2024,12,14,Morona Santiago,2024_SE12.pdf,observada
+2024,12,15,Napo,2024_SE12.pdf,observada
+2024,12,16,Pastaza,2024_SE12.pdf,observada
+2024,12,17,Pichincha,2024_SE12.pdf,observada
+2024,12,18,Tungurahua,2024_SE12.pdf,observada
+2024,12,19,Zamora Chinchipe,2024_SE12.pdf,observada
+2024,12,20,Galápagos,2024_SE12.pdf,observada
+2024,12,21,Sucumbíos,2024_SE12.pdf,observada
+2024,12,22,Orellana,2024_SE12.pdf,observada
+2024,12,23,Santo Domingo de los Tsáchilas,2024_SE12.pdf,observada
+2024,12,24,Santa Elena,2024_SE12.pdf,observada
+2024,13,01,Azuay,2024_SE13.pdf,observada
+2024,13,02,Bolívar,2024_SE13.pdf,observada
+2024,13,03,Cañar,2024_SE13.pdf,observada
+2024,13,04,Carchi,2024_SE13.pdf,observada
+2024,13,05,Cotopaxi,2024_SE13.pdf,observada
+2024,13,06,Chimborazo,2024_SE13.pdf,observada
+2024,13,07,El Oro,2024_SE13.pdf,observada
+2024,13,08,Esmeraldas,2024_SE13.pdf,observada
+2024,13,09,Guayas,2024_SE13.pdf,observada
+2024,13,10,Imbabura,2024_SE13.pdf,observada
+2024,13,11,Loja,2024_SE13.pdf,observada
+2024,13,12,Los Ríos,2024_SE13.pdf,observada
+2024,13,13,Manabí,2024_SE13.pdf,observada
+2024,13,14,Morona Santiago,2024_SE13.pdf,observada
+2024,13,15,Napo,2024_SE13.pdf,observada
+2024,13,16,Pastaza,2024_SE13.pdf,observada
+2024,13,17,Pichincha,2024_SE13.pdf,observada
+2024,13,18,Tungurahua,2024_SE13.pdf,observada
+2024,13,19,Zamora Chinchipe,2024_SE13.pdf,observada
+2024,13,20,Galápagos,2024_SE13.pdf,observada
+2024,13,21,Sucumbíos,2024_SE13.pdf,observada
+2024,13,22,Orellana,2024_SE13.pdf,observada
+2024,13,23,Santo Domingo de los Tsáchilas,2024_SE13.pdf,observada
+2024,13,24,Santa Elena,2024_SE13.pdf,observada
+2024,15,01,Azuay,2024_SE15.pdf,observada
+2024,15,02,Bolívar,2024_SE15.pdf,observada
+2024,15,03,Cañar,2024_SE15.pdf,observada
+2024,15,04,Carchi,2024_SE15.pdf,observada
+2024,15,05,Cotopaxi,2024_SE15.pdf,observada
+2024,15,06,Chimborazo,2024_SE15.pdf,observada
+2024,15,07,El Oro,2024_SE15.pdf,observada
+2024,15,08,Esmeraldas,2024_SE15.pdf,observada
+2024,15,09,Guayas,2024_SE15.pdf,observada
+2024,15,10,Imbabura,2024_SE15.pdf,observada
+2024,15,11,Loja,2024_SE15.pdf,observada
+2024,15,12,Los Ríos,2024_SE15.pdf,observada
+2024,15,13,Manabí,2024_SE15.pdf,observada
+2024,15,14,Morona Santiago,2024_SE15.pdf,observada
+2024,15,15,Napo,2024_SE15.pdf,observada
+2024,15,16,Pastaza,2024_SE15.pdf,observada
+2024,15,17,Pichincha,2024_SE15.pdf,observada
+2024,15,18,Tungurahua,2024_SE15.pdf,observada
+2024,15,19,Zamora Chinchipe,2024_SE15.pdf,observada
+2024,15,20,Galápagos,2024_SE15.pdf,observada
+2024,15,21,Sucumbíos,2024_SE15.pdf,observada
+2024,15,22,Orellana,2024_SE15.pdf,observada
+2024,15,23,Santo Domingo de los Tsáchilas,2024_SE15.pdf,observada
+2024,15,24,Santa Elena,2024_SE15.pdf,observada
+2024,16,01,Azuay,2024_SE16.pdf,observada
+2024,16,02,Bolívar,2024_SE16.pdf,observada
+2024,16,03,Cañar,2024_SE16.pdf,observada
+2024,16,04,Carchi,2024_SE16.pdf,observada
+2024,16,05,Cotopaxi,2024_SE16.pdf,observada
+2024,16,06,Chimborazo,2024_SE16.pdf,observada
+2024,16,07,El Oro,2024_SE16.pdf,observada
+2024,16,08,Esmeraldas,2024_SE16.pdf,observada
+2024,16,09,Guayas,2024_SE16.pdf,observada
+2024,16,10,Imbabura,2024_SE16.pdf,observada
+2024,16,11,Loja,2024_SE16.pdf,observada
+2024,16,12,Los Ríos,2024_SE16.pdf,observada
+2024,16,13,Manabí,2024_SE16.pdf,observada
+2024,16,14,Morona Santiago,2024_SE16.pdf,observada
+2024,16,15,Napo,2024_SE16.pdf,observada
+2024,16,16,Pastaza,2024_SE16.pdf,observada
+2024,16,17,Pichincha,2024_SE16.pdf,observada
+2024,16,18,Tungurahua,2024_SE16.pdf,observada
+2024,16,19,Zamora Chinchipe,2024_SE16.pdf,observada
+2024,16,20,Galápagos,2024_SE16.pdf,observada
+2024,16,21,Sucumbíos,2024_SE16.pdf,observada
+2024,16,22,Orellana,2024_SE16.pdf,observada
+2024,16,23,Santo Domingo de los Tsáchilas,2024_SE16.pdf,observada
+2024,16,24,Santa Elena,2024_SE16.pdf,observada
+2024,17,01,Azuay,2024_SE17.pdf,observada
+2024,17,02,Bolívar,2024_SE17.pdf,observada
+2024,17,03,Cañar,2024_SE17.pdf,observada
+2024,17,04,Carchi,2024_SE17.pdf,observada
+2024,17,05,Cotopaxi,2024_SE17.pdf,observada
+2024,17,06,Chimborazo,2024_SE17.pdf,observada
+2024,17,07,El Oro,2024_SE17.pdf,observada
+2024,17,08,Esmeraldas,2024_SE17.pdf,observada
+2024,17,09,Guayas,2024_SE17.pdf,observada
+2024,17,10,Imbabura,2024_SE17.pdf,observada
+2024,17,11,Loja,2024_SE17.pdf,observada
+2024,17,12,Los Ríos,2024_SE17.pdf,observada
+2024,17,13,Manabí,2024_SE17.pdf,observada
+2024,17,14,Morona Santiago,2024_SE17.pdf,observada
+2024,17,15,Napo,2024_SE17.pdf,observada
+2024,17,16,Pastaza,2024_SE17.pdf,observada
+2024,17,17,Pichincha,2024_SE17.pdf,observada
+2024,17,18,Tungurahua,2024_SE17.pdf,observada
+2024,17,19,Zamora Chinchipe,2024_SE17.pdf,observada
+2024,17,20,Galápagos,2024_SE17.pdf,observada
+2024,17,21,Sucumbíos,2024_SE17.pdf,observada
+2024,17,22,Orellana,2024_SE17.pdf,observada
+2024,17,23,Santo Domingo de los Tsáchilas,2024_SE17.pdf,observada
+2024,17,24,Santa Elena,2024_SE17.pdf,observada
+2024,18,01,Azuay,2024_SE18.pdf,observada
+2024,18,02,Bolívar,2024_SE18.pdf,observada
+2024,18,03,Cañar,2024_SE18.pdf,observada
+2024,18,04,Carchi,2024_SE18.pdf,observada
+2024,18,05,Cotopaxi,2024_SE18.pdf,observada
+2024,18,06,Chimborazo,2024_SE18.pdf,observada
+2024,18,07,El Oro,2024_SE18.pdf,observada
+2024,18,08,Esmeraldas,2024_SE18.pdf,observada
+2024,18,09,Guayas,2024_SE18.pdf,observada
+2024,18,10,Imbabura,2024_SE18.pdf,observada
+2024,18,11,Loja,2024_SE18.pdf,observada
+2024,18,12,Los Ríos,2024_SE18.pdf,observada
+2024,18,13,Manabí,2024_SE18.pdf,observada
+2024,18,14,Morona Santiago,2024_SE18.pdf,observada
+2024,18,15,Napo,2024_SE18.pdf,observada
+2024,18,16,Pastaza,2024_SE18.pdf,observada
+2024,18,17,Pichincha,2024_SE18.pdf,observada
+2024,18,18,Tungurahua,2024_SE18.pdf,observada
+2024,18,19,Zamora Chinchipe,2024_SE18.pdf,observada
+2024,18,20,Galápagos,2024_SE18.pdf,observada
+2024,18,21,Sucumbíos,2024_SE18.pdf,observada
+2024,18,22,Orellana,2024_SE18.pdf,observada
+2024,18,23,Santo Domingo de los Tsáchilas,2024_SE18.pdf,observada
+2024,18,24,Santa Elena,2024_SE18.pdf,observada
+2024,19,01,Azuay,2024_SE19.pdf,observada
+2024,19,02,Bolívar,2024_SE19.pdf,observada
+2024,19,03,Cañar,2024_SE19.pdf,observada
+2024,19,04,Carchi,2024_SE19.pdf,observada
+2024,19,05,Cotopaxi,2024_SE19.pdf,observada
+2024,19,06,Chimborazo,2024_SE19.pdf,observada
+2024,19,07,El Oro,2024_SE19.pdf,observada
+2024,19,08,Esmeraldas,2024_SE19.pdf,observada
+2024,19,09,Guayas,2024_SE19.pdf,observada
+2024,19,10,Imbabura,2024_SE19.pdf,observada
+2024,19,11,Loja,2024_SE19.pdf,observada
+2024,19,12,Los Ríos,2024_SE19.pdf,observada
+2024,19,13,Manabí,2024_SE19.pdf,observada
+2024,19,14,Morona Santiago,2024_SE19.pdf,observada
+2024,19,15,Napo,2024_SE19.pdf,observada
+2024,19,16,Pastaza,2024_SE19.pdf,observada
+2024,19,17,Pichincha,2024_SE19.pdf,observada
+2024,19,18,Tungurahua,2024_SE19.pdf,observada
+2024,19,19,Zamora Chinchipe,2024_SE19.pdf,observada
+2024,19,20,Galápagos,2024_SE19.pdf,observada
+2024,19,21,Sucumbíos,2024_SE19.pdf,observada
+2024,19,22,Orellana,2024_SE19.pdf,observada
+2024,19,23,Santo Domingo de los Tsáchilas,2024_SE19.pdf,observada
+2024,19,24,Santa Elena,2024_SE19.pdf,observada
+2024,20,01,Azuay,2024_SE20.pdf,observada
+2024,20,02,Bolívar,2024_SE20.pdf,observada
+2024,20,03,Cañar,2024_SE20.pdf,observada
+2024,20,04,Carchi,2024_SE20.pdf,observada
+2024,20,05,Cotopaxi,2024_SE20.pdf,observada
+2024,20,06,Chimborazo,2024_SE20.pdf,observada
+2024,20,07,El Oro,2024_SE20.pdf,observada
+2024,20,08,Esmeraldas,2024_SE20.pdf,observada
+2024,20,09,Guayas,2024_SE20.pdf,observada
+2024,20,10,Imbabura,2024_SE20.pdf,observada
+2024,20,11,Loja,2024_SE20.pdf,observada
+2024,20,12,Los Ríos,2024_SE20.pdf,observada
+2024,20,13,Manabí,2024_SE20.pdf,observada
+2024,20,14,Morona Santiago,2024_SE20.pdf,observada
+2024,20,15,Napo,2024_SE20.pdf,observada
+2024,20,16,Pastaza,2024_SE20.pdf,observada
+2024,20,17,Pichincha,2024_SE20.pdf,observada
+2024,20,18,Tungurahua,2024_SE20.pdf,observada
+2024,20,19,Zamora Chinchipe,2024_SE20.pdf,observada
+2024,20,20,Galápagos,2024_SE20.pdf,observada
+2024,20,21,Sucumbíos,2024_SE20.pdf,observada
+2024,20,22,Orellana,2024_SE20.pdf,observada
+2024,20,23,Santo Domingo de los Tsáchilas,2024_SE20.pdf,observada
+2024,20,24,Santa Elena,2024_SE20.pdf,observada
+2024,21,01,Azuay,2024_SE21.pdf,observada
+2024,21,02,Bolívar,2024_SE21.pdf,observada
+2024,21,03,Cañar,2024_SE21.pdf,observada
+2024,21,04,Carchi,2024_SE21.pdf,observada
+2024,21,05,Cotopaxi,2024_SE21.pdf,observada
+2024,21,06,Chimborazo,2024_SE21.pdf,observada
+2024,21,07,El Oro,2024_SE21.pdf,observada
+2024,21,08,Esmeraldas,2024_SE21.pdf,observada
+2024,21,09,Guayas,2024_SE21.pdf,observada
+2024,21,10,Imbabura,2024_SE21.pdf,observada
+2024,21,11,Loja,2024_SE21.pdf,observada
+2024,21,12,Los Ríos,2024_SE21.pdf,observada
+2024,21,13,Manabí,2024_SE21.pdf,observada
+2024,21,14,Morona Santiago,2024_SE21.pdf,observada
+2024,21,15,Napo,2024_SE21.pdf,observada
+2024,21,16,Pastaza,2024_SE21.pdf,observada
+2024,21,17,Pichincha,2024_SE21.pdf,observada
+2024,21,18,Tungurahua,2024_SE21.pdf,observada
+2024,21,19,Zamora Chinchipe,2024_SE21.pdf,observada
+2024,21,20,Galápagos,2024_SE21.pdf,observada
+2024,21,21,Sucumbíos,2024_SE21.pdf,observada
+2024,21,22,Orellana,2024_SE21.pdf,observada
+2024,21,23,Santo Domingo de los Tsáchilas,2024_SE21.pdf,observada
+2024,21,24,Santa Elena,2024_SE21.pdf,observada
+2024,22,01,Azuay,2024_SE22.pdf,observada
+2024,22,02,Bolívar,2024_SE22.pdf,observada
+2024,22,03,Cañar,2024_SE22.pdf,observada
+2024,22,04,Carchi,2024_SE22.pdf,observada
+2024,22,05,Cotopaxi,2024_SE22.pdf,observada
+2024,22,06,Chimborazo,2024_SE22.pdf,observada
+2024,22,07,El Oro,2024_SE22.pdf,observada
+2024,22,08,Esmeraldas,2024_SE22.pdf,observada
+2024,22,09,Guayas,2024_SE22.pdf,observada
+2024,22,10,Imbabura,2024_SE22.pdf,observada
+2024,22,11,Loja,2024_SE22.pdf,observada
+2024,22,12,Los Ríos,2024_SE22.pdf,observada
+2024,22,13,Manabí,2024_SE22.pdf,observada
+2024,22,14,Morona Santiago,2024_SE22.pdf,observada
+2024,22,15,Napo,2024_SE22.pdf,observada
+2024,22,16,Pastaza,2024_SE22.pdf,observada
+2024,22,17,Pichincha,2024_SE22.pdf,observada
+2024,22,18,Tungurahua,2024_SE22.pdf,observada
+2024,22,19,Zamora Chinchipe,2024_SE22.pdf,observada
+2024,22,20,Galápagos,2024_SE22.pdf,observada
+2024,22,21,Sucumbíos,2024_SE22.pdf,observada
+2024,22,22,Orellana,2024_SE22.pdf,observada
+2024,22,23,Santo Domingo de los Tsáchilas,2024_SE22.pdf,observada
+2024,22,24,Santa Elena,2024_SE22.pdf,observada
+2024,23,01,Azuay,2024_SE23.pdf,observada
+2024,23,02,Bolívar,2024_SE23.pdf,observada
+2024,23,03,Cañar,2024_SE23.pdf,observada
+2024,23,04,Carchi,2024_SE23.pdf,observada
+2024,23,05,Cotopaxi,2024_SE23.pdf,observada
+2024,23,06,Chimborazo,2024_SE23.pdf,observada
+2024,23,07,El Oro,2024_SE23.pdf,observada
+2024,23,08,Esmeraldas,2024_SE23.pdf,observada
+2024,23,09,Guayas,2024_SE23.pdf,observada
+2024,23,10,Imbabura,2024_SE23.pdf,observada
+2024,23,11,Loja,2024_SE23.pdf,observada
+2024,23,12,Los Ríos,2024_SE23.pdf,observada
+2024,23,13,Manabí,2024_SE23.pdf,observada
+2024,23,14,Morona Santiago,2024_SE23.pdf,observada
+2024,23,15,Napo,2024_SE23.pdf,observada
+2024,23,16,Pastaza,2024_SE23.pdf,observada
+2024,23,17,Pichincha,2024_SE23.pdf,observada
+2024,23,18,Tungurahua,2024_SE23.pdf,observada
+2024,23,19,Zamora Chinchipe,2024_SE23.pdf,observada
+2024,23,20,Galápagos,2024_SE23.pdf,observada
+2024,23,21,Sucumbíos,2024_SE23.pdf,observada
+2024,23,22,Orellana,2024_SE23.pdf,observada
+2024,23,23,Santo Domingo de los Tsáchilas,2024_SE23.pdf,observada
+2024,23,24,Santa Elena,2024_SE23.pdf,observada
+2024,24,01,Azuay,2024_SE24.pdf,observada
+2024,24,02,Bolívar,2024_SE24.pdf,observada
+2024,24,03,Cañar,2024_SE24.pdf,observada
+2024,24,04,Carchi,2024_SE24.pdf,observada
+2024,24,05,Cotopaxi,2024_SE24.pdf,observada
+2024,24,06,Chimborazo,2024_SE24.pdf,observada
+2024,24,07,El Oro,2024_SE24.pdf,observada
+2024,24,08,Esmeraldas,2024_SE24.pdf,observada
+2024,24,09,Guayas,2024_SE24.pdf,observada
+2024,24,10,Imbabura,2024_SE24.pdf,observada
+2024,24,11,Loja,2024_SE24.pdf,observada
+2024,24,12,Los Ríos,2024_SE24.pdf,observada
+2024,24,13,Manabí,2024_SE24.pdf,observada
+2024,24,14,Morona Santiago,2024_SE24.pdf,observada
+2024,24,15,Napo,2024_SE24.pdf,observada
+2024,24,16,Pastaza,2024_SE24.pdf,observada
+2024,24,17,Pichincha,2024_SE24.pdf,observada
+2024,24,18,Tungurahua,2024_SE24.pdf,observada
+2024,24,19,Zamora Chinchipe,2024_SE24.pdf,observada
+2024,24,20,Galápagos,2024_SE24.pdf,observada
+2024,24,21,Sucumbíos,2024_SE24.pdf,observada
+2024,24,22,Orellana,2024_SE24.pdf,observada
+2024,24,23,Santo Domingo de los Tsáchilas,2024_SE24.pdf,observada
+2024,24,24,Santa Elena,2024_SE24.pdf,observada
+2024,25,01,Azuay,2024_SE25.pdf,observada
+2024,25,02,Bolívar,2024_SE25.pdf,observada
+2024,25,03,Cañar,2024_SE25.pdf,observada
+2024,25,04,Carchi,2024_SE25.pdf,observada
+2024,25,05,Cotopaxi,2024_SE25.pdf,observada
+2024,25,06,Chimborazo,2024_SE25.pdf,observada
+2024,25,07,El Oro,2024_SE25.pdf,observada
+2024,25,08,Esmeraldas,2024_SE25.pdf,observada
+2024,25,09,Guayas,2024_SE25.pdf,observada
+2024,25,10,Imbabura,2024_SE25.pdf,observada
+2024,25,11,Loja,2024_SE25.pdf,observada
+2024,25,12,Los Ríos,2024_SE25.pdf,observada
+2024,25,13,Manabí,2024_SE25.pdf,observada
+2024,25,14,Morona Santiago,2024_SE25.pdf,observada
+2024,25,15,Napo,2024_SE25.pdf,observada
+2024,25,16,Pastaza,2024_SE25.pdf,observada
+2024,25,17,Pichincha,2024_SE25.pdf,observada
+2024,25,18,Tungurahua,2024_SE25.pdf,observada
+2024,25,19,Zamora Chinchipe,2024_SE25.pdf,observada
+2024,25,20,Galápagos,2024_SE25.pdf,observada
+2024,25,21,Sucumbíos,2024_SE25.pdf,observada
+2024,25,22,Orellana,2024_SE25.pdf,observada
+2024,25,23,Santo Domingo de los Tsáchilas,2024_SE25.pdf,observada
+2024,25,24,Santa Elena,2024_SE25.pdf,observada
+2024,26,01,Azuay,2024_SE26.pdf,observada
+2024,26,02,Bolívar,2024_SE26.pdf,observada
+2024,26,03,Cañar,2024_SE26.pdf,observada
+2024,26,04,Carchi,2024_SE26.pdf,observada
+2024,26,05,Cotopaxi,2024_SE26.pdf,observada
+2024,26,06,Chimborazo,2024_SE26.pdf,observada
+2024,26,07,El Oro,2024_SE26.pdf,observada
+2024,26,08,Esmeraldas,2024_SE26.pdf,observada
+2024,26,09,Guayas,2024_SE26.pdf,observada
+2024,26,10,Imbabura,2024_SE26.pdf,observada
+2024,26,11,Loja,2024_SE26.pdf,observada
+2024,26,12,Los Ríos,2024_SE26.pdf,observada
+2024,26,13,Manabí,2024_SE26.pdf,observada
+2024,26,14,Morona Santiago,2024_SE26.pdf,observada
+2024,26,15,Napo,2024_SE26.pdf,observada
+2024,26,16,Pastaza,2024_SE26.pdf,observada
+2024,26,17,Pichincha,2024_SE26.pdf,observada
+2024,26,18,Tungurahua,2024_SE26.pdf,observada
+2024,26,19,Zamora Chinchipe,2024_SE26.pdf,observada
+2024,26,20,Galápagos,2024_SE26.pdf,observada
+2024,26,21,Sucumbíos,2024_SE26.pdf,observada
+2024,26,22,Orellana,2024_SE26.pdf,observada
+2024,26,23,Santo Domingo de los Tsáchilas,2024_SE26.pdf,observada
+2024,26,24,Santa Elena,2024_SE26.pdf,observada
+2024,27,01,Azuay,2024_SE27.pdf,observada
+2024,27,02,Bolívar,2024_SE27.pdf,observada
+2024,27,03,Cañar,2024_SE27.pdf,observada
+2024,27,04,Carchi,2024_SE27.pdf,observada
+2024,27,05,Cotopaxi,2024_SE27.pdf,observada
+2024,27,06,Chimborazo,2024_SE27.pdf,observada
+2024,27,07,El Oro,2024_SE27.pdf,observada
+2024,27,08,Esmeraldas,2024_SE27.pdf,observada
+2024,27,09,Guayas,2024_SE27.pdf,observada
+2024,27,10,Imbabura,2024_SE27.pdf,observada
+2024,27,11,Loja,2024_SE27.pdf,observada
+2024,27,12,Los Ríos,2024_SE27.pdf,observada
+2024,27,13,Manabí,2024_SE27.pdf,observada
+2024,27,14,Morona Santiago,2024_SE27.pdf,observada
+2024,27,15,Napo,2024_SE27.pdf,observada
+2024,27,16,Pastaza,2024_SE27.pdf,observada
+2024,27,17,Pichincha,2024_SE27.pdf,observada
+2024,27,18,Tungurahua,2024_SE27.pdf,observada
+2024,27,19,Zamora Chinchipe,2024_SE27.pdf,observada
+2024,27,20,Galápagos,2024_SE27.pdf,observada
+2024,27,21,Sucumbíos,2024_SE27.pdf,observada
+2024,27,22,Orellana,2024_SE27.pdf,observada
+2024,27,23,Santo Domingo de los Tsáchilas,2024_SE27.pdf,observada
+2024,27,24,Santa Elena,2024_SE27.pdf,observada
+2024,28,01,Azuay,2024_SE28.pdf,observada
+2024,28,02,Bolívar,2024_SE28.pdf,observada
+2024,28,03,Cañar,2024_SE28.pdf,observada
+2024,28,04,Carchi,2024_SE28.pdf,observada
+2024,28,05,Cotopaxi,2024_SE28.pdf,observada
+2024,28,06,Chimborazo,2024_SE28.pdf,observada
+2024,28,07,El Oro,2024_SE28.pdf,observada
+2024,28,08,Esmeraldas,2024_SE28.pdf,observada
+2024,28,09,Guayas,2024_SE28.pdf,observada
+2024,28,10,Imbabura,2024_SE28.pdf,observada
+2024,28,11,Loja,2024_SE28.pdf,observada
+2024,28,12,Los Ríos,2024_SE28.pdf,observada
+2024,28,13,Manabí,2024_SE28.pdf,observada
+2024,28,14,Morona Santiago,2024_SE28.pdf,observada
+2024,28,15,Napo,2024_SE28.pdf,observada
+2024,28,16,Pastaza,2024_SE28.pdf,observada
+2024,28,17,Pichincha,2024_SE28.pdf,observada
+2024,28,18,Tungurahua,2024_SE28.pdf,observada
+2024,28,19,Zamora Chinchipe,2024_SE28.pdf,observada
+2024,28,20,Galápagos,2024_SE28.pdf,observada
+2024,28,21,Sucumbíos,2024_SE28.pdf,observada
+2024,28,22,Orellana,2024_SE28.pdf,observada
+2024,28,23,Santo Domingo de los Tsáchilas,2024_SE28.pdf,observada
+2024,28,24,Santa Elena,2024_SE28.pdf,observada
+2024,29,01,Azuay,2024_SE29.pdf,observada
+2024,29,02,Bolívar,2024_SE29.pdf,observada
+2024,29,03,Cañar,2024_SE29.pdf,observada
+2024,29,04,Carchi,2024_SE29.pdf,observada
+2024,29,05,Cotopaxi,2024_SE29.pdf,observada
+2024,29,06,Chimborazo,2024_SE29.pdf,observada
+2024,29,07,El Oro,2024_SE29.pdf,observada
+2024,29,08,Esmeraldas,2024_SE29.pdf,observada
+2024,29,09,Guayas,2024_SE29.pdf,observada
+2024,29,10,Imbabura,2024_SE29.pdf,observada
+2024,29,11,Loja,2024_SE29.pdf,observada
+2024,29,12,Los Ríos,2024_SE29.pdf,observada
+2024,29,13,Manabí,2024_SE29.pdf,observada
+2024,29,14,Morona Santiago,2024_SE29.pdf,observada
+2024,29,15,Napo,2024_SE29.pdf,observada
+2024,29,16,Pastaza,2024_SE29.pdf,observada
+2024,29,17,Pichincha,2024_SE29.pdf,observada
+2024,29,18,Tungurahua,2024_SE29.pdf,observada
+2024,29,19,Zamora Chinchipe,2024_SE29.pdf,observada
+2024,29,20,Galápagos,2024_SE29.pdf,observada
+2024,29,21,Sucumbíos,2024_SE29.pdf,observada
+2024,29,22,Orellana,2024_SE29.pdf,observada
+2024,29,23,Santo Domingo de los Tsáchilas,2024_SE29.pdf,observada
+2024,29,24,Santa Elena,2024_SE29.pdf,observada
+2024,30,01,Azuay,2024_SE30.pdf,observada
+2024,30,02,Bolívar,2024_SE30.pdf,observada
+2024,30,03,Cañar,2024_SE30.pdf,observada
+2024,30,04,Carchi,2024_SE30.pdf,observada
+2024,30,05,Cotopaxi,2024_SE30.pdf,observada
+2024,30,06,Chimborazo,2024_SE30.pdf,observada
+2024,30,07,El Oro,2024_SE30.pdf,observada
+2024,30,08,Esmeraldas,2024_SE30.pdf,observada
+2024,30,09,Guayas,2024_SE30.pdf,observada
+2024,30,10,Imbabura,2024_SE30.pdf,observada
+2024,30,11,Loja,2024_SE30.pdf,observada
+2024,30,12,Los Ríos,2024_SE30.pdf,observada
+2024,30,13,Manabí,2024_SE30.pdf,observada
+2024,30,14,Morona Santiago,2024_SE30.pdf,observada
+2024,30,15,Napo,2024_SE30.pdf,observada
+2024,30,16,Pastaza,2024_SE30.pdf,observada
+2024,30,17,Pichincha,2024_SE30.pdf,observada
+2024,30,18,Tungurahua,2024_SE30.pdf,observada
+2024,30,19,Zamora Chinchipe,2024_SE30.pdf,observada
+2024,30,20,Galápagos,2024_SE30.pdf,observada
+2024,30,21,Sucumbíos,2024_SE30.pdf,observada
+2024,30,22,Orellana,2024_SE30.pdf,observada
+2024,30,23,Santo Domingo de los Tsáchilas,2024_SE30.pdf,observada
+2024,30,24,Santa Elena,2024_SE30.pdf,observada
+2024,31,01,Azuay,2024_SE31.pdf,observada
+2024,31,02,Bolívar,2024_SE31.pdf,observada
+2024,31,03,Cañar,2024_SE31.pdf,observada
+2024,31,04,Carchi,2024_SE31.pdf,observada
+2024,31,05,Cotopaxi,2024_SE31.pdf,observada
+2024,31,06,Chimborazo,2024_SE31.pdf,observada
+2024,31,07,El Oro,2024_SE31.pdf,observada
+2024,31,08,Esmeraldas,2024_SE31.pdf,observada
+2024,31,09,Guayas,2024_SE31.pdf,observada
+2024,31,10,Imbabura,2024_SE31.pdf,observada
+2024,31,11,Loja,2024_SE31.pdf,observada
+2024,31,12,Los Ríos,2024_SE31.pdf,observada
+2024,31,13,Manabí,2024_SE31.pdf,observada
+2024,31,14,Morona Santiago,2024_SE31.pdf,observada
+2024,31,15,Napo,2024_SE31.pdf,observada
+2024,31,16,Pastaza,2024_SE31.pdf,observada
+2024,31,17,Pichincha,2024_SE31.pdf,observada
+2024,31,18,Tungurahua,2024_SE31.pdf,observada
+2024,31,19,Zamora Chinchipe,2024_SE31.pdf,observada
+2024,31,20,Galápagos,2024_SE31.pdf,observada
+2024,31,21,Sucumbíos,2024_SE31.pdf,observada
+2024,31,22,Orellana,2024_SE31.pdf,observada
+2024,31,23,Santo Domingo de los Tsáchilas,2024_SE31.pdf,observada
+2024,31,24,Santa Elena,2024_SE31.pdf,observada
+2024,32,01,Azuay,2024_SE32.pdf,observada
+2024,32,02,Bolívar,2024_SE32.pdf,observada
+2024,32,03,Cañar,2024_SE32.pdf,observada
+2024,32,04,Carchi,2024_SE32.pdf,observada
+2024,32,05,Cotopaxi,2024_SE32.pdf,observada
+2024,32,06,Chimborazo,2024_SE32.pdf,observada
+2024,32,07,El Oro,2024_SE32.pdf,observada
+2024,32,08,Esmeraldas,2024_SE32.pdf,observada
+2024,32,09,Guayas,2024_SE32.pdf,observada
+2024,32,10,Imbabura,2024_SE32.pdf,observada
+2024,32,11,Loja,2024_SE32.pdf,observada
+2024,32,12,Los Ríos,2024_SE32.pdf,observada
+2024,32,13,Manabí,2024_SE32.pdf,observada
+2024,32,14,Morona Santiago,2024_SE32.pdf,observada
+2024,32,15,Napo,2024_SE32.pdf,observada
+2024,32,16,Pastaza,2024_SE32.pdf,observada
+2024,32,17,Pichincha,2024_SE32.pdf,observada
+2024,32,18,Tungurahua,2024_SE32.pdf,observada
+2024,32,19,Zamora Chinchipe,2024_SE32.pdf,observada
+2024,32,20,Galápagos,2024_SE32.pdf,observada
+2024,32,21,Sucumbíos,2024_SE32.pdf,observada
+2024,32,22,Orellana,2024_SE32.pdf,observada
+2024,32,23,Santo Domingo de los Tsáchilas,2024_SE32.pdf,observada
+2024,32,24,Santa Elena,2024_SE32.pdf,observada
+2024,33,01,Azuay,2024_SE33.pdf,observada
+2024,33,02,Bolívar,2024_SE33.pdf,observada
+2024,33,03,Cañar,2024_SE33.pdf,observada
+2024,33,04,Carchi,2024_SE33.pdf,observada
+2024,33,05,Cotopaxi,2024_SE33.pdf,observada
+2024,33,06,Chimborazo,2024_SE33.pdf,observada
+2024,33,07,El Oro,2024_SE33.pdf,observada
+2024,33,08,Esmeraldas,2024_SE33.pdf,observada
+2024,33,09,Guayas,2024_SE33.pdf,observada
+2024,33,10,Imbabura,2024_SE33.pdf,observada
+2024,33,11,Loja,2024_SE33.pdf,observada
+2024,33,12,Los Ríos,2024_SE33.pdf,observada
+2024,33,13,Manabí,2024_SE33.pdf,observada
+2024,33,14,Morona Santiago,2024_SE33.pdf,observada
+2024,33,15,Napo,2024_SE33.pdf,observada
+2024,33,16,Pastaza,2024_SE33.pdf,observada
+2024,33,17,Pichincha,2024_SE33.pdf,observada
+2024,33,18,Tungurahua,2024_SE33.pdf,observada
+2024,33,19,Zamora Chinchipe,2024_SE33.pdf,observada
+2024,33,20,Galápagos,2024_SE33.pdf,observada
+2024,33,21,Sucumbíos,2024_SE33.pdf,observada
+2024,33,22,Orellana,2024_SE33.pdf,observada
+2024,33,23,Santo Domingo de los Tsáchilas,2024_SE33.pdf,observada
+2024,33,24,Santa Elena,2024_SE33.pdf,observada
+2024,34,01,Azuay,2024_SE34.pdf,observada
+2024,34,02,Bolívar,2024_SE34.pdf,observada
+2024,34,03,Cañar,2024_SE34.pdf,observada
+2024,34,04,Carchi,2024_SE34.pdf,observada
+2024,34,05,Cotopaxi,2024_SE34.pdf,observada
+2024,34,06,Chimborazo,2024_SE34.pdf,observada
+2024,34,07,El Oro,2024_SE34.pdf,observada
+2024,34,08,Esmeraldas,2024_SE34.pdf,observada
+2024,34,09,Guayas,2024_SE34.pdf,observada
+2024,34,10,Imbabura,2024_SE34.pdf,observada
+2024,34,11,Loja,2024_SE34.pdf,observada
+2024,34,12,Los Ríos,2024_SE34.pdf,observada
+2024,34,13,Manabí,2024_SE34.pdf,observada
+2024,34,14,Morona Santiago,2024_SE34.pdf,observada
+2024,34,15,Napo,2024_SE34.pdf,observada
+2024,34,16,Pastaza,2024_SE34.pdf,observada
+2024,34,17,Pichincha,2024_SE34.pdf,observada
+2024,34,18,Tungurahua,2024_SE34.pdf,observada
+2024,34,19,Zamora Chinchipe,2024_SE34.pdf,observada
+2024,34,20,Galápagos,2024_SE34.pdf,observada
+2024,34,21,Sucumbíos,2024_SE34.pdf,observada
+2024,34,22,Orellana,2024_SE34.pdf,observada
+2024,34,23,Santo Domingo de los Tsáchilas,2024_SE34.pdf,observada
+2024,34,24,Santa Elena,2024_SE34.pdf,observada
+2024,35,01,Azuay,2024_SE35.pdf,observada
+2024,35,02,Bolívar,2024_SE35.pdf,observada
+2024,35,03,Cañar,2024_SE35.pdf,observada
+2024,35,04,Carchi,2024_SE35.pdf,observada
+2024,35,05,Cotopaxi,2024_SE35.pdf,observada
+2024,35,06,Chimborazo,2024_SE35.pdf,observada
+2024,35,07,El Oro,2024_SE35.pdf,observada
+2024,35,08,Esmeraldas,2024_SE35.pdf,observada
+2024,35,09,Guayas,2024_SE35.pdf,observada
+2024,35,10,Imbabura,2024_SE35.pdf,observada
+2024,35,11,Loja,2024_SE35.pdf,observada
+2024,35,12,Los Ríos,2024_SE35.pdf,observada
+2024,35,13,Manabí,2024_SE35.pdf,observada
+2024,35,14,Morona Santiago,2024_SE35.pdf,observada
+2024,35,15,Napo,2024_SE35.pdf,observada
+2024,35,16,Pastaza,2024_SE35.pdf,observada
+2024,35,17,Pichincha,2024_SE35.pdf,observada
+2024,35,18,Tungurahua,2024_SE35.pdf,observada
+2024,35,19,Zamora Chinchipe,2024_SE35.pdf,observada
+2024,35,20,Galápagos,2024_SE35.pdf,observada
+2024,35,21,Sucumbíos,2024_SE35.pdf,observada
+2024,35,22,Orellana,2024_SE35.pdf,observada
+2024,35,23,Santo Domingo de los Tsáchilas,2024_SE35.pdf,observada
+2024,35,24,Santa Elena,2024_SE35.pdf,observada
+2024,36,01,Azuay,2024_SE36.pdf,observada
+2024,36,02,Bolívar,2024_SE36.pdf,observada
+2024,36,03,Cañar,2024_SE36.pdf,observada
+2024,36,04,Carchi,2024_SE36.pdf,observada
+2024,36,05,Cotopaxi,2024_SE36.pdf,observada
+2024,36,06,Chimborazo,2024_SE36.pdf,observada
+2024,36,07,El Oro,2024_SE36.pdf,observada
+2024,36,08,Esmeraldas,2024_SE36.pdf,observada
+2024,36,09,Guayas,2024_SE36.pdf,observada
+2024,36,10,Imbabura,2024_SE36.pdf,observada
+2024,36,11,Loja,2024_SE36.pdf,observada
+2024,36,12,Los Ríos,2024_SE36.pdf,observada
+2024,36,13,Manabí,2024_SE36.pdf,observada
+2024,36,14,Morona Santiago,2024_SE36.pdf,observada
+2024,36,15,Napo,2024_SE36.pdf,observada
+2024,36,16,Pastaza,2024_SE36.pdf,observada
+2024,36,17,Pichincha,2024_SE36.pdf,observada
+2024,36,18,Tungurahua,2024_SE36.pdf,observada
+2024,36,19,Zamora Chinchipe,2024_SE36.pdf,observada
+2024,36,20,Galápagos,2024_SE36.pdf,observada
+2024,36,21,Sucumbíos,2024_SE36.pdf,observada
+2024,36,22,Orellana,2024_SE36.pdf,observada
+2024,36,23,Santo Domingo de los Tsáchilas,2024_SE36.pdf,observada
+2024,36,24,Santa Elena,2024_SE36.pdf,observada
+2024,37,01,Azuay,2024_SE37.pdf,observada
+2024,37,02,Bolívar,2024_SE37.pdf,observada
+2024,37,03,Cañar,2024_SE37.pdf,observada
+2024,37,04,Carchi,2024_SE37.pdf,observada
+2024,37,05,Cotopaxi,2024_SE37.pdf,observada
+2024,37,06,Chimborazo,2024_SE37.pdf,observada
+2024,37,07,El Oro,2024_SE37.pdf,observada
+2024,37,08,Esmeraldas,2024_SE37.pdf,observada
+2024,37,09,Guayas,2024_SE37.pdf,observada
+2024,37,10,Imbabura,2024_SE37.pdf,observada
+2024,37,11,Loja,2024_SE37.pdf,observada
+2024,37,12,Los Ríos,2024_SE37.pdf,observada
+2024,37,13,Manabí,2024_SE37.pdf,observada
+2024,37,14,Morona Santiago,2024_SE37.pdf,observada
+2024,37,15,Napo,2024_SE37.pdf,observada
+2024,37,16,Pastaza,2024_SE37.pdf,observada
+2024,37,17,Pichincha,2024_SE37.pdf,observada
+2024,37,18,Tungurahua,2024_SE37.pdf,observada
+2024,37,19,Zamora Chinchipe,2024_SE37.pdf,observada
+2024,37,20,Galápagos,2024_SE37.pdf,observada
+2024,37,21,Sucumbíos,2024_SE37.pdf,observada
+2024,37,22,Orellana,2024_SE37.pdf,observada
+2024,37,23,Santo Domingo de los Tsáchilas,2024_SE37.pdf,observada
+2024,37,24,Santa Elena,2024_SE37.pdf,observada
+2024,38,01,Azuay,2024_SE38.pdf,observada
+2024,38,02,Bolívar,2024_SE38.pdf,observada
+2024,38,03,Cañar,2024_SE38.pdf,observada
+2024,38,04,Carchi,2024_SE38.pdf,observada
+2024,38,05,Cotopaxi,2024_SE38.pdf,observada
+2024,38,06,Chimborazo,2024_SE38.pdf,observada
+2024,38,07,El Oro,2024_SE38.pdf,observada
+2024,38,08,Esmeraldas,2024_SE38.pdf,observada
+2024,38,09,Guayas,2024_SE38.pdf,observada
+2024,38,10,Imbabura,2024_SE38.pdf,observada
+2024,38,11,Loja,2024_SE38.pdf,observada
+2024,38,12,Los Ríos,2024_SE38.pdf,observada
+2024,38,13,Manabí,2024_SE38.pdf,observada
+2024,38,14,Morona Santiago,2024_SE38.pdf,observada
+2024,38,15,Napo,2024_SE38.pdf,observada
+2024,38,16,Pastaza,2024_SE38.pdf,observada
+2024,38,17,Pichincha,2024_SE38.pdf,observada
+2024,38,18,Tungurahua,2024_SE38.pdf,observada
+2024,38,19,Zamora Chinchipe,2024_SE38.pdf,observada
+2024,38,20,Galápagos,2024_SE38.pdf,observada
+2024,38,21,Sucumbíos,2024_SE38.pdf,observada
+2024,38,22,Orellana,2024_SE38.pdf,observada
+2024,38,23,Santo Domingo de los Tsáchilas,2024_SE38.pdf,observada
+2024,38,24,Santa Elena,2024_SE38.pdf,observada
+2024,39,01,Azuay,2024_SE39.pdf,observada
+2024,39,02,Bolívar,2024_SE39.pdf,observada
+2024,39,03,Cañar,2024_SE39.pdf,observada
+2024,39,04,Carchi,2024_SE39.pdf,observada
+2024,39,05,Cotopaxi,2024_SE39.pdf,observada
+2024,39,06,Chimborazo,2024_SE39.pdf,observada
+2024,39,07,El Oro,2024_SE39.pdf,observada
+2024,39,08,Esmeraldas,2024_SE39.pdf,observada
+2024,39,09,Guayas,2024_SE39.pdf,observada
+2024,39,10,Imbabura,2024_SE39.pdf,observada
+2024,39,11,Loja,2024_SE39.pdf,observada
+2024,39,12,Los Ríos,2024_SE39.pdf,observada
+2024,39,13,Manabí,2024_SE39.pdf,observada
+2024,39,14,Morona Santiago,2024_SE39.pdf,observada
+2024,39,15,Napo,2024_SE39.pdf,observada
+2024,39,16,Pastaza,2024_SE39.pdf,observada
+2024,39,17,Pichincha,2024_SE39.pdf,observada
+2024,39,18,Tungurahua,2024_SE39.pdf,observada
+2024,39,19,Zamora Chinchipe,2024_SE39.pdf,observada
+2024,39,20,Galápagos,2024_SE39.pdf,observada
+2024,39,21,Sucumbíos,2024_SE39.pdf,observada
+2024,39,22,Orellana,2024_SE39.pdf,observada
+2024,39,23,Santo Domingo de los Tsáchilas,2024_SE39.pdf,observada
+2024,39,24,Santa Elena,2024_SE39.pdf,observada
+2024,40,01,Azuay,2024_SE40.pdf,observada
+2024,40,02,Bolívar,2024_SE40.pdf,observada
+2024,40,03,Cañar,2024_SE40.pdf,observada
+2024,40,04,Carchi,2024_SE40.pdf,observada
+2024,40,05,Cotopaxi,2024_SE40.pdf,observada
+2024,40,06,Chimborazo,2024_SE40.pdf,observada
+2024,40,07,El Oro,2024_SE40.pdf,observada
+2024,40,08,Esmeraldas,2024_SE40.pdf,observada
+2024,40,09,Guayas,2024_SE40.pdf,observada
+2024,40,10,Imbabura,2024_SE40.pdf,observada
+2024,40,11,Loja,2024_SE40.pdf,observada
+2024,40,12,Los Ríos,2024_SE40.pdf,observada
+2024,40,13,Manabí,2024_SE40.pdf,observada
+2024,40,14,Morona Santiago,2024_SE40.pdf,observada
+2024,40,15,Napo,2024_SE40.pdf,observada
+2024,40,16,Pastaza,2024_SE40.pdf,observada
+2024,40,17,Pichincha,2024_SE40.pdf,observada
+2024,40,18,Tungurahua,2024_SE40.pdf,observada
+2024,40,19,Zamora Chinchipe,2024_SE40.pdf,observada
+2024,40,20,Galápagos,2024_SE40.pdf,observada
+2024,40,21,Sucumbíos,2024_SE40.pdf,observada
+2024,40,22,Orellana,2024_SE40.pdf,observada
+2024,40,23,Santo Domingo de los Tsáchilas,2024_SE40.pdf,observada
+2024,40,24,Santa Elena,2024_SE40.pdf,observada
+2024,41,01,Azuay,2024_SE41.pdf,observada
+2024,41,02,Bolívar,2024_SE41.pdf,observada
+2024,41,03,Cañar,2024_SE41.pdf,observada
+2024,41,04,Carchi,2024_SE41.pdf,observada
+2024,41,05,Cotopaxi,2024_SE41.pdf,observada
+2024,41,06,Chimborazo,2024_SE41.pdf,observada
+2024,41,07,El Oro,2024_SE41.pdf,observada
+2024,41,08,Esmeraldas,2024_SE41.pdf,observada
+2024,41,09,Guayas,2024_SE41.pdf,observada
+2024,41,10,Imbabura,2024_SE41.pdf,observada
+2024,41,11,Loja,2024_SE41.pdf,observada
+2024,41,12,Los Ríos,2024_SE41.pdf,observada
+2024,41,13,Manabí,2024_SE41.pdf,observada
+2024,41,14,Morona Santiago,2024_SE41.pdf,observada
+2024,41,15,Napo,2024_SE41.pdf,observada
+2024,41,16,Pastaza,2024_SE41.pdf,observada
+2024,41,17,Pichincha,2024_SE41.pdf,observada
+2024,41,18,Tungurahua,2024_SE41.pdf,observada
+2024,41,19,Zamora Chinchipe,2024_SE41.pdf,observada
+2024,41,20,Galápagos,2024_SE41.pdf,observada
+2024,41,21,Sucumbíos,2024_SE41.pdf,observada
+2024,41,22,Orellana,2024_SE41.pdf,observada
+2024,41,23,Santo Domingo de los Tsáchilas,2024_SE41.pdf,observada
+2024,41,24,Santa Elena,2024_SE41.pdf,observada
+2024,42,01,Azuay,2024_SE42.pdf,observada
+2024,42,02,Bolívar,2024_SE42.pdf,observada
+2024,42,03,Cañar,2024_SE42.pdf,observada
+2024,42,04,Carchi,2024_SE42.pdf,observada
+2024,42,05,Cotopaxi,2024_SE42.pdf,observada
+2024,42,06,Chimborazo,2024_SE42.pdf,observada
+2024,42,07,El Oro,2024_SE42.pdf,observada
+2024,42,08,Esmeraldas,2024_SE42.pdf,observada
+2024,42,09,Guayas,2024_SE42.pdf,observada
+2024,42,10,Imbabura,2024_SE42.pdf,observada
+2024,42,11,Loja,2024_SE42.pdf,observada
+2024,42,12,Los Ríos,2024_SE42.pdf,observada
+2024,42,13,Manabí,2024_SE42.pdf,observada
+2024,42,14,Morona Santiago,2024_SE42.pdf,observada
+2024,42,15,Napo,2024_SE42.pdf,observada
+2024,42,16,Pastaza,2024_SE42.pdf,observada
+2024,42,17,Pichincha,2024_SE42.pdf,observada
+2024,42,18,Tungurahua,2024_SE42.pdf,observada
+2024,42,19,Zamora Chinchipe,2024_SE42.pdf,observada
+2024,42,20,Galápagos,2024_SE42.pdf,observada
+2024,42,21,Sucumbíos,2024_SE42.pdf,observada
+2024,42,22,Orellana,2024_SE42.pdf,observada
+2024,42,23,Santo Domingo de los Tsáchilas,2024_SE42.pdf,observada
+2024,42,24,Santa Elena,2024_SE42.pdf,observada
+2024,43,01,Azuay,2024_SE43.pdf,observada
+2024,43,02,Bolívar,2024_SE43.pdf,observada
+2024,43,03,Cañar,2024_SE43.pdf,observada
+2024,43,04,Carchi,2024_SE43.pdf,observada
+2024,43,05,Cotopaxi,2024_SE43.pdf,observada
+2024,43,06,Chimborazo,2024_SE43.pdf,observada
+2024,43,07,El Oro,2024_SE43.pdf,observada
+2024,43,08,Esmeraldas,2024_SE43.pdf,observada
+2024,43,09,Guayas,2024_SE43.pdf,observada
+2024,43,10,Imbabura,2024_SE43.pdf,observada
+2024,43,11,Loja,2024_SE43.pdf,observada
+2024,43,12,Los Ríos,2024_SE43.pdf,observada
+2024,43,13,Manabí,2024_SE43.pdf,observada
+2024,43,14,Morona Santiago,2024_SE43.pdf,observada
+2024,43,15,Napo,2024_SE43.pdf,observada
+2024,43,16,Pastaza,2024_SE43.pdf,observada
+2024,43,17,Pichincha,2024_SE43.pdf,observada
+2024,43,18,Tungurahua,2024_SE43.pdf,observada
+2024,43,19,Zamora Chinchipe,2024_SE43.pdf,observada
+2024,43,20,Galápagos,2024_SE43.pdf,observada
+2024,43,21,Sucumbíos,2024_SE43.pdf,observada
+2024,43,22,Orellana,2024_SE43.pdf,observada
+2024,43,23,Santo Domingo de los Tsáchilas,2024_SE43.pdf,observada
+2024,43,24,Santa Elena,2024_SE43.pdf,observada
+2024,44,01,Azuay,2024_SE44.pdf,observada
+2024,44,02,Bolívar,2024_SE44.pdf,observada
+2024,44,03,Cañar,2024_SE44.pdf,observada
+2024,44,04,Carchi,2024_SE44.pdf,observada
+2024,44,05,Cotopaxi,2024_SE44.pdf,observada
+2024,44,06,Chimborazo,2024_SE44.pdf,observada
+2024,44,07,El Oro,2024_SE44.pdf,observada
+2024,44,08,Esmeraldas,2024_SE44.pdf,observada
+2024,44,09,Guayas,2024_SE44.pdf,observada
+2024,44,10,Imbabura,2024_SE44.pdf,observada
+2024,44,11,Loja,2024_SE44.pdf,observada
+2024,44,12,Los Ríos,2024_SE44.pdf,observada
+2024,44,13,Manabí,2024_SE44.pdf,observada
+2024,44,14,Morona Santiago,2024_SE44.pdf,observada
+2024,44,15,Napo,2024_SE44.pdf,observada
+2024,44,16,Pastaza,2024_SE44.pdf,observada
+2024,44,17,Pichincha,2024_SE44.pdf,observada
+2024,44,18,Tungurahua,2024_SE44.pdf,observada
+2024,44,19,Zamora Chinchipe,2024_SE44.pdf,observada
+2024,44,20,Galápagos,2024_SE44.pdf,observada
+2024,44,21,Sucumbíos,2024_SE44.pdf,observada
+2024,44,22,Orellana,2024_SE44.pdf,observada
+2024,44,23,Santo Domingo de los Tsáchilas,2024_SE44.pdf,observada
+2024,44,24,Santa Elena,2024_SE44.pdf,observada
+2024,45,01,Azuay,2024_SE45.pdf,observada
+2024,45,02,Bolívar,2024_SE45.pdf,observada
+2024,45,03,Cañar,2024_SE45.pdf,observada
+2024,45,04,Carchi,2024_SE45.pdf,observada
+2024,45,05,Cotopaxi,2024_SE45.pdf,observada
+2024,45,06,Chimborazo,2024_SE45.pdf,observada
+2024,45,07,El Oro,2024_SE45.pdf,observada
+2024,45,08,Esmeraldas,2024_SE45.pdf,observada
+2024,45,09,Guayas,2024_SE45.pdf,observada
+2024,45,10,Imbabura,2024_SE45.pdf,observada
+2024,45,11,Loja,2024_SE45.pdf,observada
+2024,45,12,Los Ríos,2024_SE45.pdf,observada
+2024,45,13,Manabí,2024_SE45.pdf,observada
+2024,45,14,Morona Santiago,2024_SE45.pdf,observada
+2024,45,15,Napo,2024_SE45.pdf,observada
+2024,45,16,Pastaza,2024_SE45.pdf,observada
+2024,45,17,Pichincha,2024_SE45.pdf,observada
+2024,45,18,Tungurahua,2024_SE45.pdf,observada
+2024,45,19,Zamora Chinchipe,2024_SE45.pdf,observada
+2024,45,20,Galápagos,2024_SE45.pdf,observada
+2024,45,21,Sucumbíos,2024_SE45.pdf,observada
+2024,45,22,Orellana,2024_SE45.pdf,observada
+2024,45,23,Santo Domingo de los Tsáchilas,2024_SE45.pdf,observada
+2024,45,24,Santa Elena,2024_SE45.pdf,observada
+2024,46,01,Azuay,2024_SE46.pdf,observada
+2024,46,02,Bolívar,2024_SE46.pdf,observada
+2024,46,03,Cañar,2024_SE46.pdf,observada
+2024,46,04,Carchi,2024_SE46.pdf,observada
+2024,46,05,Cotopaxi,2024_SE46.pdf,observada
+2024,46,06,Chimborazo,2024_SE46.pdf,observada
+2024,46,07,El Oro,2024_SE46.pdf,observada
+2024,46,08,Esmeraldas,2024_SE46.pdf,observada
+2024,46,09,Guayas,2024_SE46.pdf,observada
+2024,46,10,Imbabura,2024_SE46.pdf,observada
+2024,46,11,Loja,2024_SE46.pdf,observada
+2024,46,12,Los Ríos,2024_SE46.pdf,observada
+2024,46,13,Manabí,2024_SE46.pdf,observada
+2024,46,14,Morona Santiago,2024_SE46.pdf,observada
+2024,46,15,Napo,2024_SE46.pdf,observada
+2024,46,16,Pastaza,2024_SE46.pdf,observada
+2024,46,17,Pichincha,2024_SE46.pdf,observada
+2024,46,18,Tungurahua,2024_SE46.pdf,observada
+2024,46,19,Zamora Chinchipe,2024_SE46.pdf,observada
+2024,46,20,Galápagos,2024_SE46.pdf,observada
+2024,46,21,Sucumbíos,2024_SE46.pdf,observada
+2024,46,22,Orellana,2024_SE46.pdf,observada
+2024,46,23,Santo Domingo de los Tsáchilas,2024_SE46.pdf,observada
+2024,46,24,Santa Elena,2024_SE46.pdf,observada
+2024,47,01,Azuay,2024_SE47.pdf,observada
+2024,47,02,Bolívar,2024_SE47.pdf,observada
+2024,47,03,Cañar,2024_SE47.pdf,observada
+2024,47,04,Carchi,2024_SE47.pdf,observada
+2024,47,05,Cotopaxi,2024_SE47.pdf,observada
+2024,47,06,Chimborazo,2024_SE47.pdf,observada
+2024,47,07,El Oro,2024_SE47.pdf,observada
+2024,47,08,Esmeraldas,2024_SE47.pdf,observada
+2024,47,09,Guayas,2024_SE47.pdf,observada
+2024,47,10,Imbabura,2024_SE47.pdf,observada
+2024,47,11,Loja,2024_SE47.pdf,observada
+2024,47,12,Los Ríos,2024_SE47.pdf,observada
+2024,47,13,Manabí,2024_SE47.pdf,observada
+2024,47,14,Morona Santiago,2024_SE47.pdf,observada
+2024,47,15,Napo,2024_SE47.pdf,observada
+2024,47,16,Pastaza,2024_SE47.pdf,observada
+2024,47,17,Pichincha,2024_SE47.pdf,observada
+2024,47,18,Tungurahua,2024_SE47.pdf,observada
+2024,47,19,Zamora Chinchipe,2024_SE47.pdf,observada
+2024,47,20,Galápagos,2024_SE47.pdf,observada
+2024,47,21,Sucumbíos,2024_SE47.pdf,observada
+2024,47,22,Orellana,2024_SE47.pdf,observada
+2024,47,23,Santo Domingo de los Tsáchilas,2024_SE47.pdf,observada
+2024,47,24,Santa Elena,2024_SE47.pdf,observada
+2024,48,01,Azuay,2024_SE48.pdf,observada
+2024,48,02,Bolívar,2024_SE48.pdf,observada
+2024,48,03,Cañar,2024_SE48.pdf,observada
+2024,48,04,Carchi,2024_SE48.pdf,observada
+2024,48,05,Cotopaxi,2024_SE48.pdf,observada
+2024,48,06,Chimborazo,2024_SE48.pdf,observada
+2024,48,07,El Oro,2024_SE48.pdf,observada
+2024,48,08,Esmeraldas,2024_SE48.pdf,observada
+2024,48,09,Guayas,2024_SE48.pdf,observada
+2024,48,10,Imbabura,2024_SE48.pdf,observada
+2024,48,11,Loja,2024_SE48.pdf,observada
+2024,48,12,Los Ríos,2024_SE48.pdf,observada
+2024,48,13,Manabí,2024_SE48.pdf,observada
+2024,48,14,Morona Santiago,2024_SE48.pdf,observada
+2024,48,15,Napo,2024_SE48.pdf,observada
+2024,48,16,Pastaza,2024_SE48.pdf,observada
+2024,48,17,Pichincha,2024_SE48.pdf,observada
+2024,48,18,Tungurahua,2024_SE48.pdf,observada
+2024,48,19,Zamora Chinchipe,2024_SE48.pdf,observada
+2024,48,20,Galápagos,2024_SE48.pdf,observada
+2024,48,21,Sucumbíos,2024_SE48.pdf,observada
+2024,48,22,Orellana,2024_SE48.pdf,observada
+2024,48,23,Santo Domingo de los Tsáchilas,2024_SE48.pdf,observada
+2024,48,24,Santa Elena,2024_SE48.pdf,observada
+2024,49,01,Azuay,2024_SE49.pdf,observada
+2024,49,02,Bolívar,2024_SE49.pdf,observada
+2024,49,03,Cañar,2024_SE49.pdf,observada
+2024,49,04,Carchi,2024_SE49.pdf,observada
+2024,49,05,Cotopaxi,2024_SE49.pdf,observada
+2024,49,06,Chimborazo,2024_SE49.pdf,observada
+2024,49,07,El Oro,2024_SE49.pdf,observada
+2024,49,08,Esmeraldas,2024_SE49.pdf,observada
+2024,49,09,Guayas,2024_SE49.pdf,observada
+2024,49,10,Imbabura,2024_SE49.pdf,observada
+2024,49,11,Loja,2024_SE49.pdf,observada
+2024,49,12,Los Ríos,2024_SE49.pdf,observada
+2024,49,13,Manabí,2024_SE49.pdf,observada
+2024,49,14,Morona Santiago,2024_SE49.pdf,observada
+2024,49,15,Napo,2024_SE49.pdf,observada
+2024,49,16,Pastaza,2024_SE49.pdf,observada
+2024,49,17,Pichincha,2024_SE49.pdf,observada
+2024,49,18,Tungurahua,2024_SE49.pdf,observada
+2024,49,19,Zamora Chinchipe,2024_SE49.pdf,observada
+2024,49,20,Galápagos,2024_SE49.pdf,observada
+2024,49,21,Sucumbíos,2024_SE49.pdf,observada
+2024,49,22,Orellana,2024_SE49.pdf,observada
+2024,49,23,Santo Domingo de los Tsáchilas,2024_SE49.pdf,observada
+2024,49,24,Santa Elena,2024_SE49.pdf,observada
+2024,50,01,Azuay,2024_SE50.pdf,observada
+2024,50,02,Bolívar,2024_SE50.pdf,observada
+2024,50,03,Cañar,2024_SE50.pdf,observada
+2024,50,04,Carchi,2024_SE50.pdf,observada
+2024,50,05,Cotopaxi,2024_SE50.pdf,observada
+2024,50,06,Chimborazo,2024_SE50.pdf,observada
+2024,50,07,El Oro,2024_SE50.pdf,observada
+2024,50,08,Esmeraldas,2024_SE50.pdf,observada
+2024,50,09,Guayas,2024_SE50.pdf,observada
+2024,50,10,Imbabura,2024_SE50.pdf,observada
+2024,50,11,Loja,2024_SE50.pdf,observada
+2024,50,12,Los Ríos,2024_SE50.pdf,observada
+2024,50,13,Manabí,2024_SE50.pdf,observada
+2024,50,14,Morona Santiago,2024_SE50.pdf,observada
+2024,50,15,Napo,2024_SE50.pdf,observada
+2024,50,16,Pastaza,2024_SE50.pdf,observada
+2024,50,17,Pichincha,2024_SE50.pdf,observada
+2024,50,18,Tungurahua,2024_SE50.pdf,observada
+2024,50,19,Zamora Chinchipe,2024_SE50.pdf,observada
+2024,50,20,Galápagos,2024_SE50.pdf,observada
+2024,50,21,Sucumbíos,2024_SE50.pdf,observada
+2024,50,22,Orellana,2024_SE50.pdf,observada
+2024,50,23,Santo Domingo de los Tsáchilas,2024_SE50.pdf,observada
+2024,50,24,Santa Elena,2024_SE50.pdf,observada
+2024,51,01,Azuay,2024_SE51.pdf,observada
+2024,51,02,Bolívar,2024_SE51.pdf,observada
+2024,51,03,Cañar,2024_SE51.pdf,observada
+2024,51,04,Carchi,2024_SE51.pdf,observada
+2024,51,05,Cotopaxi,2024_SE51.pdf,observada
+2024,51,06,Chimborazo,2024_SE51.pdf,observada
+2024,51,07,El Oro,2024_SE51.pdf,observada
+2024,51,08,Esmeraldas,2024_SE51.pdf,observada
+2024,51,09,Guayas,2024_SE51.pdf,observada
+2024,51,10,Imbabura,2024_SE51.pdf,observada
+2024,51,11,Loja,2024_SE51.pdf,observada
+2024,51,12,Los Ríos,2024_SE51.pdf,observada
+2024,51,13,Manabí,2024_SE51.pdf,observada
+2024,51,14,Morona Santiago,2024_SE51.pdf,observada
+2024,51,15,Napo,2024_SE51.pdf,observada
+2024,51,16,Pastaza,2024_SE51.pdf,observada
+2024,51,17,Pichincha,2024_SE51.pdf,observada
+2024,51,18,Tungurahua,2024_SE51.pdf,observada
+2024,51,19,Zamora Chinchipe,2024_SE51.pdf,observada
+2024,51,20,Galápagos,2024_SE51.pdf,observada
+2024,51,21,Sucumbíos,2024_SE51.pdf,observada
+2024,51,22,Orellana,2024_SE51.pdf,observada
+2024,51,23,Santo Domingo de los Tsáchilas,2024_SE51.pdf,observada
+2024,51,24,Santa Elena,2024_SE51.pdf,observada
+2024,52,01,Azuay,2024_SE52.pdf,observada
+2024,52,02,Bolívar,2024_SE52.pdf,observada
+2024,52,03,Cañar,2024_SE52.pdf,observada
+2024,52,04,Carchi,2024_SE52.pdf,observada
+2024,52,05,Cotopaxi,2024_SE52.pdf,observada
+2024,52,06,Chimborazo,2024_SE52.pdf,observada
+2024,52,07,El Oro,2024_SE52.pdf,observada
+2024,52,08,Esmeraldas,2024_SE52.pdf,observada
+2024,52,09,Guayas,2024_SE52.pdf,observada
+2024,52,10,Imbabura,2024_SE52.pdf,observada
+2024,52,11,Loja,2024_SE52.pdf,observada
+2024,52,12,Los Ríos,2024_SE52.pdf,observada
+2024,52,13,Manabí,2024_SE52.pdf,observada
+2024,52,14,Morona Santiago,2024_SE52.pdf,observada
+2024,52,15,Napo,2024_SE52.pdf,observada
+2024,52,16,Pastaza,2024_SE52.pdf,observada
+2024,52,17,Pichincha,2024_SE52.pdf,observada
+2024,52,18,Tungurahua,2024_SE52.pdf,observada
+2024,52,19,Zamora Chinchipe,2024_SE52.pdf,observada
+2024,52,20,Galápagos,2024_SE52.pdf,observada
+2024,52,21,Sucumbíos,2024_SE52.pdf,observada
+2024,52,22,Orellana,2024_SE52.pdf,observada
+2024,52,23,Santo Domingo de los Tsáchilas,2024_SE52.pdf,observada
+2024,52,24,Santa Elena,2024_SE52.pdf,observada
+2025,5,01,Azuay,2025_SE05.pdf,observada
+2025,5,02,Bolívar,2025_SE05.pdf,observada
+2025,5,03,Cañar,2025_SE05.pdf,observada
+2025,5,04,Carchi,2025_SE05.pdf,ausente_en_pdf
+2025,5,05,Cotopaxi,2025_SE05.pdf,observada
+2025,5,06,Chimborazo,2025_SE05.pdf,observada
+2025,5,07,El Oro,2025_SE05.pdf,observada
+2025,5,08,Esmeraldas,2025_SE05.pdf,observada
+2025,5,09,Guayas,2025_SE05.pdf,observada
+2025,5,10,Imbabura,2025_SE05.pdf,observada
+2025,5,11,Loja,2025_SE05.pdf,observada
+2025,5,12,Los Ríos,2025_SE05.pdf,observada
+2025,5,13,Manabí,2025_SE05.pdf,observada
+2025,5,14,Morona Santiago,2025_SE05.pdf,observada
+2025,5,15,Napo,2025_SE05.pdf,observada
+2025,5,16,Pastaza,2025_SE05.pdf,observada
+2025,5,17,Pichincha,2025_SE05.pdf,observada
+2025,5,18,Tungurahua,2025_SE05.pdf,observada
+2025,5,19,Zamora Chinchipe,2025_SE05.pdf,observada
+2025,5,20,Galápagos,2025_SE05.pdf,observada
+2025,5,21,Sucumbíos,2025_SE05.pdf,observada
+2025,5,22,Orellana,2025_SE05.pdf,observada
+2025,5,23,Santo Domingo de los Tsáchilas,2025_SE05.pdf,observada
+2025,5,24,Santa Elena,2025_SE05.pdf,observada
+2025,6,01,Azuay,2025_SE06.pdf,observada
+2025,6,02,Bolívar,2025_SE06.pdf,observada
+2025,6,03,Cañar,2025_SE06.pdf,observada
+2025,6,04,Carchi,2025_SE06.pdf,ausente_en_pdf
+2025,6,05,Cotopaxi,2025_SE06.pdf,observada
+2025,6,06,Chimborazo,2025_SE06.pdf,observada
+2025,6,07,El Oro,2025_SE06.pdf,observada
+2025,6,08,Esmeraldas,2025_SE06.pdf,observada
+2025,6,09,Guayas,2025_SE06.pdf,observada
+2025,6,10,Imbabura,2025_SE06.pdf,observada
+2025,6,11,Loja,2025_SE06.pdf,observada
+2025,6,12,Los Ríos,2025_SE06.pdf,observada
+2025,6,13,Manabí,2025_SE06.pdf,observada
+2025,6,14,Morona Santiago,2025_SE06.pdf,observada
+2025,6,15,Napo,2025_SE06.pdf,observada
+2025,6,16,Pastaza,2025_SE06.pdf,observada
+2025,6,17,Pichincha,2025_SE06.pdf,observada
+2025,6,18,Tungurahua,2025_SE06.pdf,observada
+2025,6,19,Zamora Chinchipe,2025_SE06.pdf,observada
+2025,6,20,Galápagos,2025_SE06.pdf,observada
+2025,6,21,Sucumbíos,2025_SE06.pdf,observada
+2025,6,22,Orellana,2025_SE06.pdf,observada
+2025,6,23,Santo Domingo de los Tsáchilas,2025_SE06.pdf,observada
+2025,6,24,Santa Elena,2025_SE06.pdf,observada
+2025,7,01,Azuay,2025_SE07.pdf,observada
+2025,7,02,Bolívar,2025_SE07.pdf,observada
+2025,7,03,Cañar,2025_SE07.pdf,observada
+2025,7,04,Carchi,2025_SE07.pdf,ausente_en_pdf
+2025,7,05,Cotopaxi,2025_SE07.pdf,observada
+2025,7,06,Chimborazo,2025_SE07.pdf,observada
+2025,7,07,El Oro,2025_SE07.pdf,observada
+2025,7,08,Esmeraldas,2025_SE07.pdf,observada
+2025,7,09,Guayas,2025_SE07.pdf,observada
+2025,7,10,Imbabura,2025_SE07.pdf,observada
+2025,7,11,Loja,2025_SE07.pdf,observada
+2025,7,12,Los Ríos,2025_SE07.pdf,observada
+2025,7,13,Manabí,2025_SE07.pdf,observada
+2025,7,14,Morona Santiago,2025_SE07.pdf,observada
+2025,7,15,Napo,2025_SE07.pdf,observada
+2025,7,16,Pastaza,2025_SE07.pdf,observada
+2025,7,17,Pichincha,2025_SE07.pdf,observada
+2025,7,18,Tungurahua,2025_SE07.pdf,observada
+2025,7,19,Zamora Chinchipe,2025_SE07.pdf,observada
+2025,7,20,Galápagos,2025_SE07.pdf,observada
+2025,7,21,Sucumbíos,2025_SE07.pdf,observada
+2025,7,22,Orellana,2025_SE07.pdf,observada
+2025,7,23,Santo Domingo de los Tsáchilas,2025_SE07.pdf,observada
+2025,7,24,Santa Elena,2025_SE07.pdf,observada
+2025,8,01,Azuay,2025_SE08.pdf,observada
+2025,8,02,Bolívar,2025_SE08.pdf,observada
+2025,8,03,Cañar,2025_SE08.pdf,observada
+2025,8,04,Carchi,2025_SE08.pdf,ausente_en_pdf
+2025,8,05,Cotopaxi,2025_SE08.pdf,observada
+2025,8,06,Chimborazo,2025_SE08.pdf,observada
+2025,8,07,El Oro,2025_SE08.pdf,observada
+2025,8,08,Esmeraldas,2025_SE08.pdf,observada
+2025,8,09,Guayas,2025_SE08.pdf,observada
+2025,8,10,Imbabura,2025_SE08.pdf,observada
+2025,8,11,Loja,2025_SE08.pdf,observada
+2025,8,12,Los Ríos,2025_SE08.pdf,observada
+2025,8,13,Manabí,2025_SE08.pdf,observada
+2025,8,14,Morona Santiago,2025_SE08.pdf,observada
+2025,8,15,Napo,2025_SE08.pdf,observada
+2025,8,16,Pastaza,2025_SE08.pdf,observada
+2025,8,17,Pichincha,2025_SE08.pdf,observada
+2025,8,18,Tungurahua,2025_SE08.pdf,observada
+2025,8,19,Zamora Chinchipe,2025_SE08.pdf,observada
+2025,8,20,Galápagos,2025_SE08.pdf,observada
+2025,8,21,Sucumbíos,2025_SE08.pdf,observada
+2025,8,22,Orellana,2025_SE08.pdf,observada
+2025,8,23,Santo Domingo de los Tsáchilas,2025_SE08.pdf,observada
+2025,8,24,Santa Elena,2025_SE08.pdf,observada
+2025,9,01,Azuay,2025_SE09.pdf,observada
+2025,9,02,Bolívar,2025_SE09.pdf,observada
+2025,9,03,Cañar,2025_SE09.pdf,observada
+2025,9,04,Carchi,2025_SE09.pdf,ausente_en_pdf
+2025,9,05,Cotopaxi,2025_SE09.pdf,observada
+2025,9,06,Chimborazo,2025_SE09.pdf,observada
+2025,9,07,El Oro,2025_SE09.pdf,observada
+2025,9,08,Esmeraldas,2025_SE09.pdf,observada
+2025,9,09,Guayas,2025_SE09.pdf,observada
+2025,9,10,Imbabura,2025_SE09.pdf,observada
+2025,9,11,Loja,2025_SE09.pdf,observada
+2025,9,12,Los Ríos,2025_SE09.pdf,observada
+2025,9,13,Manabí,2025_SE09.pdf,observada
+2025,9,14,Morona Santiago,2025_SE09.pdf,observada
+2025,9,15,Napo,2025_SE09.pdf,observada
+2025,9,16,Pastaza,2025_SE09.pdf,observada
+2025,9,17,Pichincha,2025_SE09.pdf,observada
+2025,9,18,Tungurahua,2025_SE09.pdf,observada
+2025,9,19,Zamora Chinchipe,2025_SE09.pdf,observada
+2025,9,20,Galápagos,2025_SE09.pdf,observada
+2025,9,21,Sucumbíos,2025_SE09.pdf,observada
+2025,9,22,Orellana,2025_SE09.pdf,observada
+2025,9,23,Santo Domingo de los Tsáchilas,2025_SE09.pdf,observada
+2025,9,24,Santa Elena,2025_SE09.pdf,observada
+2025,10,01,Azuay,2025_SE10.pdf,observada
+2025,10,02,Bolívar,2025_SE10.pdf,observada
+2025,10,03,Cañar,2025_SE10.pdf,observada
+2025,10,04,Carchi,2025_SE10.pdf,ausente_en_pdf
+2025,10,05,Cotopaxi,2025_SE10.pdf,observada
+2025,10,06,Chimborazo,2025_SE10.pdf,observada
+2025,10,07,El Oro,2025_SE10.pdf,observada
+2025,10,08,Esmeraldas,2025_SE10.pdf,observada
+2025,10,09,Guayas,2025_SE10.pdf,observada
+2025,10,10,Imbabura,2025_SE10.pdf,observada
+2025,10,11,Loja,2025_SE10.pdf,observada
+2025,10,12,Los Ríos,2025_SE10.pdf,observada
+2025,10,13,Manabí,2025_SE10.pdf,observada
+2025,10,14,Morona Santiago,2025_SE10.pdf,observada
+2025,10,15,Napo,2025_SE10.pdf,observada
+2025,10,16,Pastaza,2025_SE10.pdf,observada
+2025,10,17,Pichincha,2025_SE10.pdf,observada
+2025,10,18,Tungurahua,2025_SE10.pdf,observada
+2025,10,19,Zamora Chinchipe,2025_SE10.pdf,observada
+2025,10,20,Galápagos,2025_SE10.pdf,observada
+2025,10,21,Sucumbíos,2025_SE10.pdf,observada
+2025,10,22,Orellana,2025_SE10.pdf,observada
+2025,10,23,Santo Domingo de los Tsáchilas,2025_SE10.pdf,observada
+2025,10,24,Santa Elena,2025_SE10.pdf,observada
+2025,11,01,Azuay,2025_SE11.pdf,observada
+2025,11,02,Bolívar,2025_SE11.pdf,observada
+2025,11,03,Cañar,2025_SE11.pdf,observada
+2025,11,04,Carchi,2025_SE11.pdf,ausente_en_pdf
+2025,11,05,Cotopaxi,2025_SE11.pdf,observada
+2025,11,06,Chimborazo,2025_SE11.pdf,observada
+2025,11,07,El Oro,2025_SE11.pdf,observada
+2025,11,08,Esmeraldas,2025_SE11.pdf,observada
+2025,11,09,Guayas,2025_SE11.pdf,observada
+2025,11,10,Imbabura,2025_SE11.pdf,observada
+2025,11,11,Loja,2025_SE11.pdf,observada
+2025,11,12,Los Ríos,2025_SE11.pdf,observada
+2025,11,13,Manabí,2025_SE11.pdf,observada
+2025,11,14,Morona Santiago,2025_SE11.pdf,observada
+2025,11,15,Napo,2025_SE11.pdf,observada
+2025,11,16,Pastaza,2025_SE11.pdf,observada
+2025,11,17,Pichincha,2025_SE11.pdf,observada
+2025,11,18,Tungurahua,2025_SE11.pdf,observada
+2025,11,19,Zamora Chinchipe,2025_SE11.pdf,observada
+2025,11,20,Galápagos,2025_SE11.pdf,observada
+2025,11,21,Sucumbíos,2025_SE11.pdf,observada
+2025,11,22,Orellana,2025_SE11.pdf,observada
+2025,11,23,Santo Domingo de los Tsáchilas,2025_SE11.pdf,observada
+2025,11,24,Santa Elena,2025_SE11.pdf,observada
+2025,12,01,Azuay,2025_SE12.pdf,observada
+2025,12,02,Bolívar,2025_SE12.pdf,observada
+2025,12,03,Cañar,2025_SE12.pdf,observada
+2025,12,04,Carchi,2025_SE12.pdf,ausente_en_pdf
+2025,12,05,Cotopaxi,2025_SE12.pdf,observada
+2025,12,06,Chimborazo,2025_SE12.pdf,observada
+2025,12,07,El Oro,2025_SE12.pdf,observada
+2025,12,08,Esmeraldas,2025_SE12.pdf,observada
+2025,12,09,Guayas,2025_SE12.pdf,observada
+2025,12,10,Imbabura,2025_SE12.pdf,observada
+2025,12,11,Loja,2025_SE12.pdf,observada
+2025,12,12,Los Ríos,2025_SE12.pdf,observada
+2025,12,13,Manabí,2025_SE12.pdf,observada
+2025,12,14,Morona Santiago,2025_SE12.pdf,observada
+2025,12,15,Napo,2025_SE12.pdf,observada
+2025,12,16,Pastaza,2025_SE12.pdf,observada
+2025,12,17,Pichincha,2025_SE12.pdf,observada
+2025,12,18,Tungurahua,2025_SE12.pdf,observada
+2025,12,19,Zamora Chinchipe,2025_SE12.pdf,observada
+2025,12,20,Galápagos,2025_SE12.pdf,observada
+2025,12,21,Sucumbíos,2025_SE12.pdf,observada
+2025,12,22,Orellana,2025_SE12.pdf,observada
+2025,12,23,Santo Domingo de los Tsáchilas,2025_SE12.pdf,observada
+2025,12,24,Santa Elena,2025_SE12.pdf,observada
+2025,14,01,Azuay,2025_SE14.pdf,observada
+2025,14,02,Bolívar,2025_SE14.pdf,observada
+2025,14,03,Cañar,2025_SE14.pdf,observada
+2025,14,04,Carchi,2025_SE14.pdf,ausente_en_pdf
+2025,14,05,Cotopaxi,2025_SE14.pdf,observada
+2025,14,06,Chimborazo,2025_SE14.pdf,observada
+2025,14,07,El Oro,2025_SE14.pdf,observada
+2025,14,08,Esmeraldas,2025_SE14.pdf,observada
+2025,14,09,Guayas,2025_SE14.pdf,observada
+2025,14,10,Imbabura,2025_SE14.pdf,observada
+2025,14,11,Loja,2025_SE14.pdf,observada
+2025,14,12,Los Ríos,2025_SE14.pdf,observada
+2025,14,13,Manabí,2025_SE14.pdf,observada
+2025,14,14,Morona Santiago,2025_SE14.pdf,observada
+2025,14,15,Napo,2025_SE14.pdf,observada
+2025,14,16,Pastaza,2025_SE14.pdf,observada
+2025,14,17,Pichincha,2025_SE14.pdf,observada
+2025,14,18,Tungurahua,2025_SE14.pdf,observada
+2025,14,19,Zamora Chinchipe,2025_SE14.pdf,observada
+2025,14,20,Galápagos,2025_SE14.pdf,observada
+2025,14,21,Sucumbíos,2025_SE14.pdf,observada
+2025,14,22,Orellana,2025_SE14.pdf,observada
+2025,14,23,Santo Domingo de los Tsáchilas,2025_SE14.pdf,observada
+2025,14,24,Santa Elena,2025_SE14.pdf,observada
+2025,16,01,Azuay,2025_SE16.pdf,observada
+2025,16,02,Bolívar,2025_SE16.pdf,observada
+2025,16,03,Cañar,2025_SE16.pdf,observada
+2025,16,04,Carchi,2025_SE16.pdf,observada
+2025,16,05,Cotopaxi,2025_SE16.pdf,observada
+2025,16,06,Chimborazo,2025_SE16.pdf,observada
+2025,16,07,El Oro,2025_SE16.pdf,observada
+2025,16,08,Esmeraldas,2025_SE16.pdf,observada
+2025,16,09,Guayas,2025_SE16.pdf,observada
+2025,16,10,Imbabura,2025_SE16.pdf,observada
+2025,16,11,Loja,2025_SE16.pdf,observada
+2025,16,12,Los Ríos,2025_SE16.pdf,observada
+2025,16,13,Manabí,2025_SE16.pdf,observada
+2025,16,14,Morona Santiago,2025_SE16.pdf,observada
+2025,16,15,Napo,2025_SE16.pdf,observada
+2025,16,16,Pastaza,2025_SE16.pdf,observada
+2025,16,17,Pichincha,2025_SE16.pdf,observada
+2025,16,18,Tungurahua,2025_SE16.pdf,observada
+2025,16,19,Zamora Chinchipe,2025_SE16.pdf,observada
+2025,16,20,Galápagos,2025_SE16.pdf,observada
+2025,16,21,Sucumbíos,2025_SE16.pdf,observada
+2025,16,22,Orellana,2025_SE16.pdf,observada
+2025,16,23,Santo Domingo de los Tsáchilas,2025_SE16.pdf,observada
+2025,16,24,Santa Elena,2025_SE16.pdf,observada
+2025,18,01,Azuay,2025_SE18.pdf,observada
+2025,18,02,Bolívar,2025_SE18.pdf,observada
+2025,18,03,Cañar,2025_SE18.pdf,observada
+2025,18,04,Carchi,2025_SE18.pdf,observada
+2025,18,05,Cotopaxi,2025_SE18.pdf,observada
+2025,18,06,Chimborazo,2025_SE18.pdf,observada
+2025,18,07,El Oro,2025_SE18.pdf,observada
+2025,18,08,Esmeraldas,2025_SE18.pdf,observada
+2025,18,09,Guayas,2025_SE18.pdf,observada
+2025,18,10,Imbabura,2025_SE18.pdf,observada
+2025,18,11,Loja,2025_SE18.pdf,observada
+2025,18,12,Los Ríos,2025_SE18.pdf,observada
+2025,18,13,Manabí,2025_SE18.pdf,observada
+2025,18,14,Morona Santiago,2025_SE18.pdf,observada
+2025,18,15,Napo,2025_SE18.pdf,observada
+2025,18,16,Pastaza,2025_SE18.pdf,observada
+2025,18,17,Pichincha,2025_SE18.pdf,observada
+2025,18,18,Tungurahua,2025_SE18.pdf,observada
+2025,18,19,Zamora Chinchipe,2025_SE18.pdf,observada
+2025,18,20,Galápagos,2025_SE18.pdf,observada
+2025,18,21,Sucumbíos,2025_SE18.pdf,observada
+2025,18,22,Orellana,2025_SE18.pdf,observada
+2025,18,23,Santo Domingo de los Tsáchilas,2025_SE18.pdf,observada
+2025,18,24,Santa Elena,2025_SE18.pdf,observada
+2025,19,01,Azuay,2025_SE19.pdf,observada
+2025,19,02,Bolívar,2025_SE19.pdf,observada
+2025,19,03,Cañar,2025_SE19.pdf,observada
+2025,19,04,Carchi,2025_SE19.pdf,observada
+2025,19,05,Cotopaxi,2025_SE19.pdf,observada
+2025,19,06,Chimborazo,2025_SE19.pdf,observada
+2025,19,07,El Oro,2025_SE19.pdf,observada
+2025,19,08,Esmeraldas,2025_SE19.pdf,observada
+2025,19,09,Guayas,2025_SE19.pdf,observada
+2025,19,10,Imbabura,2025_SE19.pdf,observada
+2025,19,11,Loja,2025_SE19.pdf,observada
+2025,19,12,Los Ríos,2025_SE19.pdf,observada
+2025,19,13,Manabí,2025_SE19.pdf,observada
+2025,19,14,Morona Santiago,2025_SE19.pdf,observada
+2025,19,15,Napo,2025_SE19.pdf,observada
+2025,19,16,Pastaza,2025_SE19.pdf,observada
+2025,19,17,Pichincha,2025_SE19.pdf,observada
+2025,19,18,Tungurahua,2025_SE19.pdf,observada
+2025,19,19,Zamora Chinchipe,2025_SE19.pdf,observada
+2025,19,20,Galápagos,2025_SE19.pdf,observada
+2025,19,21,Sucumbíos,2025_SE19.pdf,observada
+2025,19,22,Orellana,2025_SE19.pdf,observada
+2025,19,23,Santo Domingo de los Tsáchilas,2025_SE19.pdf,observada
+2025,19,24,Santa Elena,2025_SE19.pdf,observada
+2025,20,01,Azuay,2025_SE20.pdf,observada
+2025,20,02,Bolívar,2025_SE20.pdf,observada
+2025,20,03,Cañar,2025_SE20.pdf,observada
+2025,20,04,Carchi,2025_SE20.pdf,observada
+2025,20,05,Cotopaxi,2025_SE20.pdf,observada
+2025,20,06,Chimborazo,2025_SE20.pdf,observada
+2025,20,07,El Oro,2025_SE20.pdf,observada
+2025,20,08,Esmeraldas,2025_SE20.pdf,observada
+2025,20,09,Guayas,2025_SE20.pdf,observada
+2025,20,10,Imbabura,2025_SE20.pdf,observada
+2025,20,11,Loja,2025_SE20.pdf,observada
+2025,20,12,Los Ríos,2025_SE20.pdf,observada
+2025,20,13,Manabí,2025_SE20.pdf,observada
+2025,20,14,Morona Santiago,2025_SE20.pdf,observada
+2025,20,15,Napo,2025_SE20.pdf,observada
+2025,20,16,Pastaza,2025_SE20.pdf,observada
+2025,20,17,Pichincha,2025_SE20.pdf,observada
+2025,20,18,Tungurahua,2025_SE20.pdf,observada
+2025,20,19,Zamora Chinchipe,2025_SE20.pdf,observada
+2025,20,20,Galápagos,2025_SE20.pdf,observada
+2025,20,21,Sucumbíos,2025_SE20.pdf,observada
+2025,20,22,Orellana,2025_SE20.pdf,observada
+2025,20,23,Santo Domingo de los Tsáchilas,2025_SE20.pdf,observada
+2025,20,24,Santa Elena,2025_SE20.pdf,observada
