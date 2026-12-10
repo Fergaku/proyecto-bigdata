@@ -1,0 +1,6 @@
+# Evita que Windows convierta saltos de linea (rompe scripts dentro de contenedores Linux)
+* text=auto
+*.sh text eol=lf
+*.env text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
