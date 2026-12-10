@@ -1,0 +1,385 @@
+anio,semana,provincia,enfermedad,casos,fuente
+2024,10,Manabí,dengue,139,2024_SE10.pdf
+2024,10,Santo Domingo de los Tsáchilas,dengue,200,2024_SE10.pdf
+2024,10,Los Ríos,dengue,142,2024_SE10.pdf
+2024,10,El Oro,dengue,39,2024_SE10.pdf
+2024,10,Guayas,dengue,58,2024_SE10.pdf
+2024,10,Napo,dengue,59,2024_SE10.pdf
+2024,10,Esmeraldas,dengue,41,2024_SE10.pdf
+2024,10,Morona Santiago,dengue,73,2024_SE10.pdf
+2024,10,Sucumbíos,dengue,62,2024_SE10.pdf
+2024,10,Cañar,dengue,48,2024_SE10.pdf
+2024,10,Pastaza,dengue,39,2024_SE10.pdf
+2024,10,Loja,dengue,11,2024_SE10.pdf
+2024,10,Pichincha,dengue,7,2024_SE10.pdf
+2024,10,Zamora Chinchipe,dengue,30,2024_SE10.pdf
+2024,10,Orellana,dengue,12,2024_SE10.pdf
+2024,10,Cotopaxi,dengue,12,2024_SE10.pdf
+2024,10,Azuay,dengue,1,2024_SE10.pdf
+2024,10,Bolívar,dengue,2,2024_SE10.pdf
+2024,10,Santa Elena,dengue,4,2024_SE10.pdf
+2024,10,Imbabura,dengue,1,2024_SE10.pdf
+2024,10,Chimborazo,dengue,1,2024_SE10.pdf
+2024,10,Galápagos,dengue,0,2024_SE10.pdf
+2024,10,Tungurahua,dengue,0,2024_SE10.pdf
+2024,10,Carchi,dengue,1,2024_SE10.pdf
+2024,11,Manabí,dengue,139,2024_SE11.pdf
+2024,11,Los Ríos,dengue,142,2024_SE11.pdf
+2024,11,Santo Domingo de los Tsáchilas,dengue,201,2024_SE11.pdf
+2024,11,El Oro,dengue,39,2024_SE11.pdf
+2024,11,Guayas,dengue,58,2024_SE11.pdf
+2024,11,Esmeraldas,dengue,41,2024_SE11.pdf
+2024,11,Napo,dengue,60,2024_SE11.pdf
+2024,11,Morona Santiago,dengue,73,2024_SE11.pdf
+2024,11,Sucumbíos,dengue,62,2024_SE11.pdf
+2024,11,Cañar,dengue,48,2024_SE11.pdf
+2024,11,Pastaza,dengue,39,2024_SE11.pdf
+2024,11,Loja,dengue,11,2024_SE11.pdf
+2024,11,Pichincha,dengue,7,2024_SE11.pdf
+2024,11,Zamora Chinchipe,dengue,30,2024_SE11.pdf
+2024,11,Orellana,dengue,12,2024_SE11.pdf
+2024,11,Azuay,dengue,1,2024_SE11.pdf
+2024,11,Cotopaxi,dengue,12,2024_SE11.pdf
+2024,11,Bolívar,dengue,2,2024_SE11.pdf
+2024,11,Santa Elena,dengue,4,2024_SE11.pdf
+2024,11,Imbabura,dengue,1,2024_SE11.pdf
+2024,11,Galápagos,dengue,0,2024_SE11.pdf
+2024,11,Chimborazo,dengue,1,2024_SE11.pdf
+2024,11,Tungurahua,dengue,0,2024_SE11.pdf
+2024,11,Carchi,dengue,1,2024_SE11.pdf
+2024,12,Manabí,dengue,139,2024_SE12.pdf
+2024,12,Los Ríos,dengue,142,2024_SE12.pdf
+2024,12,Santo Domingo de los Tsáchilas,dengue,201,2024_SE12.pdf
+2024,12,El Oro,dengue,39,2024_SE12.pdf
+2024,12,Guayas,dengue,58,2024_SE12.pdf
+2024,12,Esmeraldas,dengue,41,2024_SE12.pdf
+2024,12,Napo,dengue,60,2024_SE12.pdf
+2024,12,Morona Santiago,dengue,73,2024_SE12.pdf
+2024,12,Sucumbíos,dengue,62,2024_SE12.pdf
+2024,12,Cañar,dengue,48,2024_SE12.pdf
+2024,12,Loja,dengue,11,2024_SE12.pdf
+2024,12,Pastaza,dengue,39,2024_SE12.pdf
+2024,12,Pichincha,dengue,7,2024_SE12.pdf
+2024,12,Zamora Chinchipe,dengue,30,2024_SE12.pdf
+2024,12,Orellana,dengue,12,2024_SE12.pdf
+2024,12,Azuay,dengue,1,2024_SE12.pdf
+2024,12,Cotopaxi,dengue,12,2024_SE12.pdf
+2024,12,Bolívar,dengue,2,2024_SE12.pdf
+2024,12,Santa Elena,dengue,4,2024_SE12.pdf
+2024,12,Imbabura,dengue,1,2024_SE12.pdf
+2024,12,Galápagos,dengue,0,2024_SE12.pdf
+2024,12,Chimborazo,dengue,1,2024_SE12.pdf
+2024,12,Tungurahua,dengue,0,2024_SE12.pdf
+2024,12,Carchi,dengue,1,2024_SE12.pdf
+2024,13,Manabí,dengue,139,2024_SE13.pdf
+2024,13,Los Ríos,dengue,142,2024_SE13.pdf
+2024,13,Santo Domingo de los Tsáchilas,dengue,201,2024_SE13.pdf
+2024,13,El Oro,dengue,39,2024_SE13.pdf
+2024,13,Guayas,dengue,58,2024_SE13.pdf
+2024,13,Esmeraldas,dengue,41,2024_SE13.pdf
+2024,13,Napo,dengue,60,2024_SE13.pdf
+2024,13,Morona Santiago,dengue,73,2024_SE13.pdf
+2024,13,Sucumbíos,dengue,62,2024_SE13.pdf
+2024,13,Cañar,dengue,48,2024_SE13.pdf
+2024,13,Loja,dengue,11,2024_SE13.pdf
+2024,13,Pastaza,dengue,39,2024_SE13.pdf
+2024,13,Pichincha,dengue,7,2024_SE13.pdf
+2024,13,Zamora Chinchipe,dengue,30,2024_SE13.pdf
+2024,13,Orellana,dengue,12,2024_SE13.pdf
+2024,13,Azuay,dengue,1,2024_SE13.pdf
+2024,13,Bolívar,dengue,2,2024_SE13.pdf
+2024,13,Cotopaxi,dengue,12,2024_SE13.pdf
+2024,13,Santa Elena,dengue,4,2024_SE13.pdf
+2024,13,Imbabura,dengue,1,2024_SE13.pdf
+2024,13,Galápagos,dengue,0,2024_SE13.pdf
+2024,13,Chimborazo,dengue,1,2024_SE13.pdf
+2024,13,Tungurahua,dengue,0,2024_SE13.pdf
+2024,13,Carchi,dengue,1,2024_SE13.pdf
+2024,15,Zamora Chinchipe,dengue,29,2024_SE15.pdf
+2024,15,Tungurahua,dengue,0,2024_SE15.pdf
+2024,15,Sucumbíos,dengue,62,2024_SE15.pdf
+2024,15,Santo Domingo de los Tsáchilas,dengue,201,2024_SE15.pdf
+2024,15,Santa Elena,dengue,4,2024_SE15.pdf
+2024,15,Pichincha,dengue,7,2024_SE15.pdf
+2024,15,Pastaza,dengue,39,2024_SE15.pdf
+2024,15,Orellana,dengue,12,2024_SE15.pdf
+2024,15,Napo,dengue,60,2024_SE15.pdf
+2024,15,Morona Santiago,dengue,73,2024_SE15.pdf
+2024,15,Manabí,dengue,139,2024_SE15.pdf
+2024,15,Los Ríos,dengue,142,2024_SE15.pdf
+2024,15,Loja,dengue,8,2024_SE15.pdf
+2024,15,Imbabura,dengue,1,2024_SE15.pdf
+2024,15,Guayas,dengue,58,2024_SE15.pdf
+2024,15,Galápagos,dengue,0,2024_SE15.pdf
+2024,15,Esmeraldas,dengue,41,2024_SE15.pdf
+2024,15,El Oro,dengue,39,2024_SE15.pdf
+2024,15,Cotopaxi,dengue,12,2024_SE15.pdf
+2024,15,Chimborazo,dengue,1,2024_SE15.pdf
+2024,15,Carchi,dengue,1,2024_SE15.pdf
+2024,15,Bolívar,dengue,2,2024_SE15.pdf
+2024,15,Azuay,dengue,1,2024_SE15.pdf
+2024,15,Cañar,dengue,48,2024_SE15.pdf
+2024,16,Zamora Chinchipe,dengue,29,2024_SE16.pdf
+2024,16,Tungurahua,dengue,0,2024_SE16.pdf
+2024,16,Sucumbíos,dengue,62,2024_SE16.pdf
+2024,16,Santo Domingo de los Tsáchilas,dengue,201,2024_SE16.pdf
+2024,16,Santa Elena,dengue,4,2024_SE16.pdf
+2024,16,Pichincha,dengue,7,2024_SE16.pdf
+2024,16,Pastaza,dengue,40,2024_SE16.pdf
+2024,16,Orellana,dengue,12,2024_SE16.pdf
+2024,16,Napo,dengue,60,2024_SE16.pdf
+2024,16,Morona Santiago,dengue,73,2024_SE16.pdf
+2024,16,Manabí,dengue,139,2024_SE16.pdf
+2024,16,Los Ríos,dengue,142,2024_SE16.pdf
+2024,16,Loja,dengue,11,2024_SE16.pdf
+2024,16,Imbabura,dengue,1,2024_SE16.pdf
+2024,16,Guayas,dengue,58,2024_SE16.pdf
+2024,16,Galápagos,dengue,0,2024_SE16.pdf
+2024,16,Esmeraldas,dengue,41,2024_SE16.pdf
+2024,16,El Oro,dengue,39,2024_SE16.pdf
+2024,16,Cotopaxi,dengue,12,2024_SE16.pdf
+2024,16,Chimborazo,dengue,1,2024_SE16.pdf
+2024,16,Carchi,dengue,1,2024_SE16.pdf
+2024,16,Bolívar,dengue,2,2024_SE16.pdf
+2024,16,Azuay,dengue,1,2024_SE16.pdf
+2024,16,Cañar,dengue,48,2024_SE16.pdf
+2024,17,Zamora Chinchipe,dengue,29,2024_SE17.pdf
+2024,17,Tungurahua,dengue,0,2024_SE17.pdf
+2024,17,Sucumbíos,dengue,62,2024_SE17.pdf
+2024,17,Santo Domingo de los Tsáchilas,dengue,201,2024_SE17.pdf
+2024,17,Santa Elena,dengue,4,2024_SE17.pdf
+2024,17,Pichincha,dengue,7,2024_SE17.pdf
+2024,17,Pastaza,dengue,40,2024_SE17.pdf
+2024,17,Orellana,dengue,12,2024_SE17.pdf
+2024,17,Napo,dengue,60,2024_SE17.pdf
+2024,17,Morona Santiago,dengue,73,2024_SE17.pdf
+2024,17,Manabí,dengue,139,2024_SE17.pdf
+2024,17,Los Ríos,dengue,142,2024_SE17.pdf
+2024,17,Loja,dengue,11,2024_SE17.pdf
+2024,17,Imbabura,dengue,1,2024_SE17.pdf
+2024,17,Guayas,dengue,58,2024_SE17.pdf
+2024,17,Galápagos,dengue,0,2024_SE17.pdf
+2024,17,Esmeraldas,dengue,41,2024_SE17.pdf
+2024,17,El Oro,dengue,39,2024_SE17.pdf
+2024,17,Cotopaxi,dengue,12,2024_SE17.pdf
+2024,17,Chimborazo,dengue,1,2024_SE17.pdf
+2024,17,Carchi,dengue,1,2024_SE17.pdf
+2024,17,Bolívar,dengue,2,2024_SE17.pdf
+2024,17,Azuay,dengue,1,2024_SE17.pdf
+2024,17,Cañar,dengue,48,2024_SE17.pdf
+2024,18,Zamora Chinchipe,dengue,29,2024_SE18.pdf
+2024,18,Tungurahua,dengue,0,2024_SE18.pdf
+2024,18,Sucumbíos,dengue,62,2024_SE18.pdf
+2024,18,Santo Domingo de los Tsáchilas,dengue,201,2024_SE18.pdf
+2024,18,Santa Elena,dengue,4,2024_SE18.pdf
+2024,18,Pichincha,dengue,7,2024_SE18.pdf
+2024,18,Pastaza,dengue,40,2024_SE18.pdf
+2024,18,Orellana,dengue,12,2024_SE18.pdf
+2024,18,Napo,dengue,60,2024_SE18.pdf
+2024,18,Morona Santiago,dengue,75,2024_SE18.pdf
+2024,18,Manabí,dengue,139,2024_SE18.pdf
+2024,18,Los Ríos,dengue,142,2024_SE18.pdf
+2024,18,Loja,dengue,11,2024_SE18.pdf
+2024,18,Imbabura,dengue,1,2024_SE18.pdf
+2024,18,Guayas,dengue,58,2024_SE18.pdf
+2024,18,Galápagos,dengue,0,2024_SE18.pdf
+2024,18,Esmeraldas,dengue,41,2024_SE18.pdf
+2024,18,El Oro,dengue,39,2024_SE18.pdf
+2024,18,Cotopaxi,dengue,12,2024_SE18.pdf
+2024,18,Chimborazo,dengue,1,2024_SE18.pdf
+2024,18,Carchi,dengue,1,2024_SE18.pdf
+2024,18,Bolívar,dengue,2,2024_SE18.pdf
+2024,18,Azuay,dengue,1,2024_SE18.pdf
+2024,18,Cañar,dengue,48,2024_SE18.pdf
+2024,19,Manabí,dengue,139,2024_SE19.pdf
+2024,19,Los Ríos,dengue,141,2024_SE19.pdf
+2024,19,El Oro,dengue,39,2024_SE19.pdf
+2024,19,Santo Domingo de los Tsáchilas,dengue,201,2024_SE19.pdf
+2024,19,Guayas,dengue,58,2024_SE19.pdf
+2024,19,Esmeraldas,dengue,41,2024_SE19.pdf
+2024,19,Napo,dengue,60,2024_SE19.pdf
+2024,19,Morona Santiago,dengue,75,2024_SE19.pdf
+2024,19,Sucumbíos,dengue,62,2024_SE19.pdf
+2024,19,Loja,dengue,11,2024_SE19.pdf
+2024,19,Pastaza,dengue,40,2024_SE19.pdf
+2024,19,Cañar,dengue,48,2024_SE19.pdf
+2024,19,Santa Elena,dengue,4,2024_SE19.pdf
+2024,19,Pichincha,dengue,7,2024_SE19.pdf
+2024,19,Zamora Chinchipe,dengue,29,2024_SE19.pdf
+2024,19,Orellana,dengue,12,2024_SE19.pdf
+2024,19,Bolívar,dengue,2,2024_SE19.pdf
+2024,19,Azuay,dengue,1,2024_SE19.pdf
+2024,19,Cotopaxi,dengue,12,2024_SE19.pdf
+2024,19,Galápagos,dengue,0,2024_SE19.pdf
+2024,19,Imbabura,dengue,1,2024_SE19.pdf
+2024,19,Chimborazo,dengue,1,2024_SE19.pdf
+2024,19,Tungurahua,dengue,0,2024_SE19.pdf
+2024,19,Carchi,dengue,1,2024_SE19.pdf
+2024,22,Manabí,dengue,139,2024_SE22.pdf
+2024,22,El Oro,dengue,39,2024_SE22.pdf
+2024,22,Los Ríos,dengue,141,2024_SE22.pdf
+2024,22,Guayas,dengue,59,2024_SE22.pdf
+2024,22,Santo Domingo de los Tsáchilas,dengue,201,2024_SE22.pdf
+2024,22,Esmeraldas,dengue,41,2024_SE22.pdf
+2024,22,Napo,dengue,60,2024_SE22.pdf
+2024,22,Morona Santiago,dengue,75,2024_SE22.pdf
+2024,22,Sucumbíos,dengue,62,2024_SE22.pdf
+2024,22,Loja,dengue,11,2024_SE22.pdf
+2024,22,Santa Elena,dengue,4,2024_SE22.pdf
+2024,22,Pastaza,dengue,40,2024_SE22.pdf
+2024,22,Cañar,dengue,48,2024_SE22.pdf
+2024,22,Orellana,dengue,12,2024_SE22.pdf
+2024,22,Pichincha,dengue,11,2024_SE22.pdf
+2024,22,Zamora Chinchipe,dengue,29,2024_SE22.pdf
+2024,22,Bolívar,dengue,2,2024_SE22.pdf
+2024,22,Azuay,dengue,1,2024_SE22.pdf
+2024,22,Cotopaxi,dengue,12,2024_SE22.pdf
+2024,22,Galápagos,dengue,0,2024_SE22.pdf
+2024,22,Chimborazo,dengue,1,2024_SE22.pdf
+2024,22,Imbabura,dengue,1,2024_SE22.pdf
+2024,22,Tungurahua,dengue,0,2024_SE22.pdf
+2024,22,Carchi,dengue,1,2024_SE22.pdf
+2024,23,Manabí,dengue,139,2024_SE23.pdf
+2024,23,El Oro,dengue,39,2024_SE23.pdf
+2024,23,Los Ríos,dengue,141,2024_SE23.pdf
+2024,23,Guayas,dengue,59,2024_SE23.pdf
+2024,23,Santo Domingo de los Tsáchilas,dengue,201,2024_SE23.pdf
+2024,23,Esmeraldas,dengue,41,2024_SE23.pdf
+2024,23,Napo,dengue,60,2024_SE23.pdf
+2024,23,Morona Santiago,dengue,75,2024_SE23.pdf
+2024,23,Sucumbíos,dengue,62,2024_SE23.pdf
+2024,23,Loja,dengue,11,2024_SE23.pdf
+2024,23,Santa Elena,dengue,4,2024_SE23.pdf
+2024,23,Pastaza,dengue,40,2024_SE23.pdf
+2024,23,Cañar,dengue,48,2024_SE23.pdf
+2024,23,Orellana,dengue,12,2024_SE23.pdf
+2024,23,Pichincha,dengue,11,2024_SE23.pdf
+2024,23,Zamora Chinchipe,dengue,29,2024_SE23.pdf
+2024,23,Bolívar,dengue,2,2024_SE23.pdf
+2024,23,Azuay,dengue,1,2024_SE23.pdf
+2024,23,Cotopaxi,dengue,12,2024_SE23.pdf
+2024,23,Galápagos,dengue,0,2024_SE23.pdf
+2024,23,Chimborazo,dengue,1,2024_SE23.pdf
+2024,23,Imbabura,dengue,1,2024_SE23.pdf
+2024,23,Tungurahua,dengue,0,2024_SE23.pdf
+2024,23,Carchi,dengue,1,2024_SE23.pdf
+2024,24,Manabí,dengue,139,2024_SE24.pdf
+2024,24,El Oro,dengue,39,2024_SE24.pdf
+2024,24,Los Ríos,dengue,141,2024_SE24.pdf
+2024,24,Guayas,dengue,59,2024_SE24.pdf
+2024,24,Santo Domingo de los Tsáchilas,dengue,201,2024_SE24.pdf
+2024,24,Esmeraldas,dengue,41,2024_SE24.pdf
+2024,24,Napo,dengue,60,2024_SE24.pdf
+2024,24,Morona Santiago,dengue,75,2024_SE24.pdf
+2024,24,Sucumbíos,dengue,62,2024_SE24.pdf
+2024,24,Loja,dengue,11,2024_SE24.pdf
+2024,24,Santa Elena,dengue,4,2024_SE24.pdf
+2024,24,Pastaza,dengue,40,2024_SE24.pdf
+2024,24,Cañar,dengue,48,2024_SE24.pdf
+2024,24,Orellana,dengue,12,2024_SE24.pdf
+2024,24,Pichincha,dengue,11,2024_SE24.pdf
+2024,24,Zamora Chinchipe,dengue,29,2024_SE24.pdf
+2024,24,Bolívar,dengue,2,2024_SE24.pdf
+2024,24,Azuay,dengue,1,2024_SE24.pdf
+2024,24,Cotopaxi,dengue,12,2024_SE24.pdf
+2024,24,Galápagos,dengue,0,2024_SE24.pdf
+2024,24,Chimborazo,dengue,1,2024_SE24.pdf
+2024,24,Imbabura,dengue,1,2024_SE24.pdf
+2024,24,Tungurahua,dengue,0,2024_SE24.pdf
+2024,24,Carchi,dengue,1,2024_SE24.pdf
+2024,25,Manabí,dengue,139,2024_SE25.pdf
+2024,25,El Oro,dengue,39,2024_SE25.pdf
+2024,25,Los Ríos,dengue,142,2024_SE25.pdf
+2024,25,Guayas,dengue,59,2024_SE25.pdf
+2024,25,Santo Domingo de los Tsáchilas,dengue,201,2024_SE25.pdf
+2024,25,Napo,dengue,60,2024_SE25.pdf
+2024,25,Esmeraldas,dengue,41,2024_SE25.pdf
+2024,25,Morona Santiago,dengue,75,2024_SE25.pdf
+2024,25,Sucumbíos,dengue,62,2024_SE25.pdf
+2024,25,Loja,dengue,11,2024_SE25.pdf
+2024,25,Santa Elena,dengue,4,2024_SE25.pdf
+2024,25,Pastaza,dengue,40,2024_SE25.pdf
+2024,25,Cañar,dengue,48,2024_SE25.pdf
+2024,25,Orellana,dengue,12,2024_SE25.pdf
+2024,25,Zamora Chinchipe,dengue,29,2024_SE25.pdf
+2024,25,Pichincha,dengue,11,2024_SE25.pdf
+2024,25,Bolívar,dengue,2,2024_SE25.pdf
+2024,25,Azuay,dengue,1,2024_SE25.pdf
+2024,25,Cotopaxi,dengue,12,2024_SE25.pdf
+2024,25,Galápagos,dengue,0,2024_SE25.pdf
+2024,25,Chimborazo,dengue,1,2024_SE25.pdf
+2024,25,Imbabura,dengue,1,2024_SE25.pdf
+2024,25,Tungurahua,dengue,0,2024_SE25.pdf
+2024,25,Carchi,dengue,1,2024_SE25.pdf
+2024,26,Manabí,dengue,139,2024_SE26.pdf
+2024,26,El Oro,dengue,39,2024_SE26.pdf
+2024,26,Los Ríos,dengue,142,2024_SE26.pdf
+2024,26,Guayas,dengue,59,2024_SE26.pdf
+2024,26,Santo Domingo de los Tsáchilas,dengue,201,2024_SE26.pdf
+2024,26,Napo,dengue,60,2024_SE26.pdf
+2024,26,Esmeraldas,dengue,41,2024_SE26.pdf
+2024,26,Morona Santiago,dengue,75,2024_SE26.pdf
+2024,26,Sucumbíos,dengue,62,2024_SE26.pdf
+2024,26,Loja,dengue,11,2024_SE26.pdf
+2024,26,Santa Elena,dengue,4,2024_SE26.pdf
+2024,26,Pastaza,dengue,40,2024_SE26.pdf
+2024,26,Cañar,dengue,48,2024_SE26.pdf
+2024,26,Orellana,dengue,12,2024_SE26.pdf
+2024,26,Zamora Chinchipe,dengue,29,2024_SE26.pdf
+2024,26,Pichincha,dengue,11,2024_SE26.pdf
+2024,26,Bolívar,dengue,2,2024_SE26.pdf
+2024,26,Azuay,dengue,1,2024_SE26.pdf
+2024,26,Cotopaxi,dengue,12,2024_SE26.pdf
+2024,26,Galápagos,dengue,0,2024_SE26.pdf
+2024,26,Chimborazo,dengue,1,2024_SE26.pdf
+2024,26,Imbabura,dengue,1,2024_SE26.pdf
+2024,26,Tungurahua,dengue,0,2024_SE26.pdf
+2024,26,Carchi,dengue,1,2024_SE26.pdf
+2024,27,Manabí,dengue,139,2024_SE27.pdf
+2024,27,El Oro,dengue,39,2024_SE27.pdf
+2024,27,Los Ríos,dengue,142,2024_SE27.pdf
+2024,27,Guayas,dengue,59,2024_SE27.pdf
+2024,27,Santo Domingo de los Tsáchilas,dengue,201,2024_SE27.pdf
+2024,27,Napo,dengue,60,2024_SE27.pdf
+2024,27,Esmeraldas,dengue,41,2024_SE27.pdf
+2024,27,Morona Santiago,dengue,75,2024_SE27.pdf
+2024,27,Sucumbíos,dengue,62,2024_SE27.pdf
+2024,27,Loja,dengue,11,2024_SE27.pdf
+2024,27,Santa Elena,dengue,4,2024_SE27.pdf
+2024,27,Pastaza,dengue,40,2024_SE27.pdf
+2024,27,Cañar,dengue,48,2024_SE27.pdf
+2024,27,Orellana,dengue,12,2024_SE27.pdf
+2024,27,Zamora Chinchipe,dengue,29,2024_SE27.pdf
+2024,27,Bolívar,dengue,2,2024_SE27.pdf
+2024,27,Pichincha,dengue,11,2024_SE27.pdf
+2024,27,Azuay,dengue,1,2024_SE27.pdf
+2024,27,Cotopaxi,dengue,12,2024_SE27.pdf
+2024,27,Galápagos,dengue,0,2024_SE27.pdf
+2024,27,Chimborazo,dengue,1,2024_SE27.pdf
+2024,27,Imbabura,dengue,1,2024_SE27.pdf
+2024,27,Tungurahua,dengue,0,2024_SE27.pdf
+2024,27,Carchi,dengue,1,2024_SE27.pdf
+2024,28,Manabí,dengue,139,2024_SE28.pdf
+2024,28,El Oro,dengue,39,2024_SE28.pdf
+2024,28,Guayas,dengue,59,2024_SE28.pdf
+2024,28,Los Ríos,dengue,142,2024_SE28.pdf
+2024,28,Santo Domingo de los Tsáchilas,dengue,201,2024_SE28.pdf
+2024,28,Napo,dengue,60,2024_SE28.pdf
+2024,28,Esmeraldas,dengue,41,2024_SE28.pdf
+2024,28,Morona Santiago,dengue,75,2024_SE28.pdf
+2024,28,Sucumbíos,dengue,62,2024_SE28.pdf
+2024,28,Loja,dengue,11,2024_SE28.pdf
+2024,28,Santa Elena,dengue,4,2024_SE28.pdf
+2024,28,Pastaza,dengue,40,2024_SE28.pdf
+2024,28,Cañar,dengue,48,2024_SE28.pdf
+2024,28,Orellana,dengue,12,2024_SE28.pdf
+2024,28,Zamora Chinchipe,dengue,29,2024_SE28.pdf
+2024,28,Bolívar,dengue,2,2024_SE28.pdf
+2024,28,Pichincha,dengue,11,2024_SE28.pdf
+2024,28,Azuay,dengue,1,2024_SE28.pdf
+2024,28,Cotopaxi,dengue,12,2024_SE28.pdf
+2024,28,Galápagos,dengue,0,2024_SE28.pdf
+2024,28,Chimborazo,dengue,1,2024_SE28.pdf
+2024,28,Imbabura,dengue,1,2024_SE28.pdf
+2024,28,Tungurahua,dengue,0,2024_SE28.pdf
+2024,28,Carchi,dengue,1,2024_SE28.pdf
