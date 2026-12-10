@@ -59,3 +59,8 @@
 - Cambio: se aceptó `a` como separador de rango, sin relajar las validaciones de suma, total nacional, duplicados ni cobertura.
 - Resultado: recuperados 2 PDF como `validado_parcial` (21 provincias cada uno), 42 registros nuevos; cobertura pasó de 148 a 150 PDF aceptados y errores de 183 a 181.
 - No se recuperaron 2025–2026: 2025 tiene una tabla de corte con columnas adicionales que requiere un parser separado; 2026 muestra tasas/gráficos, no una tabla semanal provincial equivalente. No se infirieron casos.
+
+## 2026-12-10 — Diagnóstico de fuentes 2025–2026
+
+- 2025: inspección visual confirma tabla provincial de casos semanales y acumulados; es recuperable por un parser específico.
+- 2026: se publican tasas provinciales, gráficos y totales nacionales, pero no casos semanales provinciales. Se clasifica como limitación de fuente, no error de extracción; no se convierten tasas ni gráficas a casos.
