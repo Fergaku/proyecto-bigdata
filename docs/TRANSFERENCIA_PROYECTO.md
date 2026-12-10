@@ -111,6 +111,8 @@ Se añadió `ingestion/drive_client.py`, sin ejecutar OAuth ni transferir archiv
 
 La autorización OAuth y una prueba real se completaron el 10 de diciembre: `2020_SE37.pdf` se cargó en Drive, se descargó de nuevo, conservó SHA-256 y tamaño, y produjo los mismos 24 registros extraídos. El manifiesto de esta primera copia es `data/extracted/drive_manifest.csv`. La migración masiva todavía no se ha ejecutado.
 
+Drive se limita al archivo documental auxiliar; HDFS será el almacenamiento principal del pipeline. La carpeta compartida definitiva debe suministrarse por ID a `ingestion/migrate_drive.py`; la exploración por nombre no es posible con el alcance OAuth mínimo `drive.file`. El migrador crea `01 - Datos originales/MSP/Dengue/<año>`, reutiliza una copia por SHA-256 en vez de duplicarla, valida tamaño y hash, y actualiza el manifiesto después de cada archivo. Los PDF locales y CSV procesados se conservan para ejecución offline.
+
 ## Propuesta técnica pendiente
 
 1. Crear un cliente Python reutilizable de Google Drive con configuración por variables de entorno, autenticación OAuth local, subida resumible, SHA-256, metadatos y manejo de reintentos. Antes, registrar en el log el proyecto/carpeta de Drive y pedir autorización del usuario para Google Cloud/OAuth.

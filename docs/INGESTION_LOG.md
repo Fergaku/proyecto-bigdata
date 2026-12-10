@@ -23,3 +23,10 @@
 - Resultado: carga a `proyecto-bigdata-ingesta/dengue/2020`, descarga y SHA-256 idéntico (`5689f959…365afe`), tamaño 2.282.856 bytes y 24 registros extraídos idénticos a la copia local.
 - Evidencia: `data/extracted/drive_manifest.csv` conserva URL MSP, hash, identificador Drive, enlace de visualización y fecha de consulta.
 - Pendiente: crear el ejecutable de migración idempotente y migrar los 331 PDF por enfermedad/año.
+
+## 2026-12-10 — Carpeta compartida y migración idempotente
+
+- Arquitectura acordada: Drive archiva documentos originales; no reemplaza HDFS ni es una dependencia del pipeline, Kafka, Spark, backend o demostración offline. Git conserva código, documentación y CSV procesados razonables.
+- Comprobación de acceso mínimo: el token `drive.file` no puede localizar por nombre la carpeta compartida preexistente `Universidad/Procesamiento Masivo de Datos/Proyecto 2do parcial`; no se creó ni modificó contenido remoto.
+- Implementación: `ingestion/migrate_drive.py` recibe explícitamente `--root-folder-id`, valida esa carpeta, crea la estructura `01 - Datos originales/MSP/Dengue/<año>`, reutiliza archivos por SHA-256 y registra un manifiesto actualizable tras cada PDF.
+- Pendiente bloqueante: obtener el ID de la carpeta raíz y autorizar el acceso de mínimo privilegio que permita utilizarla. No migrar en masa hasta verificar una copia en la ubicación definitiva.

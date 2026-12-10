@@ -7,7 +7,6 @@ GOOGLE_DRIVE_CREDENTIALS_FILE y GOOGLE_DRIVE_TOKEN_FILE antes de iniciar OAuth.
 from __future__ import annotations
 
 import hashlib
-import io
 import mimetypes
 from dataclasses import dataclass
 from pathlib import Path
@@ -116,6 +115,35 @@ class GoogleDriveClient:
         if parent_id:
             metadata["parents"] = [parent_id]
         return self.service.files().create(body=metadata, fields="id").execute()["id"]
+
+    def folder(self, folder_id: str) -> dict[str, Any]:
+        """Obtiene y valida una carpeta conocida por ID, sin listar todo Drive."""
+        item = self.service.files().get(
+            fileId=folder_id, fields="id,name,mimeType,webViewLink,parents"
+        ).execute()
+        if item.get("mimeType") != FOLDER_MIME_TYPE:
+            raise ValueError(f"El identificador {folder_id!r} no corresponde a una carpeta de Drive")
+        return item
+
+    def move_to_folder(self, file_id: str, destination_parent_id: str) -> DriveFile:
+        """Reubica una copia existente para evitar una segunda carga del mismo hash."""
+        item = self.service.files().get(
+            fileId=file_id,
+            fields="id,name,size,webViewLink,createdTime,parents,appProperties",
+        ).execute()
+        current_parents = item.get("parents", [])
+        if current_parents != [destination_parent_id]:
+            item = self.service.files().update(
+                fileId=file_id,
+                addParents=destination_parent_id,
+                removeParents=",".join(current_parents),
+                fields="id,name,size,webViewLink,createdTime,appProperties",
+            ).execute()
+        return DriveFile(
+            id=item["id"], name=item["name"], size=int(item.get("size", 0)),
+            sha256=item.get("appProperties", {}).get("sha256", ""),
+            web_view_link=item.get("webViewLink"), created_time=item.get("createdTime"), reused=True,
+        )
 
     def find_by_sha256(self, sha256: str, parent_id: str | None = None) -> DriveFile | None:
         """Encuentra una carga previa, evitando duplicados aunque cambie el nombre."""
