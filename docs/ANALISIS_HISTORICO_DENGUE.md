@@ -4,8 +4,8 @@ Fecha de ejecución: datos versionados actuales. Este reporte no imputa valores 
 
 ## Resumen ejecutivo
 
-- Hay **3,443 registros** de dengue, procedentes de **148 de 331 PDFs** con validación aritmética (95 completos y 53 parciales).
-- Existen **183 PDFs con error**; por ello, el histórico no es una serie provincial completa para todas las semanas de 2020–2026.
+- Hay **3,485 registros** de dengue, procedentes de **150 de 331 PDFs** con validación aritmética (95 completos y 55 parciales).
+- Existen **181 PDFs con error**; por ello, el histórico no es una serie provincial completa para todas las semanas de 2020–2026.
 - No se detectaron duplicados en la clave `(anio, semana, codigo_provincia, enfermedad)`: **0**. Los valores nulos se detallan en la tabla generada.
 - Es apto para exploración, demostración offline y prototipos con separación temporal cuidadosa. No es todavía una base suficiente para afirmar cobertura nacional semanal continua ni para evaluar rigurosamente un modelo provincial en todo el periodo.
 
@@ -16,7 +16,7 @@ Fecha de ejecución: datos versionados actuales. Este reporte no imputa valores 
 | 2020 | 34 | 13 | 2 | 19 | 44.1 |
 | 2021 | 50 | 0 | 27 | 23 | 54.0 |
 | 2022 | 49 | 21 | 7 | 21 | 57.1 |
-| 2023 | 47 | 15 | 0 | 32 | 31.9 |
+| 2023 | 47 | 15 | 2 | 30 | 36.2 |
 | 2024 | 51 | 42 | 8 | 1 | 98.0 |
 | 2025 | 52 | 4 | 9 | 39 | 25.0 |
 | 2026 | 48 | 0 | 0 | 48 | 0.0 |
@@ -37,14 +37,14 @@ La distribución descriptiva está disponible en [distribucion_casos.csv](../rep
 
 | estadistico | casos |
 | --- | --- |
-| count | 3443.0 |
-| mean | 23.56 |
-| std | 43.3 |
+| count | 3485.0 |
+| mean | 23.45 |
+| std | 43.15 |
 | min | 0.0 |
 | 25% | 1.0 |
 | 50% | 6.0 |
-| 75% | 26.0 |
-| 95% | 124.0 |
+| 75% | 25.0 |
+| 95% | 121.8 |
 | 99% | 201.0 |
 | max | 352.0 |
 

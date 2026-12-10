@@ -91,7 +91,8 @@ def encontrar_encabezado(filas: list[list[dict]], semana_archivo: int) -> tuple[
         intermedias = fila[inicio + 1:fin]
         texto = "".join(palabra["text"].upper() for palabra in intermedias)
         # El MSP usa tanto "SE 01-03 | SE 04" como "SE 01 | SE 02".
-        coincidencia = re.fullmatch(r"(SE\d{1,2}(?:[-–—]\d{1,2})?)?(SE\d{1,2})", texto)
+        # Algunas gacetas 2023 escriben el rango como "SE 1 a SE 3".
+        coincidencia = re.fullmatch(r"(SE\d{1,2}(?:[-–—A]\d{1,2})?)?(SE\d{1,2})", texto)
         if not coincidencia:
             continue
         semana_tabla = int(coincidencia.group(2).replace("SE", ""))

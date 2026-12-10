@@ -1596,6 +1596,48 @@ anio,semana,codigo_provincia,provincia,enfermedad,casos,fuente,pagina_tabla,url_
 2022,52,06,Chimborazo,dengue,0,2022_SE52.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/01/VECTORIALES-SE-52.pdf
 2022,52,10,Imbabura,dengue,0,2022_SE52.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/01/VECTORIALES-SE-52.pdf
 2022,52,04,Carchi,dengue,0,2022_SE52.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/01/VECTORIALES-SE-52.pdf
+2023,4,09,Guayas,dengue,102,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,14,Morona Santiago,dengue,65,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,13,Manabí,dengue,50,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,23,Santo Domingo de los Tsáchilas,dengue,14,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,08,Esmeraldas,dengue,15,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,19,Zamora Chinchipe,dengue,7,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,12,Los Ríos,dengue,8,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,22,Orellana,dengue,13,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,07,El Oro,dengue,6,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,16,Pastaza,dengue,6,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,15,Napo,dengue,7,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,21,Sucumbíos,dengue,6,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,17,Pichincha,dengue,3,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,24,Santa Elena,dengue,0,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,01,Azuay,dengue,2,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,20,Galápagos,dengue,1,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,10,Imbabura,dengue,0,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,11,Loja,dengue,3,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,05,Cotopaxi,dengue,0,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,02,Bolívar,dengue,1,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,4,18,Tungurahua,dengue,1,2023_SE04.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf
+2023,5,09,Guayas,dengue,115,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,14,Morona Santiago,dengue,40,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,13,Manabí,dengue,63,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,23,Santo Domingo de los Tsáchilas,dengue,20,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,07,El Oro,dengue,20,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,08,Esmeraldas,dengue,13,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,12,Los Ríos,dengue,8,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,19,Zamora Chinchipe,dengue,4,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,22,Orellana,dengue,5,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,16,Pastaza,dengue,8,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,15,Napo,dengue,4,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,17,Pichincha,dengue,7,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,21,Sucumbíos,dengue,2,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,24,Santa Elena,dengue,2,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,20,Galápagos,dengue,3,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,01,Azuay,dengue,1,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,05,Cotopaxi,dengue,1,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,11,Loja,dengue,1,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,02,Bolívar,dengue,2,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,10,Imbabura,dengue,0,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
+2023,5,18,Tungurahua,dengue,0,2023_SE05.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf
 2023,24,13,Manabí,dengue,167,2023_SE24.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-24.pdf
 2023,24,09,Guayas,dengue,33,2023_SE24.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-24.pdf
 2023,24,14,Morona Santiago,dengue,22,2023_SE24.pdf,2,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-24.pdf

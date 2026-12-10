@@ -52,3 +52,10 @@
 - Hallazgos: 3.443 registros, 148/331 PDFs con validación (95 completos y 53 parciales), 183 errores, cero nulos y cero duplicados en la clave epidemiológica.
 - Limitación: la cobertura es heterogénea; 2024 alcanza 98,0% de aceptación, mientras 2026 no tiene PDFs aceptados. No se imputaron semanas o provincias como cero.
 - Salidas: `docs/ANALISIS_HISTORICO_DENGUE.md` y `reports/dengue_eda/`.
+
+## 2026-12-10 — Recuperación de formato 2023
+
+- Inspección visual: las gacetas SE 04–05 de 2023 usan encabezado `SE 1 a SE n`; el extractor solo reconocía rangos con guion.
+- Cambio: se aceptó `a` como separador de rango, sin relajar las validaciones de suma, total nacional, duplicados ni cobertura.
+- Resultado: recuperados 2 PDF como `validado_parcial` (21 provincias cada uno), 42 registros nuevos; cobertura pasó de 148 a 150 PDF aceptados y errores de 183 a 181.
+- No se recuperaron 2025–2026: 2025 tiene una tabla de corte con columnas adicionales que requiere un parser separado; 2026 muestra tasas/gráficos, no una tabla semanal provincial equivalente. No se infirieron casos.

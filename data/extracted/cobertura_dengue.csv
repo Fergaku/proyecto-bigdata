@@ -119,7 +119,7 @@ anio,semana,archivo,url,estado,registros,casos_semanales,total_msp,provincias_au
 2022,37,2022_SE37.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/11/Gaceta-SE-37.pdf,validado_completo,24,100,100,,,
 2022,38,2022_SE38.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/11/Gaceta-SE-38.pdf,error,0,,,,Provincia no reconocida: P AGOS ESMERALDAS,texto_superpuesto_o_nombre_truncado
 2022,39,2022_SE39.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/11/Gaceta-SE-39.pdf,validado_completo,24,127,127,,,
-2022,40,2022_SE40.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/11/Gaceta-SE-40.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
+2022,40,2022_SE40.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/11/Gaceta-SE-40.pdf,error,0,,,,Provincia no reconocida: GALAPAGOS LOS RIOS,texto_superpuesto_o_nombre_truncado
 2022,41,2022_SE41.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/11/Gaceta-SE-41.pdf,validado_completo,24,85,85,,,
 2022,42,2022_SE42.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/12/Gaceta-Vector-SE-42.pdf,validado_completo,24,88,88,,,
 2022,43,2022_SE43.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/12/Gaceta-Vector-SE-43.pdf,validado_completo,24,112,112,,,
@@ -135,23 +135,23 @@ anio,semana,archivo,url,estado,registros,casos_semanales,total_msp,provincias_au
 2023,1,2023_SE01.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-1_2023.pdf,error,0,,,,Fila incompleta para Santo Domingo de los Tsáchilas,celda_incompleta
 2023,2,2023_SE02.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-2_2023.pdf,error,0,,,,Fila incompleta para Santo Domingo de los Tsáchilas,celda_incompleta
 2023,3,2023_SE03.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-3_2023.pdf,error,0,,,,Fila incompleta para Santo Domingo de los Tsáchilas,celda_incompleta
-2023,4,2023_SE04.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,5,2023_SE05.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
+2023,4,2023_SE04.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/02/Gaceta-SE-4_2023.pdf,validado_parcial,21,310,310,Carchi; Cañar; Chimborazo,,
+2023,5,2023_SE05.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-5.pdf,validado_parcial,21,319,319,Carchi; Cañar; Chimborazo,,
 2023,6,2023_SE06.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-6.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
 2023,7,2023_SE07.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-7.pdf,error,0,,,,Número no reconocible: 'TS.. 3 2 107 6 9 1 9',texto_superpuesto_o_nombre_truncado
 2023,8,2023_SE08.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-8.pdf,error,0,,,,Número no reconocible: 'TS.. 4 4 126 1 1 0 4',texto_superpuesto_o_nombre_truncado
 2023,9,2023_SE09.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-VECTORES-SE-9.pdf,error,0,,,,Número no reconocible: 'TS.. 4 1 6 5 8 1',texto_superpuesto_o_nombre_truncado
-2023,10,2023_SE10.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-VECTORES-SE-10.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,11,2023_SE11.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-11.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,12,2023_SE12.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-12_2023.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,13,2023_SE13.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-13_2023.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,14,2023_SE14.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-14_2023.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,15,2023_SE15.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/07/Gaceta-SE-15_2023.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,16,2023_SE16.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/08/Gaceta-SE-16_2023.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,17,2023_SE17.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-Vectoriales-SE-17.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,18,2023_SE18.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-18.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,19,2023_SE19.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-19.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
-2023,20,2023_SE20.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-20.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
+2023,10,2023_SE10.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-VECTORES-SE-10.pdf,error,0,,,,Número no reconocible: 'TS.. 5 1 0 8 6 0',texto_superpuesto_o_nombre_truncado
+2023,11,2023_SE11.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-11.pdf,error,0,,,,Provincia no reconocida: M OR O E R L O LA N N A A SANTIAGO,texto_superpuesto_o_nombre_truncado
+2023,12,2023_SE12.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-12_2023.pdf,error,0,,,,Provincia no reconocida: M OR O E R L O LA N N A A SANTIAGO,texto_superpuesto_o_nombre_truncado
+2023,13,2023_SE13.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-13_2023.pdf,error,0,,,,Provincia no reconocida: M EL O ORO RO N A SANTIAGO,texto_superpuesto_o_nombre_truncado
+2023,14,2023_SE14.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/05/Gaceta-SE-14_2023.pdf,error,0,,,,Provincia no reconocida: M M A O N RO AB N I A SANTIAGO,texto_superpuesto_o_nombre_truncado
+2023,15,2023_SE15.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/07/Gaceta-SE-15_2023.pdf,error,0,,,,Provincia no reconocida: M M A O N RO AB N I A SANTIAGO,texto_superpuesto_o_nombre_truncado
+2023,16,2023_SE16.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/08/Gaceta-SE-16_2023.pdf,error,0,,,,Provincia no reconocida: M M A O N RO AB N I A SANTIAGO,texto_superpuesto_o_nombre_truncado
+2023,17,2023_SE17.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-Vectoriales-SE-17.pdf,error,0,,,,Provincia no reconocida: M M A O N RO AB N I A SANTIAGO,texto_superpuesto_o_nombre_truncado
+2023,18,2023_SE18.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-18.pdf,error,0,,,,Provincia no reconocida: M M ES A O M N R E O A R B N A I A LD S A A S NTIAGO,texto_superpuesto_o_nombre_truncado
+2023,19,2023_SE19.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-19.pdf,error,0,,,,Provincia no reconocida: M M ES A O M N R E O A R B N A I A LD S A A S NTIAGO,texto_superpuesto_o_nombre_truncado
+2023,20,2023_SE20.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-20.pdf,error,0,,,,Provincia no reconocida: G M ES U O M A R E Y O R A N A S A LD S A A S NTIAGO,texto_superpuesto_o_nombre_truncado
 2023,24,2023_SE24.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-24.pdf,validado_completo,24,418,418,,,
 2023,25,2023_SE25.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-25.pdf,error,0,,,,No se encontró tabla provincial de dengue,formato_sin_encabezado_reconocido
 2023,26,2023_SE26.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-26.pdf,validado_completo,24,417,417,,,
