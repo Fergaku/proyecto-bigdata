@@ -109,6 +109,8 @@ No hay evidencia en este repositorio de ingesta implementada de leptospirosis, O
 
 Se añadió `ingestion/drive_client.py`, sin ejecutar OAuth ni transferir archivos. Incluye autenticación diferida con archivos locales ignorados, creación idempotente de carpetas, SHA-256 por streaming, deduplicación por hash almacenado en `appProperties`, carga resumible, metadatos de procedencia y descarga con verificación SHA-256. Sus dependencias están declaradas en `requirements.txt`. Falta instalar las dependencias y probarlo con autorización del usuario.
 
+La autorización OAuth y una prueba real se completaron el 10 de diciembre: `2020_SE37.pdf` se cargó en Drive, se descargó de nuevo, conservó SHA-256 y tamaño, y produjo los mismos 24 registros extraídos. El manifiesto de esta primera copia es `data/extracted/drive_manifest.csv`. La migración masiva todavía no se ha ejecutado.
+
 ## Propuesta técnica pendiente
 
 1. Crear un cliente Python reutilizable de Google Drive con configuración por variables de entorno, autenticación OAuth local, subida resumible, SHA-256, metadatos y manejo de reintentos. Antes, registrar en el log el proyecto/carpeta de Drive y pedir autorización del usuario para Google Cloud/OAuth.

@@ -1,0 +1,2 @@
+archivo,ruta_local,enfermedad,anio,semana,url_msp,sha256,tamano_bytes,drive_id,enlace_visualizacion,fecha_consulta_utc,estado
+2020_SE37.pdf,data/raw/dengue/2020_SE37.pdf,dengue,2020,37,https://www.salud.gob.ec/wp-content/uploads/2020/09/Vectores-SE-37.pdf,5689f959cf24b0e62e8c14b7c32a70e25191ef843772b8850bfc26c112365afe,2282856,1nRO68E_YbJmAtsIIEuErBnvQaowXPvYj,https://drive.google.com/file/d/1nRO68E_YbJmAtsIIEuErBnvQaowXPvYj/view?usp=drivesdk,2026-12-10T18:32:00+00:00,integridad_y_extraccion_verificadas
