@@ -45,3 +45,10 @@
 - Auditoría del manifiesto detectó que dos semanas distintas comparten contenido binario. Se corrigió la deduplicación: ahora conserva cada identidad documental (`archivo`, año, semana) y reutiliza solo una carga previa con el mismo nombre y SHA-256. Evita duplicados de reejecución sin ocultar una semana distinta.
 - Pendiente inmediato: migrar la entrada lógica faltante `2026_SE39.pdf`, repetir auditoría y hacer commit del manifiesto completo.
 - Corrección final: `2026_SE39.pdf` y `2026_SE40.pdf` quedaron como archivos físicos y entradas de manifiesto separadas, aunque comparten el mismo contenido. La auditoría final confirma 331/331 entradas con URL MSP, SHA-256, tamaño e ID Drive.
+
+## 2026-12-10 — Evaluación exploratoria de dengue
+
+- Se creó `ingestion/analyze_dengue.py`, que lee los CSV sin modificarlos y genera reporte, tablas y gráficas reproducibles.
+- Hallazgos: 3.443 registros, 148/331 PDFs con validación (95 completos y 53 parciales), 183 errores, cero nulos y cero duplicados en la clave epidemiológica.
+- Limitación: la cobertura es heterogénea; 2024 alcanza 98,0% de aceptación, mientras 2026 no tiene PDFs aceptados. No se imputaron semanas o provincias como cero.
+- Salidas: `docs/ANALISIS_HISTORICO_DENGUE.md` y `reports/dengue_eda/`.

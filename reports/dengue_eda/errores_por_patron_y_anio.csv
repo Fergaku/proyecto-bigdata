@@ -1,0 +1,17 @@
+patron_error,anio,pdfs
+celda_incompleta,2022,1
+celda_incompleta,2023,3
+formato_sin_encabezado_reconocido,2020,10
+formato_sin_encabezado_reconocido,2021,1
+formato_sin_encabezado_reconocido,2022,2
+formato_sin_encabezado_reconocido,2023,21
+formato_sin_encabezado_reconocido,2025,37
+formato_sin_encabezado_reconocido,2026,48
+nombre_y_encabezado_inconsistentes,2021,1
+nombre_y_encabezado_inconsistentes,2023,1
+texto_superpuesto_o_nombre_truncado,2020,9
+texto_superpuesto_o_nombre_truncado,2021,21
+texto_superpuesto_o_nombre_truncado,2022,18
+texto_superpuesto_o_nombre_truncado,2023,7
+total_provincial_no_cuadra,2024,1
+total_provincial_no_cuadra,2025,2
