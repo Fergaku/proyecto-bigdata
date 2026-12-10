@@ -37,7 +37,7 @@ def load_manifest(path: Path) -> dict[str, dict[str, str]]:
     if not path.exists():
         return {}
     with path.open(encoding="utf-8", newline="") as source:
-        return {row["sha256"]: row for row in csv.DictReader(source) if row.get("sha256")}
+        return {row["archivo"]: row for row in csv.DictReader(source) if row.get("archivo")}
 
 
 def write_manifest(path: Path, records: dict[str, dict[str, str]]) -> None:
@@ -45,8 +45,8 @@ def write_manifest(path: Path, records: dict[str, dict[str, str]]) -> None:
     with path.open("w", encoding="utf-8", newline="") as target:
         writer = csv.DictWriter(target, fieldnames=MIGRATION_COLUMNS, lineterminator="\n")
         writer.writeheader()
-        for checksum in sorted(records):
-            writer.writerow({column: records[checksum].get(column, "") for column in MIGRATION_COLUMNS})
+        for filename in sorted(records):
+            writer.writerow({column: records[filename].get(column, "") for column in MIGRATION_COLUMNS})
 
 
 def source_urls() -> dict[str, str]:
@@ -101,7 +101,7 @@ def migrate(root_id: str, limit: int | None = None, only: str | None = None) -> 
         checksum = sha256_file(path)
         try:
             parent_id = destination_for_year(client, root_id, year)
-            existing = client.find_by_sha256(checksum)
+            existing = client.find_by_sha256(checksum, name=path.name)
             if existing:
                 archived = client.move_to_folder(existing.id, parent_id)
                 if archived.size != path.stat().st_size or archived.sha256 != checksum:
@@ -112,11 +112,11 @@ def migrate(root_id: str, limit: int | None = None, only: str | None = None) -> 
                     path, parent_id, source_url=urls.get(path.name, ""), disease="dengue", year=year, week=week,
                 )
                 status = "subido_y_verificado"
-            manifest[checksum] = record_for(path, year, week, urls.get(path.name, ""), archived, status)
+            manifest[path.name] = record_for(path, year, week, urls.get(path.name, ""), archived, status)
             completed += 1
             print(f"OK {path.name}: {status}")
         except Exception as error:
-            manifest[checksum] = record_for(path, year, week, urls.get(path.name, ""), None, "error", str(error))
+            manifest[path.name] = record_for(path, year, week, urls.get(path.name, ""), None, "error", str(error))
             failed += 1
             print(f"ERROR {path.name}: {error}")
         write_manifest(MANIFEST, manifest)

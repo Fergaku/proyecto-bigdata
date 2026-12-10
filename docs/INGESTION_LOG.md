@@ -38,3 +38,10 @@
 - Prueba definitiva: `2020_SE37.pdf` se reutilizó y movió, sin duplicarse, a `01 - Datos originales/MSP/Dengue/2020/`.
 - Verificación posterior: tamaño y SHA-256 coincidentes; descarga desde la ubicación definitiva y extracción idéntica a la local (24 registros).
 - Pendiente: lanzar la migración idempotente de los 331 PDF y registrar los resultados por archivo.
+
+## 2026-12-10 — Migración completa de dengue
+
+- Primera pasada: 331 transferencias verificadas sin errores de red, hash o tamaño; no se eliminó ningún PDF local.
+- Auditoría del manifiesto detectó que dos semanas distintas comparten contenido binario. Se corrigió la deduplicación: ahora conserva cada identidad documental (`archivo`, año, semana) y reutiliza solo una carga previa con el mismo nombre y SHA-256. Evita duplicados de reejecución sin ocultar una semana distinta.
+- Pendiente inmediato: migrar la entrada lógica faltante `2026_SE39.pdf`, repetir auditoría y hacer commit del manifiesto completo.
+- Corrección final: `2026_SE39.pdf` y `2026_SE40.pdf` quedaron como archivos físicos y entradas de manifiesto separadas, aunque comparten el mismo contenido. La auditoría final confirma 331/331 entradas con URL MSP, SHA-256, tamaño e ID Drive.

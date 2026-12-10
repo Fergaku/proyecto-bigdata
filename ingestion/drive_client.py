@@ -146,14 +146,18 @@ class GoogleDriveClient:
             web_view_link=item.get("webViewLink"), created_time=item.get("createdTime"), reused=True,
         )
 
-    def find_by_sha256(self, sha256: str, parent_id: str | None = None) -> DriveFile | None:
-        """Encuentra una carga previa, evitando duplicados aunque cambie el nombre."""
+    def find_by_sha256(
+        self, sha256: str, parent_id: str | None = None, name: str | None = None
+    ) -> DriveFile | None:
+        """Encuentra una carga previa por contenido e identidad documental."""
         clauses = [
             "appProperties has { key='sha256' and value='%s' }" % self._escape_query(sha256),
             "trashed = false",
         ]
         if parent_id:
             clauses.append(f"'{self._escape_query(parent_id)}' in parents")
+        if name:
+            clauses.append(f"name = '{self._escape_query(name)}'")
         matches = self._list(
             " and ".join(clauses),
             "id,name,size,webViewLink,createdTime,appProperties",
@@ -182,7 +186,7 @@ class GoogleDriveClient:
         if not path.is_file():
             raise FileNotFoundError(path)
         checksum = sha256_file(path)
-        existing = self.find_by_sha256(checksum, parent_id)
+        existing = self.find_by_sha256(checksum, parent_id, path.name)
         if existing:
             if existing.size != path.stat().st_size:
                 raise ValueError(f"Integridad inconsistente para copia existente: {existing.id}")

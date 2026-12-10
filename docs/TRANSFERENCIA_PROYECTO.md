@@ -115,6 +115,8 @@ Drive se limita al archivo documental auxiliar; HDFS será el almacenamiento pri
 
 La carpeta compartida definitiva fue validada por ID y la prueba se completó en `01 - Datos originales/MSP/Dengue/2020/`: la gaceta `2020_SE37.pdf` se movió desde la zona temporal de pruebas sin duplicarla, se descargó y volvió a extraer con resultados idénticos. La automatización usa el alcance `drive` exclusivamente porque `drive.file` no puede acceder a una carpeta existente por API; el código opera solo bajo el ID raíz configurado.
 
+La migración completa conserva una entrada de manifiesto por PDF lógico, no solo por hash. Si dos semanas distintas tienen contenido binario idéntico, se archivan con sus nombres y procedencia propios; la deduplicación se aplica a reejecuciones del mismo archivo lógico (nombre + SHA-256), nunca para borrar u ocultar semanas distintas.
+
 ## Propuesta técnica pendiente
 
 1. Crear un cliente Python reutilizable de Google Drive con configuración por variables de entorno, autenticación OAuth local, subida resumible, SHA-256, metadatos y manejo de reintentos. Antes, registrar en el log el proyecto/carpeta de Drive y pedir autorización del usuario para Google Cloud/OAuth.
