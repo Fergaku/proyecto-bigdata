@@ -21,20 +21,30 @@ def main() -> None:
     args = parser.parse_args()
     rainfall = pd.read_csv(args.input, dtype={'codigo_provincia': 'string'})
     coverage = pd.read_csv(args.coverage)
-    calendar = pd.read_csv(CALENDAR)
-    required = {'codigo_provincia','provincia','anio_epi','semana_epi','fecha_inicio','fecha_fin_exclusiva','dias_chirps_disponibles','lluvia_acumulada_mm'}
+    calendar = pd.read_csv(CALENDAR, parse_dates=['fecha_inicio', 'fecha_fin'])
+    required = {'codigo_provincia','provincia','fecha_inicio','fecha_fin_exclusiva','dias_chirps_disponibles','lluvia_acumulada_mm'}
     if missing := required - set(rainfall.columns):
         raise ValueError(f'Faltan columnas CHIRPS: {sorted(missing)}')
     rainfall.codigo_provincia = rainfall.codigo_provincia.str.zfill(2)
     rainfall.fecha_inicio = pd.to_datetime(rainfall.fecha_inicio)
     rainfall.fecha_fin_exclusiva = pd.to_datetime(rainfall.fecha_fin_exclusiva)
+    # Earth Engine puede usar patrones de fecha distintos en cruces de año.
+    # La fecha domingo es la evidencia temporal; la clave se toma del calendario MSP.
+    for column in ['anio_epi', 'semana_epi']:
+        if column in rainfall.columns:
+            rainfall = rainfall.rename(columns={column: f'{column}_exportado'})
+        if column in coverage.columns:
+            coverage = coverage.rename(columns={column: f'{column}_exportado'})
+    coverage.fecha_inicio = pd.to_datetime(coverage.fecha_inicio)
+    expected = calendar[['anio_epi','semana_epi','fecha_inicio','fecha_fin']].copy()
+    rainfall = rainfall.merge(expected, on='fecha_inicio', validate='many_to_one')
+    coverage = coverage.merge(expected[['anio_epi','semana_epi','fecha_inicio']], on='fecha_inicio', validate='one_to_one')
+    if not rainfall.fecha_fin_exclusiva.eq(rainfall.fecha_fin + pd.Timedelta(days=1)).all():
+        raise ValueError('Hay intervalos CHIRPS que no corresponden al calendario epidemiológico')
     if rainfall.duplicated(['codigo_provincia','anio_epi','semana_epi']).any():
-        raise ValueError('Hay claves DPA × semana epidemiológica duplicadas')
+        raise ValueError('Hay claves DPA × semana epidemiológica duplicadas después de alinear fechas al calendario MSP')
     if not rainfall.dias_chirps_disponibles.eq(7).all() or rainfall.lluvia_acumulada_mm.isna().any() or (rainfall.lluvia_acumulada_mm < 0).any():
         raise ValueError('Hay lluvia no válida o semanas sin siete días CHIRPS')
-    expected = calendar[['anio_epi','semana_epi','fecha_inicio']].copy()
-    expected.fecha_inicio = pd.to_datetime(expected.fecha_inicio)
-    rainfall = rainfall.merge(expected, on=['anio_epi','semana_epi','fecha_inicio'], validate='many_to_one')
     complete = coverage.loc[coverage.estado.eq('completa'), ['anio_epi','semana_epi']].drop_duplicates()
     if not rainfall[['anio_epi','semana_epi']].merge(complete, how='left', indicator=True)['_merge'].eq('both').all():
         raise ValueError('La tabla contiene semanas no aprobadas por cobertura CHIRPS')

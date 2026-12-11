@@ -3,7 +3,7 @@
 ## Qué quedó corregido localmente
 
 - El GeoJSON validado INEC DPA_2020 se verifica con 24 DPA y se convierte a un ZIP Shapefile compatible con Earth Engine.
-- El nuevo script Earth Engine usa intervalos domingo–domingo y etiqueta cada semana con el lunes equivalente, igual que `dim_calendario_epidemiologico_2020_2026.csv`.
+- El nuevo script Earth Engine usa intervalos domingo–domingo. El validador local asigna `anio_epi` y `semana_epi` desde `dim_calendario_epidemiologico_2020_2026.csv`, por lo que no depende de patrones de fecha de Earth Engine en cruces de año.
 - Las semanas con menos de siete imágenes CHIRPS quedan en el CSV de cobertura; no se reducen ni se convierten en lluvia cero.
 - El procesador local rechaza duplicados, lluvia nula/negativa y cobertura no completa. Los rezagos 1–4 no cruzan huecos.
 
