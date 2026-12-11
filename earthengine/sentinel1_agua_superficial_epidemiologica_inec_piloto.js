@@ -7,7 +7,10 @@ var PROVINCES_ASSET =
 // Cinco semanas epidemiológicas completas: domingo a domingo (fin exclusivo).
 var START = '2023-12-31';
 var END_EXCLUSIVE = '2024-02-04';
-var SCALE_METERS = 100;
+// 500 m es deliberado para el piloto nacional: reduce memoria en Earth Engine.
+// La resolución nativa Sentinel-1 sigue siendo 10 m; esta es sólo la escala de
+// agregación provincial. No comparar este piloto con una futura serie a otra escala.
+var SCALE_METERS = 500;
 var ORBIT_PASS = 'DESCENDING';
 var VH_WATER_THRESHOLD_DB = -17; // Experimental; no es clasificación validada.
 
@@ -66,32 +69,28 @@ var weeklyCollections = weeks.map(function(offset) {
   return ee.Algorithms.If(imageCount.gt(0), (function() {
     var vh = images.median();
     // El denominador es la cobertura válida Sentinel-1 fuera de agua permanente.
-    var validMask = vh.mask().and(permanentWater.not()).rename('pixeles_validos');
+    var validMask = vh.mask().and(permanentWater.not());
     var potentialWater = vh.lt(VH_WATER_THRESHOLD_DB)
       .updateMask(validMask)
       .rename('porcentaje_agua_superficial_potencial');
-    var validPixels = validMask.reduceRegions({
+    // Una sola reducción por semana. La versión anterior hacía dos reduceRegions
+    // y un cruce por provincia, que agotó la memoria de Earth Engine.
+    var provinceStats = potentialWater.reduceRegions({
       collection: provinces,
-      reducer: ee.Reducer.sum(),
+      reducer: ee.Reducer.mean().combine({
+        reducer2: ee.Reducer.count(), sharedInputs: true
+      }),
       scale: SCALE_METERS,
-      tileScale: 4
+      tileScale: 16
     });
-    var potential = potentialWater.reduceRegions({
-      collection: provinces,
-      reducer: ee.Reducer.mean(),
-      scale: SCALE_METERS,
-      tileScale: 4
-    });
-    return validPixels.map(function(feature) {
-      var code = feature.get('codigo_provincia');
-      var candidate = ee.Feature(potential.filter(ee.Filter.eq('codigo_provincia', code)).first());
-      var valid = feature.get('sum');
+    return provinceStats.map(function(feature) {
+      var valid = feature.get('count');
       var hasValidPixels = ee.Algorithms.If(
         ee.Algorithms.IsEqual(valid, null), false, ee.Number(valid).gt(0));
       return feature.set(properties).set({
         pixeles_validos: valid,
         porcentaje_agua_superficial_potencial: ee.Algorithms.If(
-          hasValidPixels, ee.Number(candidate.get('mean')).multiply(100), null),
+          hasValidPixels, ee.Number(feature.get('mean')).multiply(100), null),
         estado_observacion: ee.Algorithms.If(
           hasValidPixels, 'observada', 'sin_pixeles_validos')
       });

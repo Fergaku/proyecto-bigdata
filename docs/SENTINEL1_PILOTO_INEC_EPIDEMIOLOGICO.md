@@ -15,13 +15,19 @@ vectores o de riesgo epidemiológico.
 | Entrada satelital | `COPERNICUS/S1_GRD`, banda VH, modo IW, resolución 10 m, pasada descendente. |
 | Máscara auxiliar | `JRC/GSW1_4/GlobalSurfaceWater`, ocurrencia histórica >= 90%; cobertura 1984–2021. |
 | Ventanas | 2024-SE01 a 2024-SE05, domingo 2023-12-31 a domingo 2024-02-04; fin exclusivo. |
-| Procesamiento | Mediana de escenas por semana; píxeles VH menores que -17 dB fuera de agua permanente histórica; fracción provincial. |
+| Procesamiento | Mediana de escenas por semana; píxeles VH menores que -17 dB fuera de agua permanente histórica; fracción provincial agregada a 500 m. |
 | Salida 1 | Indicador provincial-semanal, con porcentaje o nulo explícito si no hay observación válida. |
 | Salida 2 | Cobertura provincial-semanal: escenas y píxeles válidos; permite distinguir nulo de cero. |
 
 El valor `-17 dB` es un parámetro experimental heredado del piloto. No se ha
 validado contra campo ni debe optimizarse usando resultados epidemiológicos sin
 un protocolo explícito.
+
+La escala de agregación se fija en 500 m sólo para que el piloto nacional sea
+ejecutable dentro de los límites de memoria de Earth Engine. No cambia la
+resolución nativa de las escenas Sentinel-1 (10 m), pero sí el detalle del
+estadístico provincial; el histórico deberá declarar y conservar la escala que
+se apruebe después de esta prueba.
 
 ## Ejecución manual en Earth Engine
 
