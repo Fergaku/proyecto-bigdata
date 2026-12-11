@@ -1,0 +1,29 @@
+{
+  "descripcion": "Dimensión temporal generada a partir de la definición publicada por el MSP; no es un dataset epidemiológico.",
+  "fuente_institucional": "Ministerio de Salud Pública del Ecuador",
+  "fuente_definicion_url": "https://www.salud.gob.ec/wp-content/uploads/2021/06/INFOGRAFIA-NACIONALCOVID19-COE-NACIONAL-08h00-15062021.pdf",
+  "ancla_verificacion_url": "https://www.salud.gob.ec/boletin-epidemiologico-no-10-de-la-situacion-de-dengue-en-el-ecuador-2013/",
+  "periodo": {
+    "inicio": 2020,
+    "fin": 2026
+  },
+  "regla": "Domingo a sábado; año y número obtenidos de la semana ISO del lunes equivalente (inicio + 1 día).",
+  "ancla_verificacion": {
+    "fecha_inicio": "2013-03-03",
+    "anio_epi": 2013,
+    "semana_epi": 10
+  },
+  "filas": 366,
+  "semanas_por_anio": {
+    "2020": 53,
+    "2021": 52,
+    "2022": 52,
+    "2023": 52,
+    "2024": 52,
+    "2025": 52,
+    "2026": 53
+  },
+  "validacion": "aprobada",
+  "errores": [],
+  "generado_utc": "2026-12-11T04:24:15.833779+00:00"
+}

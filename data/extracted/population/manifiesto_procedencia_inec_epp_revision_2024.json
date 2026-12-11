@@ -1,0 +1,27 @@
+{
+  "institucion": "Instituto Nacional de Estadística y Censos (INEC)",
+  "url_descarga": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Poblacion_y_Demografia/Proyecciones_Poblacionales/censo_2022/revision_2024_areas/Tabulados_Estimacion_Proyeccion_v2.xlsx",
+  "archivo_original": "data/raw/population/inec_epp_revision_2024_original.xlsx",
+  "sha256_original": "35dba440e116cad9e606d58960c1c27affc690392f6a29eacf651309bc5e01cd",
+  "producto": "Estimaciones y Proyecciones de Población, Revisión 2024",
+  "hoja_origen": "2.1",
+  "descripcion_hoja": "Edad simple por sexo – Nivel Provincial, 1990–2035",
+  "fecha_referencia": "30 de junio de cada año",
+  "periodo_extraido": [
+    2020,
+    2026
+  ],
+  "filas": 168,
+  "total_nacional_publicado": {
+    "2020": 17526455,
+    "2021": 17614396,
+    "2022": 17715301,
+    "2023": 17834831,
+    "2024": 17966573,
+    "2025": 18103660,
+    "2026": 18243816
+  },
+  "validacion": "aprobada",
+  "errores": [],
+  "fecha_extraccion_utc": "2026-12-11T04:30:02.690662+00:00"
+}

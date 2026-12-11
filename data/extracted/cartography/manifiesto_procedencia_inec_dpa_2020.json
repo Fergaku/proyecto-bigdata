@@ -1,0 +1,52 @@
+{
+  "institucion": "Instituto Nacional de Estadística y Censos (INEC)",
+  "fuente": "INEC DPA_2020 / INEC_PRO_A",
+  "version_referencia": "DPA_2020 (nombre del servicio publicado por INEC)",
+  "url_capa": "https://idgn.ecuadorencifras.gob.ec/server/rest/services/Hosted/DPA_2020/FeatureServer/0",
+  "url_consulta_original": "https://idgn.ecuadorencifras.gob.ec/server/rest/services/Hosted/DPA_2020/FeatureServer/0/query",
+  "parametros_consulta": {
+    "where": "1=1",
+    "outFields": "*",
+    "returnGeometry": "true",
+    "outSR": "4326",
+    "f": "geojson"
+  },
+  "fecha_descarga_utc": "2026-12-11T03:52:00.445984+00:00",
+  "crs_descarga": "EPSG:4326",
+  "crs_nativo_reportado_por_servicio": {
+    "wkid": 32717,
+    "latestWkid": 32717,
+    "xyTolerance": 0.001,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -5120900,
+    "falseY": 1900,
+    "xyUnits": 10000,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": -100000,
+    "mUnits": 10000
+  },
+  "licencia_y_uso": "Políticas de uso y distribución del Marco Geoestadístico Nacional del INEC; no se declara licencia abierta en la capa.",
+  "url_politica_uso": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Geografia_Estadistica/Micrositio_geoportal/assets/acuerdousopoliticasmgn.pdf",
+  "archivo_original": "data/raw/cartography/inec_dpa_2020_provincias_original.geojson",
+  "sha256_original": "230c63dda1370bce3c59a2d57d6d5af2f78d55d30556f43677c0df763852826e",
+  "archivo_metadata_original": "data/raw/cartography/inec_dpa_2020_capa_metadata.json",
+  "sha256_metadata": "75c207bb5b2183e0fe4cc98fce7632267a48afaa1138e047b0a74f29283c41da",
+  "entidades_publicadas": 25,
+  "provincias_aceptadas": 24,
+  "entidades_excluidas": [
+    {
+      "fid": 25,
+      "codigo_publicado": "I*",
+      "nombre": "ISLA"
+    }
+  ],
+  "salidas": [
+    "data/extracted/cartography/provincias_inec_dpa_2020_validado.geojson",
+    "data/processed/cartography/dim_provincias_inec_dpa_2020.csv",
+    "reports/cartography/comparacion_inec_vs_geoboundaries.csv",
+    "reports/cartography/validacion_cartografia_inec_dpa_2020.md",
+    "reports/cartography/mapa_provincias_inec_dpa_2020.png"
+  ]
+}
