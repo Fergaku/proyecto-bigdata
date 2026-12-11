@@ -2,7 +2,7 @@
 
 ## Qué quedó corregido localmente
 
-- El GeoJSON validado INEC DPA_2020 se verifica con 24 DPA y se documenta antes de cargarlo.
+- El GeoJSON validado INEC DPA_2020 se verifica con 24 DPA y se convierte a un ZIP Shapefile compatible con Earth Engine.
 - El nuevo script Earth Engine usa intervalos domingo–domingo y etiqueta cada semana con el lunes equivalente, igual que `dim_calendario_epidemiologico_2020_2026.csv`.
 - Las semanas con menos de siete imágenes CHIRPS quedan en el CSV de cobertura; no se reducen ni se convierten en lluvia cero.
 - El procesador local rechaza duplicados, lluvia nula/negativa y cobertura no completa. Los rezagos 1–4 no cruzan huecos.
@@ -15,7 +15,7 @@
    .venv/bin/python ingestion/prepare_inec_earth_engine_upload.py
    ```
 
-2. En Earth Engine Code Editor, abre **Assets → NEW → Table upload** y carga `data/extracted/cartography/provincias_inec_dpa_2020_validado.geojson`.
+2. En Earth Engine Code Editor, abre **Assets → NEW → Table upload** y carga `data/extracted/cartography/provincias_inec_dpa_2020_earth_engine.zip`. Earth Engine acepta este ZIP Shapefile (`.shp`, `.shx`, `.dbf`, `.prj`), no el GeoJSON directamente en este flujo.
 3. Asigna un asset nuevo, por ejemplo `projects/TU_PROYECTO/assets/inec_dpa_2020_provincias`. No reemplaces `projects/calcium-aria-419017/assets/provincias_earth_engine`.
 4. Copia el identificador del asset en `earthengine/chirps_provincial_epidemiological_inec.js`, reemplazando solo `PROVINCES_ASSET`.
 5. Ejecuta el script en Code Editor y lanza ambas tareas desde **Tasks**. Descarga ambos CSV a `data/raw/chirps/` con estos nombres:

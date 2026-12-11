@@ -7,7 +7,7 @@ var END_EXCLUSIVE = '2027-01-03'; // Fin de 2026-SE53: domingo siguiente.
 var SCALE_METERS = 5566;
 
 var provinces = ee.FeatureCollection(PROVINCES_ASSET)
-  .select(['codigo_provincia', 'provincia']);
+  .select(['codigo_dpa', 'provincia'], ['codigo_provincia', 'provincia']);
 var chirps = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY').select('precipitation');
 var start = ee.Date(START);
 var end = ee.Date(END_EXCLUSIVE);
