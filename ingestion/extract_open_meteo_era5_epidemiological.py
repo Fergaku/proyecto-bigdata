@@ -227,6 +227,7 @@ def main() -> None:
     parser.add_argument("--raw-output", type=Path, default=DEFAULT_RAW)
     parser.add_argument("--manifest-output", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--report-output", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument("--from-raw", type=Path, help="Reagrega un CSV diario ya descargado, sin consultar la API (p. ej., tras corregir el calendario).")
     args = parser.parse_args()
     if args.start_epi_year > args.end_epi_year:
         raise ValueError("--start-epi-year debe ser menor o igual que --end-epi-year")
@@ -239,13 +240,20 @@ def main() -> None:
         province_frame = province_frame.head(args.limit)
     start = eligible_calendar["fecha_inicio"].min().date()
     end = eligible_calendar["fecha_fin"].max().date()
-    with requests.Session() as session:
-        daily_frames = []
-        for index, province in enumerate(province_frame.itertuples(index=False), start=1):
-            daily_frames.append(fetch_daily(session, province, start, end))
-            if index < len(province_frame):
-                time.sleep(args.pause_seconds)
-    daily = pd.concat(daily_frames, ignore_index=True)
+    previous_manifest: dict[str, object] = {}
+    if args.from_raw:
+        daily = pd.read_csv(args.from_raw, dtype={"codigo_provincia": str}, parse_dates=["fecha"])
+        daily = daily.loc[daily["codigo_provincia"].isin(set(province_frame["codigo_provincia"]))]
+        if args.manifest_output.exists():
+            previous_manifest = json.loads(args.manifest_output.read_text(encoding="utf-8"))
+    else:
+        with requests.Session() as session:
+            daily_frames = []
+            for index, province in enumerate(province_frame.itertuples(index=False), start=1):
+                daily_frames.append(fetch_daily(session, province, start, end))
+                if index < len(province_frame):
+                    time.sleep(args.pause_seconds)
+        daily = pd.concat(daily_frames, ignore_index=True)
     selected_codes = set(province_frame["codigo_provincia"])
     weekly, coverage = aggregate(daily, eligible_calendar, selected_codes)
     unavailable_calendar = epi_calendar.loc[epi_calendar["fecha_fin"].dt.date > args.as_of_date, ["anio_epi", "semana_epi"]]
@@ -263,7 +271,8 @@ def main() -> None:
     errors = validate(weekly, coverage, selected_codes)
     for destination in (args.output, args.coverage_output, args.raw_output, args.manifest_output, args.report_output):
         destination.parent.mkdir(parents=True, exist_ok=True)
-    daily.to_csv(args.raw_output, index=False)
+    if not args.from_raw:
+        daily.to_csv(args.raw_output, index=False)
     weekly.to_csv(args.output, index=False)
     coverage.to_csv(args.coverage_output, index=False)
     write_report(args.report_output, weekly, coverage, errors, args)
@@ -271,8 +280,12 @@ def main() -> None:
         "fuente": "Open-Meteo Historical Weather API", "url_documentacion": "https://open-meteo.com/en/docs/historical-weather-api",
         "endpoint": API_URL, "modelo": MODEL, "variables_diarias": VARIABLES, "zona_horaria": TIMEZONE,
         "metodo_espacial": "punto representativo de geometría INEC; consulta puntual, no promedio provincial",
-        "fecha_consulta_utc": datetime.now(UTC).isoformat(), "fecha_corte": args.as_of_date.isoformat(),
-        "periodo_solicitado": [args.start_epi_year, args.end_epi_year], "periodo_consultado": [start.isoformat(), end.isoformat()],
+        "fecha_consulta_utc": previous_manifest.get("fecha_consulta_utc") if args.from_raw else datetime.now(UTC).isoformat(),
+        "fecha_corte": args.as_of_date.isoformat(),
+        "periodo_solicitado": [args.start_epi_year, args.end_epi_year],
+        "periodo_consultado": previous_manifest.get("periodo_consultado") if args.from_raw else [start.isoformat(), end.isoformat()],
+        "modo": "reagregacion_desde_crudo" if args.from_raw else "consulta_api",
+        "reagregado_utc": datetime.now(UTC).isoformat() if args.from_raw else None,
         "entradas": [{"archivo": str(GEOJSON), "sha256": sha256(GEOJSON)}, {"archivo": str(CALENDAR), "sha256": sha256(CALENDAR)}],
         "salidas": [{"archivo": str(args.raw_output), "sha256": sha256(args.raw_output)}, {"archivo": str(args.output), "sha256": sha256(args.output)}, {"archivo": str(args.coverage_output), "sha256": sha256(args.coverage_output)}],
         "licencia_y_uso": "Consultar condiciones vigentes de Open-Meteo; la documentación expone modalidades de uso no comercial, comercial y autoalojado.",

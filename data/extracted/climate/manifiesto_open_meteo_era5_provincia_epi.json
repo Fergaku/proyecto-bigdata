@@ -6,7 +6,7 @@
   "variables_diarias": "temperature_2m_mean,relative_humidity_2m_mean",
   "zona_horaria": "America/Guayaquil",
   "metodo_espacial": "punto representativo de geometría INEC; consulta puntual, no promedio provincial",
-  "fecha_consulta_utc": "2026-12-11T05:01:08.869531+00:00",
+  "fecha_consulta_utc": "2026-12-11T05:05:08.741143+00:00",
   "fecha_corte": "2026-12-05",
   "periodo_solicitado": [
     2020,
@@ -16,6 +16,8 @@
     "2019-12-29",
     "2026-12-05"
   ],
+  "modo": "reagregacion_desde_crudo",
+  "reagregado_utc": "2026-12-11T20:24:10.045513+00:00",
   "entradas": [
     {
       "archivo": "data/extracted/cartography/provincias_inec_dpa_2020_validado.geojson",
@@ -23,7 +25,7 @@
     },
     {
       "archivo": "data/processed/calendar/dim_calendario_epidemiologico_2020_2026.csv",
-      "sha256": "e5e1fcd2eb6649d05e67b50eeb1f180e2ccbfb13d44920ed6649bff95b4ccd96"
+      "sha256": "5164db89197a0561bb55a445ec9b59c13094ff2c05ce0091fc2e6312b6732cd2"
     }
   ],
   "salidas": [
@@ -33,11 +35,11 @@
     },
     {
       "archivo": "data/processed/climate/clima_semanal_epidemiologica_provincia_open_meteo_era5.csv",
-      "sha256": "d8a4b1f13c7a8cadb33d98d4d65d2242b8dc161562b96ba95aa6edf6f67caa7d"
+      "sha256": "4bfaa11fd4f35a2f1031d48c321605a1eb32474b10a23340382255a03dc51e97"
     },
     {
       "archivo": "data/extracted/climate/cobertura_open_meteo_era5_provincia_epi.csv",
-      "sha256": "95cf9eb19af8646e548ef7937f392d15d91bc4d322a436b8eab7e62c72ae7402"
+      "sha256": "1e3778f7cebfd2f16d9d17e238609a01424afd4335ffc416fcf346a38b77cda2"
     }
   ],
   "licencia_y_uso": "Consultar condiciones vigentes de Open-Meteo; la documentación expone modalidades de uso no comercial, comercial y autoalojado.",

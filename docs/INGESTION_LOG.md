@@ -64,3 +64,64 @@
 
 - 2025: inspección visual confirma tabla provincial de casos semanales y acumulados; es recuperable por un parser específico.
 - 2026: se publican tasas provinciales, gráficos y totales nacionales, pero no casos semanales provinciales. Se clasifica como limitación de fuente, no error de extracción; no se convierten tasas ni gráficas a casos.
+
+## 2026-12-10 — Dimensión provincial y prueba climática
+
+- Decisión: continuar con las fuentes independientes de las gacetas para no bloquear a la rama de infraestructura.
+- Implementación: `build_provinces.py` crea la dimensión de 24 provincias con DPA, población del Censo INEC 2022, centroide y geometría ADM1 de geoBoundaries. La superficie/densidad se rotulan como cálculo de geometría, no como cifra oficial.
+- Prueba: `fetch_open_meteo.py --start 2020-01-01 --end 2020-01-31 --limit 1` obtuvo tres semanas completas para Azuay con temperatura media y humedad relativa media.
+- Control: se preserva DPA como texto de dos dígitos; las semanas incompletas no se publican. La salida de prueba se ejecuta con `--output` distinto para no reemplazar el dataset canónico.
+- Descarga completa: Open-Meteo retornó 8.664 filas semanales (361 semanas completas × 24 provincias) entre 2020 y la semana cerrada más reciente de 2026. Se verificaron cero claves duplicadas, 24 DPA únicos y compatibilidad completa con los DPA del histórico de dengue.
+- Pendiente: empezar CHIRPS agregado por polígono y reemplazar la superficie calculada por una cifra oficial si el informe exige una cartografía oficial.
+
+## 2026-12-10 — Preparación de lluvia CHIRPS
+
+- Decisión: agregar CHIRPS por polígono provincial en Earth Engine, no por centroide, para obtener el promedio espacial de precipitación acumulada semanal.
+- Implementación: `earthengine/chirps_provincial_weekly.js` exporta 2020-SE02 a 2026-SE49 a Drive usando `UCSB-CHG/CHIRPS/DAILY`; `prepare_chirps.py` valida el CSV y genera rezagos de 1–4 semanas por provincia.
+- Pendiente bloqueante: autenticar una cuenta académica de Earth Engine, subir `provincias.geojson` como Table asset, ejecutar la tarea de exportación y descargar el CSV. No se afirma todavía que el dataset de lluvia esté generado.
+
+## 2026-12-10 — Compatibilidad Shapefile de Earth Engine
+
+- Hallazgo: el formulario actual de Earth Engine no admite GeoJSON como Table asset; solo admite Shapefile para geometrías vectoriales.
+- Implementación: `export_provinces_shapefile.py` genera `data/processed/provincias_earth_engine.zip` con `.shp`, `.shx`, `.dbf` y `.prj` en EPSG:4326. Se verificaron 24 formas y los campos DPA/provincia.
+- Control: el script CHIRPS renombra `codigo_dpa` de Shapefile a `codigo_provincia` en la exportación, preservando la llave de los CSV del proyecto.
+
+## 2026-12-10 — Asset provincial disponible en Earth Engine
+
+- Resultado: el usuario confirmó que el Shapefile provincial fue cargado y quedó listo en `projects/calcium-aria-419017/assets/provincias_earth_engine`.
+- Cambio: ese ID se configuró en `earthengine/chirps_provincial_weekly.js`; queda pendiente ejecutar la exportación de CHIRPS a Drive y procesar el CSV descargado.
+
+## 2026-12-10 — Ajuste de ejecución CHIRPS
+
+- Hallazgo: imprimir la colección semanal completa o una muestra en Console fuerza una evaluación interactiva de miles de reducciones y parece congelar Code Editor.
+- Cambio: se quitaron las impresiones de la colección. El cálculo se debe iniciar exclusivamente como tarea asíncrona de `Export.table.toDrive` desde la pestaña Tasks.
+
+## 2026-12-10 — Corrección de cobertura CHIRPS
+
+- Error observado: la exportación falló con `Image.reduceRegions: Image has no bands` porque el rango solicitaba semanas posteriores a la disponibilidad de CHIRPS v2 final.
+- Cambio: el fin exclusivo se fija en `2026-09-28`, con datos hasta 2026-SE39. No se imputan semanas sin imágenes.
+
+## 2026-12-10 — Corrección de tamaño de exportación CHIRPS
+
+- Hallazgo: la primera exportación completada pesó 182,3 MB porque Earth Engine incluía la geometría provincial completa en cada fila semanal.
+- Cambio: se elimina la geometría con `setGeometry(null)` antes de `Export.table.toDrive`; la geometría se conserva solo en el asset independiente. La primera descarga no debe moverse ni usarse en el pipeline.
+
+## 2026-12-10 — Validación de exportación CHIRPS
+
+- Archivo recibido: `chirps_provincial_semanal_2020_2026_tabla.csv`, 1,7 MB; 8.424 filas, 24 provincias y fechas semanales de 2020-SE02 a 2026-SE39.
+- Hallazgo: las columnas `anio`/`semana` exportadas por Earth Engine generan 24 duplicados al cruzar un cambio de año, aunque las fechas semanales son correctas.
+- Cambio: `prepare_chirps.py` recompone la clave ISO desde `fecha_inicio`, verifica intervalos de siete días, descarta metadatos de exportación y después calcula rezagos por provincia.
+
+## 2026-12-10 — Preparación de piloto Sentinel-1
+
+- Decisión: probar primero enero de 2024 para comprobar cobertura y coste antes de ejecutar el histórico completo.
+- Implementación: `sentinel1_agua_superficial_piloto.js` usa VH de `COPERNICUS/S1_GRD`, excluye agua permanente JRC y produce porcentaje provincial semanal a 100 m, sin exportar geometrías.
+- Limitación: el resultado es proxy de agua superficial potencial, no evidencia directa de agua estancada; se conservarán semanas sin imágenes como ausencia de observación.
+
+## 2026-12-11 — Corrección del calendario epidemiológico (auditoría)
+
+- Hallazgo: la regla "semana ISO del lunes" asignaba 2025-12-28..2026-01-03 a 2026-SE01. El MSP publicó esa semana como 2025-SE53 (gaceta ETV SE 53, corte 03/01/2026) y la 2026-SE01 con corte 10/01/2026; el calendario MMWR de los CDC coincide.
+- Cambio: `build_epidemiological_calendar.py` asigna la semana al año de su miércoles (domingo + 3 días). Anclas verificadas: 2013-SE10, 2020-SE01, 2020-SE53, 2025-SE53, 2026-SE01. Pruebas en `tests/test_epidemiological_calendar.py` (5/5 OK).
+- Resultado: 2025 pasa a 53 semanas y 2026 a 52; cambian 53 etiquetas (todas las semanas desde 2025-12-28). Las fechas no cambian.
+- Reetiquetado: `prepare_chirps_epidemiological.py` (8.568 filas; valores de lluvia y rezagos idénticos por fecha) y `extract_open_meteo_era5_epidemiological.py --from-raw` (opción nueva; reagrega el crudo diario sin consultar la API; 8.664 semanas completas). No se volvió a ejecutar Earth Engine.
+- Comandos: `python -m unittest discover -s tests`; `python ingestion/build_epidemiological_calendar.py`; `python ingestion/prepare_chirps_epidemiological.py`; `python ingestion/extract_open_meteo_era5_epidemiological.py --from-raw data/raw/open_meteo/open_meteo_era5_diario_2020_2026.csv --as-of-date 2026-12-05`.

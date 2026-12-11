@@ -1,9 +1,14 @@
 """Construye y valida el calendario de semanas epidemiológicas del Ecuador.
 
-El MSP define la semana epidemiológica de domingo a sábado. La numeración se
-calcula aplicando la semana ISO al lunes equivalente (fecha + un día), lo que
-conserva la regla internacional de la primera semana epidemiológica y evita
-usar semanas ISO de lunes a domingo como si fueran intervalos epidemiológicos.
+El MSP define la semana epidemiológica de domingo a sábado. Cada semana
+pertenece al año que contiene al menos cuatro de sus siete días, es decir, al
+año de su miércoles (domingo + 3 días). La SE 01 es la semana cuyo miércoles cae
+entre el 1 y el 7 de enero. Es la convención internacional (MMWR/OPS).
+
+Corrección 2026-12-11: la versión anterior numeraba con la semana ISO del lunes
+(domingo + 1 día). Esa regla difiere cuando el 1 de enero cae en jueves (p. ej.,
+2026): asignaba 2025-12-28..2026-01-03 a 2026-SE01, mientras el MSP la publicó
+como 2025-SE53 (gaceta ETV SE 53, corte 03/01/2026).
 """
 
 from __future__ import annotations
@@ -19,15 +24,27 @@ MANIFEST = Path("data/extracted/calendar/manifiesto_calendario_epidemiologico_20
 REPORT = Path("reports/calendar/validacion_calendario_epidemiologico_2020_2026.md")
 MSP_DEFINITION_URL = "https://www.salud.gob.ec/wp-content/uploads/2021/06/INFOGRAFIA-NACIONALCOVID19-COE-NACIONAL-08h00-15062021.pdf"
 MSP_ANCHOR_URL = "https://www.salud.gob.ec/boletin-epidemiologico-no-10-de-la-situacion-de-dengue-en-el-ecuador-2013/"
+MSP_2025_SE53_URL = "https://www.salud.gob.ec/wp-content/uploads/2026/01/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-53.pdf"
+MSP_2026_SE01_URL = "https://www.salud.gob.ec/wp-content/uploads/2026/01/Gaceta_-ETV_-2026-_SE01.pdf"
+CDC_MMWR_URL = "https://ndc.services.cdc.gov/wp-content/uploads/MMWR-Week-Log-2025-2026.pdf"
+
+# Anclas verificadas: fecha de inicio (domingo) -> (año epi, semana epi).
+ANCHORS: dict[date, tuple[int, int]] = {
+    date(2013, 3, 3): (2013, 10),    # boletín dengue MSP 2013
+    date(2019, 12, 29): (2020, 1),   # corte de la gaceta 2020-SE01
+    date(2020, 12, 27): (2020, 53),  # 2020 tiene 53 semanas
+    date(2025, 12, 28): (2025, 53),  # gaceta MSP 2025-SE53, corte 03/01/2026
+    date(2026, 1, 4): (2026, 1),     # gaceta MSP 2026-SE01, corte 10/01/2026
+}
 
 
 def epidemiological_key(sunday: date) -> tuple[int, int]:
     """Retorna año y semana epidemiológicos para una fecha de inicio domingo."""
     if sunday.weekday() != 6:
         raise ValueError("La fecha de inicio epidemiológica debe ser domingo")
-    equivalent_monday = sunday + timedelta(days=1)
-    iso = equivalent_monday.isocalendar()
-    return int(iso.year), int(iso.week)
+    wednesday = sunday + timedelta(days=3)
+    week = (wednesday.timetuple().tm_yday - 1) // 7 + 1
+    return wednesday.year, week
 
 
 def weeks_for_years(start_year: int, end_year: int) -> list[dict[str, object]]:
@@ -75,9 +92,9 @@ def validate(rows: list[dict[str, object]]) -> list[str]:
         if epidemiological_key(start) != key:
             errors.append(f"Numeración inconsistente: {key}")
         previous_end = end
-    # Ancla declarada por el MSP: dengue SE 10 de 2013 = 3–9 de marzo de 2013.
-    if epidemiological_key(date(2013, 3, 3)) != (2013, 10):
-        errors.append("Falló ancla MSP: 2013-03-03 debería ser SE 10 de 2013")
+    for sunday, expected in ANCHORS.items():
+        if epidemiological_key(sunday) != expected:
+            errors.append(f"Falló ancla: {sunday} debería ser {expected}")
     return errors
 
 
@@ -97,10 +114,10 @@ def write_outputs(rows: list[dict[str, object]], errors: list[str], start_year: 
         "descripcion": "Dimensión temporal generada a partir de la definición publicada por el MSP; no es un dataset epidemiológico.",
         "fuente_institucional": "Ministerio de Salud Pública del Ecuador",
         "fuente_definicion_url": MSP_DEFINITION_URL,
-        "ancla_verificacion_url": MSP_ANCHOR_URL,
+        "ancla_verificacion_url": [MSP_ANCHOR_URL, MSP_2025_SE53_URL, MSP_2026_SE01_URL, CDC_MMWR_URL],
         "periodo": {"inicio": start_year, "fin": end_year},
-        "regla": "Domingo a sábado; año y número obtenidos de la semana ISO del lunes equivalente (inicio + 1 día).",
-        "ancla_verificacion": {"fecha_inicio": "2013-03-03", "anio_epi": 2013, "semana_epi": 10},
+        "regla": "Domingo a sábado; la semana pertenece al año de su miércoles (inicio + 3 días); SE01 = semana cuyo miércoles cae entre el 1 y el 7 de enero.",
+        "ancla_verificacion": [{"fecha_inicio": d.isoformat(), "anio_epi": k[0], "semana_epi": k[1]} for d, k in ANCHORS.items()],
         "filas": len(rows), "semanas_por_anio": counts,
         "validacion": "aprobada" if not errors else "rechazada", "errores": errors,
         "generado_utc": datetime.now(UTC).isoformat(),
@@ -111,14 +128,16 @@ def write_outputs(rows: list[dict[str, object]], errors: list[str], start_year: 
 
 ## Regla aplicada
 
-El MSP define una semana epidemiológica de **domingo a sábado**. Para numerarla se usa el año y número ISO del lunes equivalente; esta es una transformación de etiqueta, no una equivalencia de intervalos ISO lunes-domingo.
+El MSP define una semana epidemiológica de **domingo a sábado**. Cada semana pertenece al año que contiene al menos cuatro de sus días (el año de su miércoles); la SE 01 es la semana cuyo miércoles cae entre el 1 y el 7 de enero.
+
+Corrección del 11-dic-2026: la regla anterior (semana ISO del lunes) asignaba 2025-12-28..2026-01-03 a 2026-SE01. El MSP publicó esa semana como **2025-SE53** (corte 03/01/2026) y la 2026-SE01 con corte 10/01/2026.
 
 ## Resultado
 
 - Período: {start_year}–{end_year}.
 - Filas: {len(rows)}.
 - Validación: **{'APROBADA' if not errors else 'RECHAZADA'}**.
-- Ancla verificada: SE 10 de 2013 = 2013-03-03 a 2013-03-09, como publica el boletín de dengue MSP.
+- Anclas verificadas: 2013-SE10 (boletín de dengue MSP), 2020-SE01, 2020-SE53, 2025-SE53 y 2026-SE01 (gacetas ETV del MSP y calendario MMWR de los CDC).
 
 | Año epidemiológico | Semanas |
 | --- | ---: |
@@ -126,12 +145,15 @@ El MSP define una semana epidemiológica de **domingo a sábado**. Para numerarl
 
 ## Alcance
 
-Este calendario es la dimensión temporal canónica para nuevas extracciones. No corrige ni reagrupa los CSV existentes: CHIRPS y Open-Meteo actuales permanecen en semanas ISO hasta una actividad posterior, que deberá recalcularlos desde observaciones diarias.
+Este calendario es la dimensión temporal canónica. CHIRPS y Open-Meteo se etiquetan uniendo sus fechas de inicio (domingo) con este calendario.
 
 ## Fuente
 
 - Definición MSP: {MSP_DEFINITION_URL}
-- Ancla dengue MSP: {MSP_ANCHOR_URL}
+- Ancla dengue MSP 2013: {MSP_ANCHOR_URL}
+- Gaceta MSP 2025-SE53: {MSP_2025_SE53_URL}
+- Gaceta MSP 2026-SE01: {MSP_2026_SE01_URL}
+- Calendario MMWR CDC 2025–2026: {CDC_MMWR_URL}
 
 ## Errores
 
