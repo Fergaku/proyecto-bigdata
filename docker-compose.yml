@@ -4,7 +4,7 @@ name: alerta-brotes
 
 x-hadoop: &hadoop
   image: ${HADOOP_IMAGE}
-  env_file: .config/hadoop/env
+  env_file: ./config/hadoop.env
   networks: [bigdata]
 
 x-spark: &spark
@@ -74,9 +74,8 @@ services:
         hdfs dfs -ls /
         echo "[OK] HDFS listo"
 
-
 # aqui usando kraft no zookeeper
-kafka:
+  kafka:
     image: ${KAFKA_IMAGE}
     container_name: kafka
     hostname: kafka
@@ -103,33 +102,37 @@ kafka:
       retries: 10
       start_period: 20s
 
-    kafka-init:
-      image: ${KAFKA_IMAGE}
-      container_name: kafka-init
-      networks: [bigdata]
-      restart: "no"
-      depends_on:
-        kafka:
-          condition: service_healthy
-      entrypoint: ["/bin/bash", "-c"]
-      command:
-        - |
-          for t in casos-reportados clima alertas-riesgo; do
-            /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 \
-              --create --if-not-exists --topic $$t --partitions 3 --replication-factor 1
-          done
-          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list
-          echo "[OK] Topicos creados"
+  kafka-init:
+    image: ${KAFKA_IMAGE}
+    container_name: kafka-init
+    networks: [bigdata]
+    restart: "no"
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        for t in casos-reportados clima alertas-riesgo; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 \
+            --create --if-not-exists --topic $$t --partitions 3 --replication-factor 1
+        done
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list
+        echo "[OK] Topicos creados"
 
-    kafka-ui:
-      image: ${KAFKA_UI_IMAGE}
-      container_name: kafka-ui
-      networks: [bigdata]
-      ports:
-        - "8085:8080"
-      environment:
-        KAFKA_CLUSTERS_0_NAME: local
-        KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
-      depends_on:
-        kafka:
-          condition: service_healthy
+  kafka-ui:
+    image: ${KAFKA_UI_IMAGE}
+    container_name: kafka-ui
+    networks: [bigdata]
+    ports:
+      - "8085:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+networks:
+  bigdata:
+    driver: bridge
