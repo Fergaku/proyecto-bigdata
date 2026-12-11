@@ -1,0 +1,15 @@
+{
+  "institucion": "INEC",
+  "producto": "DPA_2020",
+  "archivo_carga": "data/extracted/cartography/provincias_inec_dpa_2020_validado.geojson",
+  "sha256": "4ad16af85587e3b0419de3f118aa9293dcd812aa4f263621170e5c8ed5de6496",
+  "crs": "EPSG:4326",
+  "provincias": 24,
+  "campos_requeridos": [
+    "codigo_provincia",
+    "provincia"
+  ],
+  "accion_manual": "Subir este GeoJSON como Table asset nuevo en Earth Engine; no sustituir el asset geoBoundaries existente.",
+  "identificador_asset": "PENDIENTE_DE_COMPLETAR_TRAS_LA_CARGA_MANUAL",
+  "generado_utc": "2026-12-11T14:10:49.146153+00:00"
+}
