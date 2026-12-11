@@ -1,0 +1,118 @@
+{
+  "fuente": "MSP Ecuador, gacetas de enfermedades zoonóticas (https://www.salud.gob.ec/enfermedades-zoonoticas/)",
+  "ejecutado_utc": "2026-12-11T21:09:39.373363+00:00",
+  "pdfs_leidos": 322,
+  "pdfs_aceptados": 292,
+  "pdfs_error": 23,
+  "semanas_por_anio": {
+    "2020": 43,
+    "2021": 42,
+    "2022": 31,
+    "2023": 42,
+    "2024": 40,
+    "2025": 46,
+    "2026": 48
+  },
+  "semanas_faltantes": {
+    "2020": [
+      1,
+      2,
+      3,
+      5,
+      18,
+      20,
+      25,
+      26,
+      27,
+      28
+    ],
+    "2021": [
+      2,
+      8,
+      12,
+      13,
+      15,
+      16,
+      17,
+      19,
+      31,
+      35
+    ],
+    "2022": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      14,
+      15,
+      20,
+      22,
+      26,
+      29,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      45
+    ],
+    "2023": [
+      1,
+      2,
+      3,
+      4,
+      9,
+      13,
+      28,
+      29,
+      30,
+      38
+    ],
+    "2024": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      18,
+      19
+    ],
+    "2025": [
+      23,
+      24,
+      26,
+      41,
+      47,
+      48
+    ],
+    "2026": []
+  },
+  "metodos": {
+    "diferencia_acumulados": 6005,
+    "diferencia_multisemana": 757,
+    "acumulado_SE1": 96,
+    "sin_gaceta_previa": 72,
+    "gaceta_anomala_excluida": 48,
+    "diferencia_negativa": 30
+  },
+  "reglas": [
+    "Semana leída del encabezado de la tabla del PDF.",
+    "Tabla aceptada solo si la suma provincial coincide con el Total publicado.",
+    "casos = acumulado(n) - acumulado(gaceta previa): casos notificados en la semana de reporte (igual criterio que dengue).",
+    "casos_semana_publicada = columna 'SE n' (primer reporte; el MSP la revisa al alza en semanas siguientes).",
+    "Gacetas cuyo Total baja y luego se recupera se excluyen como base (gaceta_anomala_excluida).",
+    "Provincia ausente de una tabla validada = 0 (observacion=ausente_tabla_validada).",
+    "Si falta la gaceta anterior, la diferencia cubre varias semanas (diferencia_multisemana) y no se reparte.",
+    "era_definicion distingue 'confirmados' de 'A270-A279' (no comparables sin ajuste)."
+  ]
+}

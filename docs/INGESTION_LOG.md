@@ -125,3 +125,13 @@
 - Resultado: 2025 pasa a 53 semanas y 2026 a 52; cambian 53 etiquetas (todas las semanas desde 2025-12-28). Las fechas no cambian.
 - Reetiquetado: `prepare_chirps_epidemiological.py` (8.568 filas; valores de lluvia y rezagos idénticos por fecha) y `extract_open_meteo_era5_epidemiological.py --from-raw` (opción nueva; reagrega el crudo diario sin consultar la API; 8.664 semanas completas). No se volvió a ejecutar Earth Engine.
 - Comandos: `python -m unittest discover -s tests`; `python ingestion/build_epidemiological_calendar.py`; `python ingestion/prepare_chirps_epidemiological.py`; `python ingestion/extract_open_meteo_era5_epidemiological.py --from-raw data/raw/open_meteo/open_meteo_era5_diario_2020_2026.csv --as-of-date 2026-12-05`.
+
+## 2026-12-11 — Leptospirosis: descarga y extracción de gacetas zoonóticas del MSP
+
+- **Fuente:** páginas anuales de gacetas zoonóticas del MSP (2020-2023 `enfermedades-zoonoticas-{año}`, 2024-2026 `gacetas-enfermedades-zoonoticas-{año}`).
+- **Scripts:** `ingestion/download_leptospirosis.py` (322 PDF en `data/raw/leptospirosis/{año}/`, nombre original) y `ingestion/extract_leptospirosis.py`.
+- **Salidas:** `data/extracted/leptospirosis_historico.csv`, `cobertura_leptospirosis.csv`, `errores_leptospirosis.csv`, `manifiesto_leptospirosis.json`, `reporte_descargas_leptospirosis.csv`; reporte `reports/leptospirosis/validacion_leptospirosis.md`.
+- **Resultado:** 292/322 PDF aceptados (la suma provincial cuadra con el Total publicado); 23 rechazados (sin tabla de leptospirosis, tabla cortada o de otro año) y 7 duplicados de semana.
+- **Decisiones:** semana leída del PDF y no del nombre del archivo; provincia ausente de una tabla validada = 0; `casos` = diferencia de acumulados (casos notificados en la semana de reporte); la columna 'SE n' publicada se conserva como `casos_semana_publicada` porque el MSP la revisa al alza; gacetas con Total anómalo se excluyen como base.
+- **Limitaciones:** ruptura de definición (confirmados 2020-2022 frente a A270-A279 con probables desde 2023); semanas faltantes (sobre todo 2022 y 2024); conteos semanales bajos.
+- **Pruebas:** `tests/test_download_leptospirosis.py` (2) y `tests/test_extract_leptospirosis.py` (9), OK.
