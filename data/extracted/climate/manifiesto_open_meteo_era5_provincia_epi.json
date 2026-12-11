@@ -1,0 +1,46 @@
+{
+  "fuente": "Open-Meteo Historical Weather API",
+  "url_documentacion": "https://open-meteo.com/en/docs/historical-weather-api",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "modelo": "era5",
+  "variables_diarias": "temperature_2m_mean,relative_humidity_2m_mean",
+  "zona_horaria": "America/Guayaquil",
+  "metodo_espacial": "punto representativo de geometría INEC; consulta puntual, no promedio provincial",
+  "fecha_consulta_utc": "2026-12-11T05:01:08.869531+00:00",
+  "fecha_corte": "2026-12-05",
+  "periodo_solicitado": [
+    2020,
+    2026
+  ],
+  "periodo_consultado": [
+    "2019-12-29",
+    "2026-12-05"
+  ],
+  "entradas": [
+    {
+      "archivo": "data/extracted/cartography/provincias_inec_dpa_2020_validado.geojson",
+      "sha256": "4ad16af85587e3b0419de3f118aa9293dcd812aa4f263621170e5c8ed5de6496"
+    },
+    {
+      "archivo": "data/processed/calendar/dim_calendario_epidemiologico_2020_2026.csv",
+      "sha256": "e5e1fcd2eb6649d05e67b50eeb1f180e2ccbfb13d44920ed6649bff95b4ccd96"
+    }
+  ],
+  "salidas": [
+    {
+      "archivo": "data/raw/open_meteo/open_meteo_era5_diario_2020_2026.csv",
+      "sha256": "7988be57a01eeb9acc4e94d053980c13d93811bce087b70767d2bf5b18537245"
+    },
+    {
+      "archivo": "data/processed/climate/clima_semanal_epidemiologica_provincia_open_meteo_era5.csv",
+      "sha256": "d8a4b1f13c7a8cadb33d98d4d65d2242b8dc161562b96ba95aa6edf6f67caa7d"
+    },
+    {
+      "archivo": "data/extracted/climate/cobertura_open_meteo_era5_provincia_epi.csv",
+      "sha256": "95cf9eb19af8646e548ef7937f392d15d91bc4d322a436b8eab7e62c72ae7402"
+    }
+  ],
+  "licencia_y_uso": "Consultar condiciones vigentes de Open-Meteo; la documentación expone modalidades de uso no comercial, comercial y autoalojado.",
+  "validacion": "aprobada",
+  "errores": []
+}
