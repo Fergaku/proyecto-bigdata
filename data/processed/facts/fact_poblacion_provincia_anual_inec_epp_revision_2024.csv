@@ -1,0 +1,169 @@
+codigo_provincia,provincia,anio,poblacion,fecha_referencia,tipo_dato,fuente,hoja_origen,fila_origen_excel
+01,Azuay,2020,825590,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,117
+02,Bolívar,2020,207926,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,219
+03,Cañar,2020,238020,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,321
+04,Carchi,2020,183603,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,423
+05,Cotopaxi,2020,471628,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,525
+06,Chimborazo,2020,498371,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,627
+07,El Oro,2020,734775,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,729
+08,Esmeraldas,2020,590909,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,831
+09,Guayas,2020,4568499,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,933
+10,Imbabura,2020,478631,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1035
+11,Loja,2020,497465,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1137
+12,Los Ríos,2020,945760,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1239
+13,Manabí,2020,1650334,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1341
+14,Morona Santiago,2020,192900,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1443
+15,Napo,2020,131206,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1545
+16,Pastaza,2020,110462,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1647
+17,Pichincha,2020,3204953,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1749
+18,Tungurahua,2020,569872,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1851
+19,Zamora Chinchipe,2020,112755,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1953
+20,Galápagos,2020,28842,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2055
+21,Sucumbíos,2020,207715,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2157
+22,Orellana,2020,179067,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2259
+23,Santo Domingo de los Tsáchilas,2020,504662,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2361
+24,Santa Elena,2020,392510,2020-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2463
+01,Azuay,2021,825773,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,117
+02,Bolívar,2021,206608,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,219
+03,Cañar,2021,237790,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,321
+04,Carchi,2021,182445,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,423
+05,Cotopaxi,2021,475870,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,525
+06,Chimborazo,2021,495781,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,627
+07,El Oro,2021,738399,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,729
+08,Esmeraldas,2021,593324,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,831
+09,Guayas,2021,4601037,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,933
+10,Imbabura,2021,482224,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1035
+11,Loja,2021,496526,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1137
+12,Los Ríos,2021,948792,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1239
+13,Manabí,2021,1659426,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1341
+14,Morona Santiago,2021,196157,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1443
+15,Napo,2021,132987,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1545
+16,Pastaza,2021,112771,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1647
+17,Pichincha,2021,3217582,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1749
+18,Tungurahua,2021,571693,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1851
+19,Zamora Chinchipe,2021,113912,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1953
+20,Galápagos,2021,29148,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2055
+21,Sucumbíos,2021,207728,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2157
+22,Orellana,2021,182673,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2259
+23,Santo Domingo de los Tsáchilas,2021,509041,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2361
+24,Santa Elena,2021,396709,2021-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2463
+01,Azuay,2022,826246,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,117
+02,Bolívar,2022,205544,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,219
+03,Cañar,2022,237584,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,321
+04,Carchi,2022,180776,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,423
+05,Cotopaxi,2022,480270,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,525
+06,Chimborazo,2022,493084,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,627
+07,El Oro,2022,741473,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,729
+08,Esmeraldas,2022,595674,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,831
+09,Guayas,2022,4643432,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,933
+10,Imbabura,2022,485913,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1035
+11,Loja,2022,496194,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1137
+12,Los Ríos,2022,953060,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1239
+13,Manabí,2022,1670700,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1341
+14,Morona Santiago,2022,199453,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1443
+15,Napo,2022,134768,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1545
+16,Pastaza,2022,114969,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1647
+17,Pichincha,2022,3231547,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1749
+18,Tungurahua,2022,573786,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1851
+19,Zamora Chinchipe,2022,115101,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1953
+20,Galápagos,2022,29463,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2055
+21,Sucumbíos,2022,207221,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2157
+22,Orellana,2022,186166,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2259
+23,Santo Domingo de los Tsáchilas,2022,513692,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2361
+24,Santa Elena,2022,399185,2022-06-30,estimación,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2463
+01,Azuay,2023,828172,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,117
+02,Bolívar,2023,204819,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,219
+03,Cañar,2023,237527,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,321
+04,Carchi,2023,179142,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,423
+05,Cotopaxi,2023,484792,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,525
+06,Chimborazo,2023,490774,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,627
+07,El Oro,2023,744811,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,729
+08,Esmeraldas,2023,598430,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,831
+09,Guayas,2023,4690613,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,933
+10,Imbabura,2023,489961,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1035
+11,Loja,2023,496685,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1137
+12,Los Ríos,2023,959805,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1239
+13,Manabí,2023,1684317,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1341
+14,Morona Santiago,2023,202851,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1443
+15,Napo,2023,136622,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1545
+16,Pastaza,2023,117062,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1647
+17,Pichincha,2023,3250537,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1749
+18,Tungurahua,2023,576407,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1851
+19,Zamora Chinchipe,2023,116363,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1953
+20,Galápagos,2023,29808,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2055
+21,Sucumbíos,2023,206360,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2157
+22,Orellana,2023,189568,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2259
+23,Santo Domingo de los Tsáchilas,2023,518576,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2361
+24,Santa Elena,2023,400829,2023-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2463
+01,Azuay,2024,831220,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,117
+02,Bolívar,2024,204410,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,219
+03,Cañar,2024,237470,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,321
+04,Carchi,2024,177813,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,423
+05,Cotopaxi,2024,489147,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,525
+06,Chimborazo,2024,488857,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,627
+07,El Oro,2024,748627,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,729
+08,Esmeraldas,2024,601626,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,831
+09,Guayas,2024,4739771,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,933
+10,Imbabura,2024,494035,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1035
+11,Loja,2024,497438,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1137
+12,Los Ríos,2024,968660,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1239
+13,Manabí,2024,1699434,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1341
+14,Morona Santiago,2024,206327,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1443
+15,Napo,2024,138541,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1545
+16,Pastaza,2024,119032,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1647
+17,Pichincha,2024,3272265,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1749
+18,Tungurahua,2024,579082,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1851
+19,Zamora Chinchipe,2024,117650,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1953
+20,Galápagos,2024,30082,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2055
+21,Sucumbíos,2024,205253,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2157
+22,Orellana,2024,192831,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2259
+23,Santo Domingo de los Tsáchilas,2024,523524,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2361
+24,Santa Elena,2024,403478,2024-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2463
+01,Azuay,2025,834958,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,117
+02,Bolívar,2025,204351,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,219
+03,Cañar,2025,237460,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,321
+04,Carchi,2025,177020,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,423
+05,Cotopaxi,2025,493382,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,525
+06,Chimborazo,2025,487355,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,627
+07,El Oro,2025,753036,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,729
+08,Esmeraldas,2025,605377,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,831
+09,Guayas,2025,4788157,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,933
+10,Imbabura,2025,498140,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1035
+11,Loja,2025,498457,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1137
+12,Los Ríos,2025,978487,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1239
+13,Manabí,2025,1715057,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1341
+14,Morona Santiago,2025,209875,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1443
+15,Napo,2025,140498,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1545
+16,Pastaza,2025,120932,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1647
+17,Pichincha,2025,3294478,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1749
+18,Tungurahua,2025,581842,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1851
+19,Zamora Chinchipe,2025,118936,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1953
+20,Galápagos,2025,30265,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2055
+21,Sucumbíos,2025,204121,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2157
+22,Orellana,2025,196020,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2259
+23,Santo Domingo de los Tsáchilas,2025,528509,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2361
+24,Santa Elena,2025,406947,2025-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2463
+01,Azuay,2026,839268,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,117
+02,Bolívar,2026,204620,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,219
+03,Cañar,2026,237517,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,321
+04,Carchi,2026,176748,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,423
+05,Cotopaxi,2026,497544,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,525
+06,Chimborazo,2026,486213,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,627
+07,El Oro,2026,757938,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,729
+08,Esmeraldas,2026,609590,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,831
+09,Guayas,2026,4835479,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,933
+10,Imbabura,2026,502275,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1035
+11,Loja,2026,499729,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1137
+12,Los Ríos,2026,988852,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1239
+13,Manabí,2026,1731039,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1341
+14,Morona Santiago,2026,213457,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1443
+15,Napo,2026,142465,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1545
+16,Pastaza,2026,122784,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1647
+17,Pichincha,2026,3316636,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1749
+18,Tungurahua,2026,584638,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1851
+19,Zamora Chinchipe,2026,120221,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,1953
+20,Galápagos,2026,30448,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2055
+21,Sucumbíos,2026,203164,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2157
+22,Orellana,2026,199171,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2259
+23,Santo Domingo de los Tsáchilas,2026,533522,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2361
+24,Santa Elena,2026,410498,2026-06-30,proyección,"INEC, Estimaciones y Proyecciones de Población, Revisión 2024",2.1,2463

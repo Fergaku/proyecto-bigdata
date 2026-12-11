@@ -1,0 +1,33 @@
+{
+  "producto": "Dimensión provincial canónica para el proyecto",
+  "grano_dimension": "una fila por provincia",
+  "grano_poblacion": "una fila por provincia y año",
+  "clave_unica": "codigo_provincia (DPA, texto de dos dígitos)",
+  "entradas": [
+    {
+      "archivo": "data/processed/cartography/dim_provincias_inec_dpa_2020.csv",
+      "sha256": "d37ec5616f4134ecd3cbe92e2457ceaa35e1de355a96d57465f6bbb02fbb74e9"
+    },
+    {
+      "archivo": "data/extracted/cartography/provincias_inec_dpa_2020_validado.geojson",
+      "sha256": "4ad16af85587e3b0419de3f118aa9293dcd812aa4f263621170e5c8ed5de6496"
+    },
+    {
+      "archivo": "data/extracted/population/poblacion_provincial_inec_epp_revision_2024_2020_2026.csv",
+      "sha256": "063250c470a3eeb7965a1c387311e8cacc66864fc75548bd37f2c16e929875ba"
+    }
+  ],
+  "salidas": [
+    "data/processed/dimensions/dim_provincia_inec_dpa_2020.csv",
+    "data/processed/facts/fact_poblacion_provincia_anual_inec_epp_revision_2024.csv",
+    "reports/dimensions/validacion_dim_provincial_inec_2020.md"
+  ],
+  "reglas": [
+    "No se copian geometrías al CSV; se conserva referencia al GeoJSON INEC validado.",
+    "No se sustituye población faltante por cero.",
+    "La superficie geodésica calculada no se declara como cifra oficial."
+  ],
+  "validacion": "aprobada",
+  "errores": [],
+  "fecha_generacion_utc": "2026-12-11T04:43:52.102029+00:00"
+}
