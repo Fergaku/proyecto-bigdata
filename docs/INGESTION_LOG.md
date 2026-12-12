@@ -154,3 +154,33 @@
 - **Reglas anti-fuga:** variables solo con semanas ≤ t (rezagos 1–4); umbral calculado sin años de prueba; partición temporal (entrenamiento = ventana objetivo dentro de 2020–2024; prueba = t en 2025–2026; 96 filas de frontera descartadas). Faltantes no se rellenan con cero; las diferencias multisemana no se reparten.
 - **Validación:** El Oro 2024-SE9: objetivo = (275 + 295 + 318) / 748.627 × 100.000 = 118,62, igual que la tabla; El Oro 2024-SE10 sin objetivo porque falta la gaceta SE14; ventanas que cruzan de 2025 a 2026 correctas.
 - **Observaciones:** filas con objetivo de dengue: 4.594 de entrenamiento y 1.896 de prueba. La proporción de alertas es 35 % en entrenamiento y 59 % en prueba (2025–2026 epidémico). En la sierra el percentil 75 es casi 0 (Carchi 0,0), por lo que cualquier caso sería alerta: pendiente decidir un mínimo absoluto.
+
+## 2026-12-12 — Entrenamiento con Spark MLlib (primera versión)
+
+- **Script:** `spark/entrenar_modelos.py` (Pipeline MLlib: StringIndexer + OneHotEncoder de provincia, Imputer de mediana ajustado solo con filas de ajuste, VectorAssembler; RandomForest y GBT para regresión y clasificación). La imagen de Spark se construye con `spark/Dockerfile` (oficial + numpy, que pyspark.ml requiere).
+- **Validación temporal:** hiperparámetros (profundidad) elegidos ajustando con 2020–2023 y evaluando en 2024; modelo final ajustado con 2020–2024 y evaluado una vez en 2025–2026. Comparación con línea base de persistencia.
+- **Prueba local (Spark 4.0.1, local[*], 3 min):** métricas en `reports/modelos/metricas_prueba_local_2026-12-12.json`.
+  - Regresión dengue (prueba): MAE RF 11,0 y GBT 11,1 frente a 9,95 de la persistencia; Spearman semanal entre provincias ≈ 0,90 en los tres; top-5 correcto RF 0,795, GBT 0,788 y persistencia 0,785. Los modelos no superan a la persistencia en error.
+  - Alerta dengue (prueba): AUC-ROC GBT 0,861 y RF 0,836 frente a 0,843; F1 con umbral 0,5 por debajo de la línea base (recall bajo).
+  - Leptospirosis (prueba): AUC-ROC RF 0,840 y GBT 0,827 frente a 0,740 de la persistencia.
+- **Pendiente:** umbral de decisión elegido en validación (no 0,5), objetivo sin log1p o relativo a la persistencia, y umbral mínimo de alerta en la sierra.
+
+## 2026-12-12 — Mejoras de los modelos (v2)
+
+- **Umbral de decisión:** se elige el que maximiza F1 en la validación 2024 (resultó 0,20 en los cuatro clasificadores) y se aplica sin cambios a 2025–2026.
+- **Regresión "cambio":** el modelo predice log(1 + tasa futura) − log(1 + persistencia); se compara con la formulación directa en 2024 y se elige la de menor MAE (ganó "cambio" en RF y GBT).
+- **Resultados de prueba 2025–2026** (`reports/modelos/metricas_prueba_local_v2_2026-12-12.json`):
+  - Regresión dengue: MAE RF 9,98 frente a 9,95 de la persistencia (empate; antes 11,0); top-5 correcto 0,802 frente a 0,785. En la validación 2024: MAE 12,7 frente a 14,1.
+  - Alerta dengue: F1 GBT 0,809 (antes 0,757) frente a 0,858 de la persistencia; recall 0,93.
+  - Leptospirosis: F1 RF 0,793 frente a 0,766 de la persistencia; AUC 0,84 frente a 0,74.
+- **Casos por zona:** las gacetas de dengue y leptospirosis publican casos solo por provincia; el detalle por cantón y parroquia existe solo para las muertes por dengue (2026).
+
+## 2026-12-12 — Spark batch histórico, densidad poblacional y umbral orientado a recall
+
+- **Rúbrica:** "Spark debe hacer batch histórico" y "procesados en Parquet, particionados por año y semana". La tabla integrada pasa a hacerla Spark.
+- **Script:** `spark/batch_integracion.py`. Lee `/raw` (calendario, provincias, población, dengue, leptospirosis, CHIRPS, Open-Meteo, Sentinel-1) y escribe `/processed/provincia_semana` en Parquet particionado por `anio_epi`/`semana_epi`. Usa ventanas de Spark para los rezagos y una autounión para el objetivo t+2..t+4. `scripts/cargar_hdfs.sh` sube ahora todas esas fuentes.
+- **Validación frente a pandas:** 8.784 filas en los dos; todas las columnas coinciden salvo 1 celda (`objetivo_dengue_alerta` de Pichincha 2021-SE9, cuyo objetivo es exactamente igual al umbral: con ">" estricto, Spark da 0; pandas daba 1 por redondeo de punto flotante).
+- **Densidad poblacional** (variable mínima del enunciado): `densidad_hab_km2` = población INEC / superficie geodésica calculada (no es la superficie oficial publicada por el INEC). Se agregó a los tres modelos.
+- **Umbral orientado a recall:** se maximiza F2 en la validación 2024 (pesa el recall el doble).
+- **Datos:** `data/processed/satellite/sentinel1_agua_semanal_provincia.csv` consolida las 354 semanas de Sentinel-1 v2 (8.496 filas).
+- **Resultados de prueba** (`reports/modelos/metricas_prueba_local_v3_2026-12-12.json`): regresión RF MAE 10,02 frente a 9,95, top-5 0,807 frente a 0,785. Leptospirosis RF: recall 0,96, F2 0,874 frente a 0,762 de la persistencia. Alerta dengue: con F2 el umbral baja a 0,05–0,10, recall 1,0 y precisión 0,59 (igual a la prevalencia): en la práctica alerta casi siempre, porque el 59–72 % de las semanas supera el p75 de 2020–2023. Hay que revisar la definición de alerta.

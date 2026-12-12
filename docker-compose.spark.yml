@@ -3,7 +3,10 @@
 # para poder copiar los CSV del repo a HDFS.
 #
 # Uso (desde la raiz del repo):
-#   docker compose -f docker-compose.yml -f docker-compose.spark.yml up -d
+#   docker compose -f docker-compose.yml -f docker-compose.spark.yml up -d --build
+#
+# La imagen se construye desde spark/Dockerfile: es la imagen oficial de Spark + numpy,
+# que pyspark.ml (MLlib) necesita y la imagen oficial no trae.
 #
 # Los nombres y puertos siguen README-infra.md (spark-master :8080, workers :8081/:8082).
 
@@ -13,7 +16,11 @@ services:
       - ./data:/datos:ro
 
   spark-master:
-    image: ${SPARK_IMAGE}
+    image: proyecto-bigdata/spark-mllib:4.0.2
+    build:
+      context: ./spark
+      args:
+        SPARK_IMAGE: ${SPARK_IMAGE}
     container_name: spark-master
     hostname: spark-master
     networks: [bigdata]
@@ -27,7 +34,11 @@ services:
       - ./spark:/opt/app
 
   spark-worker1: &worker
-    image: ${SPARK_IMAGE}
+    image: proyecto-bigdata/spark-mllib:4.0.2
+    build:
+      context: ./spark
+      args:
+        SPARK_IMAGE: ${SPARK_IMAGE}
     container_name: spark-worker1
     hostname: spark-worker1
     networks: [bigdata]
