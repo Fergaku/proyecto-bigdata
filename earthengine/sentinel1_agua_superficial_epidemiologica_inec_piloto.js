@@ -14,8 +14,16 @@ var SCALE_METERS = 500;
 var ORBIT_PASS = 'DESCENDING';
 var VH_WATER_THRESHOLD_DB = -17; // Experimental; no es clasificación validada.
 
-var provinces = ee.FeatureCollection(PROVINCES_ASSET)
+// Geometrías simplificadas a 100 m: el polígono INEC completo (costa, islas y
+// Galápagos con miles de vértices) es lo que más memoria consume en reduceRegions.
+// 100 m es 5 veces menor que la escala de agregación (500 m), así que el cambio
+// en el área de cada provincia es despreciable para un porcentaje provincial.
+var SIMPLIFY_METERS = 100;
+var provincesFull = ee.FeatureCollection(PROVINCES_ASSET)
   .select(['codigo_dpa', 'provincia'], ['codigo_provincia', 'provincia']);
+var provinces = provincesFull.map(function(feature) {
+  return feature.simplify(SIMPLIFY_METERS);
+});
 
 // `unmask(0)` evita que áreas sin agua histórica en JRC desaparezcan del
 // denominador. JRC v1.4 sólo describe 1984–2021: es una máscara estática.
@@ -25,7 +33,7 @@ var permanentWater = ee.Image('JRC/GSW1_4/GlobalSurfaceWater')
 // Una única configuración homogénea. No mezclar ascendente/descendente ni
 // resoluciones en un mismo indicador semanal.
 var sentinel1 = ee.ImageCollection('COPERNICUS/S1_GRD')
-  .filterBounds(provinces.geometry())
+  .filterBounds(provincesFull.geometry().bounds())
   .filterDate(START, END_EXCLUSIVE)
   .filter(ee.Filter.eq('instrumentMode', 'IW'))
   .filter(ee.Filter.eq('resolution_meters', 10))
@@ -35,8 +43,9 @@ var sentinel1 = ee.ImageCollection('COPERNICUS/S1_GRD')
 
 var start = ee.Date(START);
 var end = ee.Date(END_EXCLUSIVE);
-var weeks = ee.List.sequence(0, end.difference(start, 'week').subtract(1));
-
+// Número de semanas calculado en el cliente: se exporta UNA tarea por semana.
+// Una sola tarea con todas las semanas agotó la memoria (error code 8).
+var N_WEEKS = 5;
 function baseProperties(weekStart, weekEnd, imageCount) {
   return {
     fecha_inicio: weekStart.format('YYYY-MM-dd'),
@@ -59,7 +68,7 @@ function noObservation(province, properties) {
   });
 }
 
-var weeklyCollections = weeks.map(function(offset) {
+function weekStats(offset) {
   var weekStart = start.advance(ee.Number(offset), 'week');
   var weekEnd = weekStart.advance(1, 'week');
   var images = sentinel1.filterDate(weekStart, weekEnd);
@@ -98,38 +107,30 @@ var weeklyCollections = weeks.map(function(offset) {
   })(), provinces.map(function(province) {
     return noObservation(province, properties);
   }));
-});
+}
 
-var weekly = ee.FeatureCollection(weeklyCollections).flatten();
-var withoutGeometry = weekly.map(function(feature) { return feature.setGeometry(null); });
-
-// Ambas exportaciones conservan las semanas sin observación como nulos explícitos.
-var indicator = withoutGeometry.select([
+var COLUMNS = [
   'codigo_provincia', 'provincia', 'fecha_inicio', 'fecha_fin_exclusiva',
   'imagenes_s1', 'pixeles_validos', 'porcentaje_agua_superficial_potencial',
   'estado_observacion', 'umbral_vh_db', 'escala_m', 'configuracion_sar',
   'mascara_agua_permanente', 'fuente', 'definicion'
-]);
-var coverage = withoutGeometry.select([
-  'codigo_provincia', 'provincia', 'fecha_inicio', 'fecha_fin_exclusiva',
-  'imagenes_s1', 'pixeles_validos', 'estado_observacion', 'configuracion_sar',
-  'escala_m', 'fuente'
-]);
+];
 
-Map.centerObject(provinces, 6);
-Map.addLayer(provinces, {color: 'white'}, 'Provincias INEC DPA 2020');
+Map.centerObject(provincesFull, 6);
+Map.addLayer(provincesFull, {color: 'white'}, 'Provincias INEC DPA 2020');
 
-Export.table.toDrive({
-  collection: indicator,
-  description: 'sentinel1_inec_indicador_epi_piloto_2024_se01_se05',
-  folder: 'proyecto-bigdata',
-  fileNamePrefix: 'sentinel1_inec_indicador_epi_piloto_2024_se01_se05',
-  fileFormat: 'CSV'
-});
-Export.table.toDrive({
-  collection: coverage,
-  description: 'sentinel1_inec_cobertura_epi_piloto_2024_se01_se05',
-  folder: 'proyecto-bigdata',
-  fileNamePrefix: 'sentinel1_inec_cobertura_epi_piloto_2024_se01_se05',
-  fileFormat: 'CSV'
-});
+// Un CSV por semana con indicador y cobertura juntos (antes eran dos tareas que
+// repetían todo el cálculo). Las semanas sin escenas quedan como nulos explícitos.
+for (var i = 0; i < N_WEEKS; i++) {
+  var label = 'sentinel1_inec_epi_piloto_2024_se' + (i < 9 ? '0' : '') + (i + 1);
+  var table = ee.FeatureCollection(weekStats(i))
+    .map(function(feature) { return feature.setGeometry(null); })
+    .select(COLUMNS);
+  Export.table.toDrive({
+    collection: table,
+    description: label,
+    folder: 'proyecto-bigdata',
+    fileNamePrefix: label,
+    fileFormat: 'CSV'
+  });
+}
