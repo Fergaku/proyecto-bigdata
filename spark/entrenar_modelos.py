@@ -61,6 +61,11 @@ def leer(spark: SparkSession, ruta: str) -> DataFrame:
         df = spark.read.option("header", True).option("escape", '"').option("inferSchema", True).csv(ruta)
     else:  # salida de batch_integracion.py: Parquet particionado por anio_epi/semana_epi
         df = spark.read.parquet(ruta)
+    return preparar(df)
+
+
+def preparar(df: DataFrame) -> DataFrame:
+    """Variables derivadas comunes al entrenamiento y al streaming (streaming_alertas.py la reutiliza)."""
     df = (df
           .withColumn("codigo_provincia", F.lpad(F.col("codigo_provincia").cast("string"), 2, "0"))
           .withColumn("fecha_inicio", F.to_date("fecha_inicio")))
