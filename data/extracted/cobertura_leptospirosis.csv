@@ -44,10 +44,10 @@ anio,archivo,url,semana_candidata,estado,semana_pdf,era_definicion,tiene_columna
 2020,Leptospira-SE-51.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/01/Leptospira-SE-51.pdf,51.0,aceptado,51.0,confirmados,False,240.0,,17.0,True,semana_del_titulo,
 2020,Leptospira-SE-52.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/01/Leptospira-SE-52.pdf,52.0,aceptado,52.0,confirmados,False,247.0,,17.0,True,semana_del_titulo,
 2020,Leptospira-SE-53.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/01/Leptospira-SE-53.pdf,53.0,aceptado,53.0,confirmados,False,247.0,,17.0,True,semana_del_titulo,
-2020,Leptospira-SE-28.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/Leptospira-SE-28.pdf,28.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2020,Leptospirosis-SE-26.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/Leptospirosis-SE-26.pdf,26.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2020,Leptospirosis-SE-27.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/Leptospirosis-SE-27.pdf,27.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2020,ZOONÓTICAS_02_2020.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/02/ZOONÓTICAS_02_2020.pdf,2.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
+2020,Leptospira-SE-28.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/Leptospira-SE-28.pdf,28.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2020,Leptospirosis-SE-26.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/Leptospirosis-SE-26.pdf,26.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2020,Leptospirosis-SE-27.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/Leptospirosis-SE-27.pdf,27.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2020,ZOONÓTICAS_02_2020.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/02/ZOONÓTICAS_02_2020.pdf,2.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
 2021,Leptospira-SE-1.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/01/Leptospira-SE-1.pdf,1.0,aceptado,1.0,confirmados,False,2.0,,2.0,True,semana_del_titulo,
 2021,Leptospira-SE-03.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/01/Leptospira-SE-03.pdf,3.0,aceptado,3.0,confirmados,False,6.0,,3.0,True,,
 2021,Leptospira-SE-04.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/02/Leptospira-SE-04.pdf,4.0,aceptado,4.0,confirmados,False,6.0,,3.0,True,,
@@ -105,6 +105,7 @@ anio,archivo,url,semana_candidata,estado,semana_pdf,era_definicion,tiene_columna
 2022,ZOONOTICAS-SE_23.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/06/ZOONOTICAS-SE_23.pdf,23.0,aceptado,23.0,confirmados,False,62.0,,16.0,True,,
 2022,Zoonoticas-SE_24.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/06/Zoonoticas-SE_24.pdf,24.0,aceptado,24.0,confirmados,False,62.0,,16.0,True,,
 2022,ZOONOTICAS-SE_25.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/07/ZOONOTICAS-SE_25.pdf,25.0,aceptado,25.0,confirmados,False,64.0,,16.0,True,,
+2022,ZOONOTICAS-SE_26.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/07/ZOONOTICAS-SE_26.pdf,26.0,aceptado,26.0,confirmados,True,65.0,1.0,16.0,True,,
 2022,Zoonoticas-SE_27.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/07/Zoonoticas-SE_27.pdf,27.0,aceptado,27.0,confirmados,False,72.0,,16.0,True,,
 2022,Zoonoticas-SE_28.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/07/Zoonoticas-SE_28.pdf,28.0,aceptado,28.0,confirmados,False,75.0,,16.0,True,,
 2022,Zoonoticas-SE_29.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/08/Zoonoticas-SE_29.pdf,29.0,duplicado,28.0,confirmados,False,75.0,,16.0,False,,Misma semana que Zoonoticas-SE_28.pdf
@@ -123,14 +124,13 @@ anio,archivo,url,semana_candidata,estado,semana_pdf,era_definicion,tiene_columna
 2022,Gacetas-Zoonoticas-SE-50.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/01/Gacetas-Zoonoticas-SE-50.pdf,50.0,aceptado,50.0,confirmados,True,126.0,3.0,17.0,True,,
 2022,GACETA-ZOONOTICA-SE-51.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/01/GACETA-ZOONOTICA-SE-51.pdf,51.0,aceptado,51.0,confirmados,True,134.0,1.0,17.0,True,,
 2022,GACETA-ZOONOTICAS-SE-52.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/01/GACETA-ZOONOTICAS-SE-52.pdf,52.0,aceptado,52.0,confirmados,True,134.0,1.0,17.0,True,,
-2022,Gaceta-Leptospira-20.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/06/Gaceta-Leptospira-20.pdf,,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2022,Gaceta-Leptospira-3.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gaceta-Leptospira-3.pdf,,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2022,Gaceta-Leptospira-4.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gaceta-Leptospira-4.pdf,,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2022,Gaceta-Leptospira-5.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gaceta-Leptospira-5.pdf,,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
+2022,Gaceta-Leptospira-20.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/06/Gaceta-Leptospira-20.pdf,,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2022,Gaceta-Leptospira-3.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gaceta-Leptospira-3.pdf,,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2022,Gaceta-Leptospira-4.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gaceta-Leptospira-4.pdf,,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2022,Gaceta-Leptospira-5.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gaceta-Leptospira-5.pdf,,error,,,,,,,,,No se encontró tabla provincial (lepto)
 2022,Gaceta-Leptospira-SE-1.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gaceta-Leptospira-SE-1.pdf,1.0,error,,,,,,,,,La tabla corresponde a otro año: [2021]
-2022,Gaceta-Leptospira-SE-101.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/03/Gaceta-Leptospira-SE-101.pdf,,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2022,Leptospira-SEM-02.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Leptospira-SEM-02.pdf,2.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2022,ZOONOTICAS-SE_26.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/07/ZOONOTICAS-SE_26.pdf,26.0,error,,,,,,,,,Provincia no reconocida cerca de y=366: []
+2022,Gaceta-Leptospira-SE-101.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/03/Gaceta-Leptospira-SE-101.pdf,,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2022,Leptospira-SEM-02.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Leptospira-SEM-02.pdf,2.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
 2023,Gaceta-de-zoonoticas-SE-5.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-5.pdf,5.0,aceptado,5.0,A270-A279,True,13.0,4.0,3.0,True,,
 2023,Gaceta-de-zoonoticas-SE-6.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-6.pdf,6.0,aceptado,6.0,A270-A279,False,13.0,,3.0,True,,
 2023,Gaceta-de-zoonoticas-SE-7.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-7.pdf,7.0,aceptado,7.0,A270-A279,False,13.0,,3.0,True,,
@@ -174,10 +174,10 @@ anio,archivo,url,semana_candidata,estado,semana_pdf,era_definicion,tiene_columna
 2023,Gaceta-de-zoonoticas-SE-50.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/Gaceta-de-zoonoticas-SE-50.pdf,50.0,aceptado,50.0,A270-A279,True,647.0,1.0,20.0,True,,
 2023,Gaceta-de-zoonoticas-SE-51.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/Gaceta-de-zoonoticas-SE-51.pdf,51.0,aceptado,51.0,A270-A279,True,657.0,7.0,20.0,True,,
 2023,Gaceta-de-zoonoticas-SE-52.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/Gaceta-de-zoonoticas-SE-52.pdf,52.0,aceptado,52.0,A270-A279,True,663.0,2.0,20.0,True,,
-2023,Gaceta-de-zoonoticas-SE-1.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-1.pdf,1.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2023,Gaceta-de-zoonoticas-SE-2.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-2.pdf,2.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2023,Gaceta-de-zoonoticas-SE-3.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-3.pdf,3.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2023,Gaceta-de-zoonoticas-SE-4.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-4.pdf,4.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
+2023,Gaceta-de-zoonoticas-SE-1.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-1.pdf,1.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2023,Gaceta-de-zoonoticas-SE-2.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-2.pdf,2.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2023,Gaceta-de-zoonoticas-SE-3.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-3.pdf,3.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2023,Gaceta-de-zoonoticas-SE-4.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-zoonoticas-SE-4.pdf,4.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
 2024,Zoonoticas-SE-01-2024.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/Zoonoticas-SE-01-2024.pdf,1.0,aceptado,1.0,A270-A279,True,4.0,4.0,2.0,True,,
 2024,Zoonoticas-SE-02-2024.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/Zoonoticas-SE-02-2024.pdf,2.0,aceptado,2.0,A270-A279,True,6.0,2.0,4.0,True,,
 2024,Zoonoticas-SE-03-2024.pdf,https://www.salud.gob.ec/wp-content/uploads/2024/02/Zoonoticas-SE-03-2024.pdf,3.0,aceptado,3.0,A270-A279,True,15.0,9.0,8.0,True,,
@@ -266,11 +266,11 @@ anio,archivo,url,semana_candidata,estado,semana_pdf,era_definicion,tiene_columna
 2025,Eventos_Zoo_DNVE-SE-01-50_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Eventos_Zoo_DNVE-SE-01-50_2025.pdf,50.0,aceptado,50.0,A270-A279,True,1346.0,11.0,21.0,True,,
 2025,Eventos_Zoo_DNVE-SE-01-51_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Eventos_Zoo_DNVE-SE-01-51_2025.pdf,51.0,aceptado,51.0,A270-A279,True,1362.0,15.0,21.0,True,,
 2025,Eventos_Zoo_DNVE-SE-01-52_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Eventos_Zoo_DNVE-SE-01-52_2025.pdf,52.0,aceptado,52.0,A270-A279,True,1369.0,7.0,21.0,True,,
-2025,Eventos-ETAS-SE-47-1.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Eventos-ETAS-SE-47-1.pdf,47.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2025,Eventos-ETAS-SE-48-1.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Eventos-ETAS-SE-48-1.pdf,48.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2025,Eventos_Zoo_DNVE-SE-01-23_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Zoo_DNVE-SE-01-23_2025.pdf,23.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2025,Eventos_Zoo_DNVE-SE-01-24_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Zoo_DNVE-SE-01-24_2025.pdf,24.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
-2025,Eventos_Zoo_DNVE-SE-01-25_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Zoo_DNVE-SE-01-25_2025.pdf,25.0,error,,,,,,,,,No se encontró tabla provincial de leptospirosis
+2025,Eventos-ETAS-SE-47-1.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Eventos-ETAS-SE-47-1.pdf,47.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2025,Eventos-ETAS-SE-48-1.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Eventos-ETAS-SE-48-1.pdf,48.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2025,Eventos_Zoo_DNVE-SE-01-23_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Zoo_DNVE-SE-01-23_2025.pdf,23.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2025,Eventos_Zoo_DNVE-SE-01-24_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Zoo_DNVE-SE-01-24_2025.pdf,24.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
+2025,Eventos_Zoo_DNVE-SE-01-25_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Zoo_DNVE-SE-01-25_2025.pdf,25.0,error,,,,,,,,,No se encontró tabla provincial (lepto)
 2025,Eventos_Zoo_DNVE-SE-01-41_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Eventos_Zoo_DNVE-SE-01-41_2025.pdf,41.0,error,,,,,,,,,Sin acumulado en Total
 2025,Eventos_Zoo_DNVE-SE-01-53_2025.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Eventos_Zoo_DNVE-SE-01-53_2025.pdf,53.0,error,,,,,,,,,Sin acumulado en Total
 2026,Eventos_Zoo_DNVE-SE-01-52_2026.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Eventos_Zoo_DNVE-SE-01-52_2026.pdf,1.0,aceptado,1.0,A270-A279,False,8.0,,5.0,True,,

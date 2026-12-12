@@ -135,3 +135,13 @@
 - **Decisiones:** semana leída del PDF y no del nombre del archivo; provincia ausente de una tabla validada = 0; `casos` = diferencia de acumulados (casos notificados en la semana de reporte); la columna 'SE n' publicada se conserva como `casos_semana_publicada` porque el MSP la revisa al alza; gacetas con Total anómalo se excluyen como base.
 - **Limitaciones:** ruptura de definición (confirmados 2020-2022 frente a A270-A279 con probables desde 2023); semanas faltantes (sobre todo 2022 y 2024); conteos semanales bajos.
 - **Pruebas:** `tests/test_download_leptospirosis.py` (2) y `tests/test_extract_leptospirosis.py` (9), OK.
+
+## 2026-12-12 — Dengue: rescate de gacetas y tablas de tasas por 100 mil
+
+- **Hallazgo:** solo 150/331 gacetas de dengue se leían. Causas: ~100 tablas de casos con formatos no reconocidos y, desde 2025-SE21, tablas que publican solo tasas por 100 mil por clasificación (DCSA, DG, DSSA).
+- **Scripts nuevos:** `ingestion/extract_dengue_v2.py` (casos 2020 a 2025-SE20; reutiliza el lector de leptospirosis) e `ingestion/extract_dengue_tasas.py` (tasas 2025-SE21 a 2026). `extract_leptospirosis.py` se generalizó (patrón de título, etiquetas de mapa, fila "Zona no delimitada", agrupación por columnas) sin cambiar sus resultados (+1 gaceta: 2022 ZOONOTICAS-SE_26).
+- **Salidas:** `data/extracted/dengue_historico_v2.csv`, `cobertura_dengue_v2.csv`, `errores_dengue_v2.csv`, `manifiesto_dengue_v2.json`, `dengue_tasas.csv`, `cobertura_dengue_tasas.csv`. El antiguo `dengue_historico.csv` no se modificó.
+- **Resultado:** casos 237/283 PDF (antes 150), sin diferencias con la versión anterior en las semanas comunes; tasas 74 gacetas (2025: 27, 2026: 47).
+- **Decisión (Pau):** objetivo de dengue = tasa por 100 mil en todos los años (INEC para los años con casos, tasa MSP desde 2025-SE21).
+- **Reglas:** semana de la gaceta = semana del archivo cuando el encabezado tiene errata; gacetas idénticas a la anterior se descartan (2026-SE40 = SE39); diferencias negativas (revisiones del MSP) quedan como faltantes.
+- **Validación:** `reports/dengue/validacion_dengue.md`. Pruebas: `tests/test_extract_dengue_tasas.py` (3) y `tests/test_extract_leptospirosis.py` (9), OK.

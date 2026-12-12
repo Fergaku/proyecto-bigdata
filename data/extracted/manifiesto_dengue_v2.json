@@ -1,0 +1,23 @@
+{
+  "fuente": "MSP Ecuador, gacetas de enfermedades vectoriales",
+  "ejecutado_utc": "2026-12-12T03:58:06.190830+00:00",
+  "pdfs_leidos": 283,
+  "pdfs_aceptados": 237,
+  "pdfs_error": 44,
+  "semanas_por_anio": {
+    "2020": 33,
+    "2021": 42,
+    "2022": 48,
+    "2023": 44,
+    "2024": 51,
+    "2025": 19
+  },
+  "metodos": {
+    "diferencia_acumulados": 5071,
+    "diferencia_multisemana": 396,
+    "acumulado_SE1": 96,
+    "diferencia_negativa": 53,
+    "sin_gaceta_previa": 48,
+    "gaceta_anomala_excluida": 24
+  }
+}

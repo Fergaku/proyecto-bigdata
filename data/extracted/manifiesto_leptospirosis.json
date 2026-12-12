@@ -1,13 +1,13 @@
 {
   "fuente": "MSP Ecuador, gacetas de enfermedades zoonóticas (https://www.salud.gob.ec/enfermedades-zoonoticas/)",
-  "ejecutado_utc": "2026-12-11T21:09:39.373363+00:00",
+  "ejecutado_utc": "2026-12-12T04:26:36.373447+00:00",
   "pdfs_leidos": 322,
-  "pdfs_aceptados": 292,
-  "pdfs_error": 23,
+  "pdfs_aceptados": 293,
+  "pdfs_error": 22,
   "semanas_por_anio": {
     "2020": 43,
     "2021": 42,
-    "2022": 31,
+    "2022": 32,
     "2023": 42,
     "2024": 40,
     "2025": 46,
@@ -49,7 +49,6 @@
       15,
       20,
       22,
-      26,
       29,
       34,
       35,
@@ -98,8 +97,8 @@
     "2026": []
   },
   "metodos": {
-    "diferencia_acumulados": 6005,
-    "diferencia_multisemana": 757,
+    "diferencia_acumulados": 6053,
+    "diferencia_multisemana": 733,
     "acumulado_SE1": 96,
     "sin_gaceta_previa": 72,
     "gaceta_anomala_excluida": 48,

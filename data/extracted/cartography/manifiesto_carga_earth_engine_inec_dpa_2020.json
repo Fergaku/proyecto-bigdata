@@ -4,7 +4,7 @@
   "archivo_origen": "data/extracted/cartography/provincias_inec_dpa_2020_validado.geojson",
   "sha256_origen": "4ad16af85587e3b0419de3f118aa9293dcd812aa4f263621170e5c8ed5de6496",
   "archivo_carga": "data/extracted/cartography/provincias_inec_dpa_2020_earth_engine.zip",
-  "sha256_carga": "a950b148e6113df0295dc98bc1f091aa0649b635159a8f5baf34b31fb044593e",
+  "sha256_carga": "493a4dd962e486437653e2059a98f98fd43448b0ae0e7291ce09f3951fdaff51",
   "crs": "EPSG:4326",
   "provincias": 24,
   "campos_shapefile": [
@@ -13,5 +13,5 @@
   ],
   "accion_manual": "Subir este ZIP Shapefile como Table asset nuevo en Earth Engine; no sustituir el asset geoBoundaries existente.",
   "identificador_asset": "PENDIENTE_DE_COMPLETAR_TRAS_LA_CARGA_MANUAL",
-  "generado_utc": "2026-12-11T14:16:26.544253+00:00"
+  "generado_utc": "2026-12-11T14:17:54.418983+00:00"
 }

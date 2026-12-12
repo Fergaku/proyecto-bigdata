@@ -1,0 +1,101 @@
+anio,archivo,semana_archivo,estado,error,semana_pdf,provincias,tasa_nacional
+2025,2025_SE01.pdf,1,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE02.pdf,2,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE03.pdf,3,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE04.pdf,4,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE05.pdf,5,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE06.pdf,6,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE07.pdf,7,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE08.pdf,8,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE09.pdf,9,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE10.pdf,10,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE11.pdf,11,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE12.pdf,12,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE13.pdf,13,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE14.pdf,14,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE15.pdf,15,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE16.pdf,16,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE17.pdf,17,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE18.pdf,18,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE19.pdf,19,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE20.pdf,20,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE21.pdf,21,aceptado,,21.0,24.0,132.0
+2025,2025_SE22.pdf,22,aceptado,,22.0,24.0,138.1
+2025,2025_SE23.pdf,23,aceptado,,23.0,24.0,144.7
+2025,2025_SE24.pdf,24,aceptado,,24.0,24.0,150.4
+2025,2025_SE26.pdf,26,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE27.pdf,27,aceptado,,27.0,24.0,164.6
+2025,2025_SE28.pdf,28,aceptado,,28.0,24.0,168.1
+2025,2025_SE29.pdf,29,aceptado,,29.0,24.0,172.0
+2025,2025_SE30.pdf,30,aceptado,,30.0,24.0,175.3
+2025,2025_SE31.pdf,31,error,Sin tasa total en Los Ríos,,,
+2025,2025_SE32.pdf,32,error,Sin tasa total en Guayas,,,
+2025,2025_SE33.pdf,33,error,No se encontró tabla provincial de tasas de dengue,,,
+2025,2025_SE34.pdf,34,error,Sin tasa total en Guayas,,,
+2025,2025_SE35.pdf,35,aceptado,,35.0,24.0,186.23
+2025,2025_SE36.pdf,36,aceptado,,36.0,24.0,187.96
+2025,2025_SE37.pdf,37,aceptado,,37.0,24.0,189.95
+2025,2025_SE38.pdf,38,aceptado,,38.0,24.0,191.64
+2025,2025_SE39.pdf,39,aceptado,,39.0,24.0,193.14
+2025,2025_SE40.pdf,40,aceptado,,40.0,24.0,194.23
+2025,2025_SE41.pdf,41,aceptado,,41.0,24.0,195.38
+2025,2025_SE42.pdf,42,aceptado,,42.0,24.0,
+2025,2025_SE43.pdf,43,aceptado,,43.0,24.0,
+2025,2025_SE44.pdf,44,aceptado,,44.0,24.0,
+2025,2025_SE45.pdf,45,aceptado,,45.0,24.0,
+2025,2025_SE46.pdf,46,aceptado,,46.0,24.0,
+2025,2025_SE47.pdf,47,aceptado,,47.0,24.0,
+2025,2025_SE48.pdf,48,aceptado,,48.0,24.0,
+2025,2025_SE49.pdf,49,aceptado,,49.0,24.0,
+2025,2025_SE50.pdf,50,aceptado,,50.0,24.0,
+2025,2025_SE51.pdf,51,aceptado,,51.0,24.0,
+2025,2025_SE52.pdf,52,aceptado,,52.0,24.0,
+2025,2025_SE53.pdf,53,aceptado,,53.0,24.0,
+2026,2026_SE01.pdf,1,aceptado,,1.0,18.0,1.62
+2026,2026_SE02.pdf,2,aceptado,,2.0,21.0,3.32
+2026,2026_SE03.pdf,3,aceptado,,3.0,22.0,5.41
+2026,2026_SE04.pdf,4,aceptado,,4.0,23.0,7.48
+2026,2026_SE05.pdf,5,aceptado,,5.0,24.0,9.78
+2026,2026_SE06.pdf,6,aceptado,,6.0,24.0,12.11
+2026,2026_SE07.pdf,7,aceptado,,6.0,24.0,14.3
+2026,2026_SE08.pdf,8,aceptado,,8.0,24.0,17.79
+2026,2026_SE09.pdf,9,aceptado,,9.0,24.0,21.36
+2026,2026_SE10.pdf,10,aceptado,,10.0,24.0,25.02
+2026,2026_SE11.pdf,11,aceptado,,11.0,24.0,29.06
+2026,2026_SE12.pdf,12,aceptado,,12.0,24.0,33.65
+2026,2026_SE13.pdf,13,aceptado,,13.0,24.0,38.17
+2026,2026_SE14.pdf,14,aceptado,,14.0,24.0,43.63
+2026,2026_SE15.pdf,15,aceptado,,15.0,24.0,49.23
+2026,2026_SE16.pdf,16,aceptado,,16.0,24.0,55.52
+2026,2026_SE17.pdf,17,aceptado,,17.0,24.0,60.95
+2026,2026_SE18.pdf,18,aceptado,,18.0,24.0,66.2
+2026,2026_SE19.pdf,19,aceptado,,19.0,24.0,72.36
+2026,2026_SE20.pdf,20,aceptado,,20.0,24.0,79.23
+2026,2026_SE21.pdf,21,aceptado,,21.0,24.0,84.51
+2026,2026_SE22.pdf,22,aceptado,,22.0,24.0,90.59
+2026,2026_SE23.pdf,23,aceptado,,23.0,24.0,96.73
+2026,2026_SE24.pdf,24,aceptado,,24.0,24.0,103.0
+2026,2026_SE25.pdf,25,aceptado,,25.0,24.0,108.77
+2026,2026_SE26.pdf,26,aceptado,,26.0,24.0,114.99
+2026,2026_SE27.pdf,27,aceptado,,27.0,24.0,121.65
+2026,2026_SE28.pdf,28,aceptado,,27.0,24.0,127.75
+2026,2026_SE29.pdf,29,aceptado,,27.0,24.0,135.42
+2026,2026_SE30.pdf,30,aceptado,,30.0,24.0,142.99
+2026,2026_SE31.pdf,31,aceptado,,31.0,24.0,
+2026,2026_SE32.pdf,32,aceptado,,32.0,24.0,
+2026,2026_SE33.pdf,33,aceptado,,33.0,24.0,
+2026,2026_SE34.pdf,34,aceptado,,34.0,24.0,
+2026,2026_SE35.pdf,35,aceptado,,35.0,24.0,
+2026,2026_SE36.pdf,36,aceptado,,36.0,24.0,
+2026,2026_SE37.pdf,37,aceptado,,37.0,24.0,
+2026,2026_SE38.pdf,38,aceptado,,38.0,24.0,
+2026,2026_SE39.pdf,39,aceptado,,39.0,24.0,
+2026,2026_SE40.pdf,40,aceptado,,39.0,24.0,
+2026,2026_SE41.pdf,41,aceptado,,41.0,24.0,
+2026,2026_SE42.pdf,42,aceptado,,42.0,24.0,
+2026,2026_SE43.pdf,43,aceptado,,43.0,24.0,
+2026,2026_SE44.pdf,44,aceptado,,44.0,24.0,
+2026,2026_SE45.pdf,45,aceptado,,44.0,24.0,
+2026,2026_SE46.pdf,46,aceptado,,46.0,24.0,
+2026,2026_SE47.pdf,47,aceptado,,47.0,24.0,
+2026,2026_SE48.pdf,48,aceptado,,47.0,24.0,

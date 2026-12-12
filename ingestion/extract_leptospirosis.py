@@ -156,18 +156,31 @@ def semana_de_titulo(texto: str) -> int | None:
     return None
 
 
-def localizar_tabla(pdf, anio: int) -> tuple[int, list[dict], int, int, dict[str, float], str]:
+PATRON_TITULO = r"lepto"
+EXCLUIR_SOLO_TITULO_PROVINCIA = False
+TOLERANCIA_FILA = 4.0  # pt; números a menor distancia vertical se agrupan en la misma fila
+PATRON_EXCLUIR = r"edad|sexo|cant[oó]n|establecim"
+
+
+def localizar_tabla(pdf, anio: int, patron: str = PATRON_TITULO, excluir: str = PATRON_EXCLUIR
+                    ) -> tuple[int, list[dict], int, int, dict[str, float], str]:
     for numero, pagina in enumerate(pdf.pages, start=1):
         ls = lineas(pagina)
         for i, linea in enumerate(ls):
             celdas = linea["celdas"]
-            if not re.fullmatch(r"PROV(INCIA)?(DE)?(DOMIC(ILIO)?)?", clave(celdas[0]["texto"])):
+            if not re.fullmatch(r"(INF)?PROV(INCIA)?(DE)?(DOMIC(ILIO)?)?", clave(celdas[0]["texto"])):
                 continue
             # El título (hasta ~60 pt arriba) debe hablar de leptospirosis y no de edad/sexo.
             previas = [l for l in ls[max(0, i - 5):i] if linea["top"] - l["top"] < 60]
             # Solo el texto sobre la tabla (a la derecha suele haber otro título: mapa, establecimientos).
             titulo = " ".join(c["texto"] for l in previas for c in l["celdas"] if c["x0"] < celdas[0]["x0"] + 200)
-            if not re.search(r"lepto", titulo, re.I) or re.search(r"edad|sexo|cant[oó]n|establecim", titulo, re.I):
+            # Con EXCLUIR_SOLO_TITULO_PROVINCIA, la exclusión mira solo las líneas del título que
+            # dicen "por provincia" (en dengue el párrafo previo menciona tasas y letalidad).
+            titulo_excl = titulo
+            if EXCLUIR_SOLO_TITULO_PROVINCIA:
+                titulo_excl = " ".join(c["texto"] for l in previas for c in l["celdas"]
+                                       if c["x0"] < celdas[0]["x0"] + 200 and "PROVINCIA" in clave(c["texto"])) or titulo
+            if not re.search(patron, titulo, re.I) or re.search(excluir, titulo_excl, re.I):
                 continue
             lineas_titulo = [texto_linea(l) for l in previas if "PORPROVINCIA" in clave(texto_linea(l))]
             anios_titulo = {int(a) for t in lineas_titulo for a in re.findall(r"(?:AÑO|ECUADOR)(20\d\d)", re.sub(r"\s", "", t).upper())}
@@ -191,7 +204,7 @@ def localizar_tabla(pdf, anio: int) -> tuple[int, list[dict], int, int, dict[str
             if clasificado:
                 semana, columnas, nota = clasificado
                 return numero, ls, i, semana, columnas | {"_x_nombre": celdas[0]["x0"]}, nota
-    raise ValueError("No se encontró tabla provincial de leptospirosis")
+    raise ValueError(f"No se encontró tabla provincial ({patron})")
 
 
 def era_definicion(pdf, numero_pagina: int) -> str:
@@ -212,13 +225,33 @@ def reparar_texto(texto: str) -> str:
         return texto
 
 
+def quitar_etiqueta_mapa(texto: str) -> str:
+    """Quita nombres completos de provincia al inicio del texto (etiquetas del mapa superpuestas)."""
+    t = clave(reparar_texto(texto))
+    cambiado = True
+    while cambiado:
+        cambiado = False
+        for nombre in sorted((clave(p) for p in PROVINCIAS), key=len, reverse=True):
+            if t.startswith(nombre) and len(t) > len(nombre) + 3:
+                t, cambiado = t[len(nombre):], True
+                break
+    return t
+
+
+ZONA_NO_DELIMITADA = "Zona no delimitada"
+
+
 def provincia_de(nombre: str) -> str | None:
+    # 'Zona no delimitada' es una fila real del MSP (territorio sin provincia asignada):
+    # entra en la suma que se valida contra el Total, pero no en la serie por provincia.
+    if clave(reparar_texto(nombre)).startswith("ZONANODELIM"):
+        return ZONA_NO_DELIMITADA
     return normalizar_provincia(reparar_texto(nombre))
 
 
-def extraer_gaceta(ruta: Path, anio: int) -> dict:
+def extraer_gaceta(ruta: Path, anio: int, patron: str = PATRON_TITULO, excluir: str = PATRON_EXCLUIR) -> dict:
     with pdfplumber.open(ruta) as pdf:
-        numero, ls, inicio, semana, columnas, nota = localizar_tabla(pdf, anio)
+        numero, ls, inicio, semana, columnas, nota = localizar_tabla(pdf, anio, patron, excluir)
         era = era_definicion(pdf, numero)
     x_nombre = columnas.pop("_x_nombre")
     centros = dict(columnas)
@@ -227,30 +260,44 @@ def extraer_gaceta(ruta: Path, anio: int) -> dict:
     #    fragmentos de nombre (izquierda) y números (cerca de una columna).
     fragmentos, numeros, top_total = [], [], None
     for linea in ls[inicio + 1:inicio + 80]:
+        if top_total is not None and linea["top"] > top_total + 5:
+            break
         for c in linea["celdas"]:
             if c["x0"] < x_nombre - 8:
-                continue
+                # Etiqueta del mapa (a la izquierda) pegada al nombre de la fila:
+                # 'GALAPAGOS' + 'ZAMORACHINC'. Se conserva solo si invade la columna de nombres.
+                if c["x1"] < x_nombre + 20:
+                    continue
+                c = dict(c, texto=quitar_etiqueta_mapa(c["texto"]))
             centro = (c["x0"] + c["x1"]) / 2
             if NUMERO.match(c["texto"]):
                 if centros.get("acumulado", 0) is None:  # columna única sin etiqueta
                     centros["acumulado"] = centro
                 if all(v is not None for v in centros.values()) and min(abs(v - centro) for v in centros.values()) <= 22:
                     numeros.append({"top": linea["top"], "centro": centro, "valor": convertir_numero(c["texto"])})
-            elif c["x1"] < min(v for v in centros.values() if v is not None) - 15 if any(v is not None for v in centros.values()) else c["x0"] - x_nombre < 120:
+            elif (c["x1"] < min(v for v in centros.values() if v is not None) - 15 or c["x0"] <= x_nombre + 10) if any(v is not None for v in centros.values()) else c["x0"] - x_nombre < 120:
+                # (un nombre largo que empieza en la columna de nombres puede acercarse a la primera columna numérica)
                 if clave(c["texto"]) in ("TOTAL", "TOTALGENERAL"):
                     top_total = linea["top"]
                     continue
                 if clave(c["texto"]):
                     fragmentos.append({"top": linea["top"], "texto": c["texto"], "usado": False})
-        if top_total is not None:
-            break
+        if top_total is not None and linea["top"] > top_total + 5:
+            break  # los números del Total pueden ir en la línea siguiente (~3 pt más abajo)
     if top_total is None:
         raise ValueError("Tabla sin fila Total")
 
     # 2) Agrupar números en filas (misma altura ± 4 pt).
+    #    Una fila admite un solo número por columna: si la columna ya está ocupada, empieza
+    #    otra fila aunque la distancia sea menor (dengue tiene filas a ~3 pt y la columna
+    #    Total a veces va ~3 pt más arriba que el resto de su fila).
+    def columna_de(n: dict) -> str:
+        return min((t for t, v in centros.items() if v is not None), key=lambda t: abs(centros[t] - n["centro"]))
+
     filas_num: list[list[dict]] = []
-    for n in sorted(numeros, key=lambda n: n["top"]):
-        if filas_num and n["top"] - filas_num[-1][-1]["top"] <= 4:
+    for n in sorted(numeros, key=lambda n: (n["top"], n["centro"])):
+        if (filas_num and n["top"] - filas_num[-1][-1]["top"] <= TOLERANCIA_FILA
+                and columna_de(n) not in {columna_de(m) for m in filas_num[-1]}):
             filas_num[-1].append(n)
         else:
             filas_num.append([n])
@@ -264,6 +311,7 @@ def extraer_gaceta(ruta: Path, anio: int) -> dict:
             valores[tipo] = n["valor"]
         return valores
 
+    tops_filas = [sum(n["top"] for n in g) / len(g) for g in filas_num]
     total, filas = None, []
     for grupo in filas_num:
         top = sum(n["top"] for n in grupo) / len(grupo)
@@ -273,7 +321,10 @@ def extraer_gaceta(ruta: Path, anio: int) -> dict:
         if top > top_total:
             continue
         # 3) Nombre: fragmentos libres a <= 14 pt; se prueba el más cercano, luego combinaciones.
-        cerca = sorted((f for f in fragmentos if not f["usado"] and abs(f["top"] - top) <= 14),
+        # Un fragmento a más de 5 pt solo se acepta si esta es la fila numérica más cercana a él;
+        # así un nombre faltante no desplaza en cascada los nombres de las filas siguientes.
+        cerca = sorted((f for f in fragmentos if not f["usado"] and (abs(f["top"] - top) <= 5 or (
+                           abs(f["top"] - top) <= 14 and abs(f["top"] - top) <= min(abs(f["top"] - t) for t in tops_filas) + 0.01))),
                        key=lambda f: abs(f["top"] - top))
         elegido = None
         opciones = [[f] for f in cerca[:1]] + [sorted(cerca[:k], key=lambda f: f["top"]) for k in (2, 3) if len(cerca) >= k]
@@ -339,7 +390,7 @@ def marcar_anomalias(del_anio: list[dict]) -> None:
             del_anio[i]["anomala"] = True
 
 
-def construir_serie(gacetas: list[dict]) -> pd.DataFrame:
+def construir_serie(gacetas: list[dict], enfermedad: str = "leptospirosis") -> pd.DataFrame:
     """Una fila por gaceta aceptada x 24 provincias.
 
     casos                    = acumulado(n) - acumulado(gaceta previa válida): casos
@@ -375,7 +426,7 @@ def construir_serie(gacetas: list[dict]) -> pd.DataFrame:
                     metodo = "sin_gaceta_previa"
                 filas.append({
                     "anio": anio, "semana": g["semana"], "codigo_provincia": codigo, "provincia": provincia,
-                    "enfermedad": "leptospirosis", "casos": casos, "metodo": metodo,
+                    "enfermedad": enfermedad, "casos": casos, "metodo": metodo,
                     "semanas_cubiertas": cubiertas, "acumulado_anual": acumulado,
                     "casos_semana_publicada": publicada,
                     "observacion": "fila_publicada" if v else "ausente_tabla_validada",

@@ -1,0 +1,47 @@
+anio,archivo,url,semana_archivo,estado,semana_pdf,tiene_columna_semanal,total_acumulado,total_semanal,semana_coincide_archivo,nota,error
+2020,2020_SE28.pdf,https://www.salud.gob.ec/wp-content/uploads/2020/07/Vectoriales-SE28.pdf,28,error,,,,,,,No se encontró tabla provincial (dengue)
+2021,2021_SE14.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/04/Vectores-SE-14.pdf,14,error,,,,,,,No se encontró tabla provincial (dengue)
+2021,2021_SE30.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/08/Gaceta-GeneralVectoriales-SE-30.pdf,30,error,,,,,,,No se encontró tabla provincial (dengue)
+2021,2021_SE32.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/08/Gaceta-General-vectoriales-SE-32.pdf,32,error,,,,,,,Provincia no reconocida cerca de y=303: ['MORONAGSAALANPTAGIAOSGO']
+2021,2021_SE33.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/09/GACETA-GENERAL-VECTORIALES-SEM-33.pdf,33,error,,,,,,,Provincia no reconocida cerca de y=303: ['MORONAGSAALANPTAGIAOSGO']
+2021,2021_SE34.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/09/Gaceta-General-de-vectoriales-SE-34.pdf,34,error,,,,,,,Provincia no reconocida cerca de y=303: ['MORONAGSAALANPTAGIAOSGO']
+2021,2021_SE36.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/09/Gaceta-General-Vectoriales-SE-36.pdf,36,error,,,,,,,Provincia no reconocida cerca de y=303: ['MORONAGSAALANPTAGIAOSGO']
+2021,2021_SE37.pdf,https://www.salud.gob.ec/wp-content/uploads/2021/10/Gaceta-General-Vectoriales-SE-37.pdf,37,error,,,,,,,Provincia no reconocida cerca de y=303: ['MORONAGSAALANPTAGIAOSGO']
+2021,2021_SE51.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/01/GACETA-GENERAL-VECTORIALES-SE-51.pdf,51,duplicado,50.0,True,20013.0,194.0,False,,Misma semana que 2021_SE50.pdf
+2022,2022_SE02.pdf,https://www.salud.gob.ec/wp-content/uploads/2022/02/Gacetas-Vectores-SE-02.pdf,2,error,,,,,,,No se encontró tabla provincial (dengue)
+2023,2023_SE06.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/03/Gaceta-Vectores-SE-6.pdf,6,error,,,,,,,No se encontró tabla provincial (dengue)
+2023,2023_SE25.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-25.pdf,25,error,,,,,,,Anterior + semana != total en Total
+2023,2023_SE27.pdf,https://www.salud.gob.ec/wp-content/uploads/2023/11/Gaceta-de-Vectoriales-SE-27.pdf,27,duplicado,26.0,True,11731.0,575.0,False,titulo_SE27,Misma semana que 2023_SE26.pdf
+2025,2025_SE01.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/01/Eventos-Vectores-DNVE-SE-01.pdf,1,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE21.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/05/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-21.pdf,21,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE22.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Eventos_Vectoriales-_SE-22_4_6_26.pdf,22,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE23.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-23.pdf,23,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE24.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/06/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-24.pdf,24,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE26.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-26.pdf,26,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE27.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-27.pdf,27,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE28.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-28.pdf,28,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE29.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-29.pdf,29,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE30.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/07/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-30.pdf,30,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE31.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/08/Eventos-Vectoriales_CT_-DNVE-SE-31.pdf,31,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE32.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/08/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-32.pdf,32,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE33.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/08/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-33-1.pdf,33,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE34.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/08/Eventos-Vectoriales_CT_-DNVE-SE-34.pdf,34,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE35.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/09/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-35.pdf,35,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE36.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/09/Eventos-Vectoriales_CT_-DNVE-SE-36_.pdf,36,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE37.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/09/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-37.pdf,37,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE38.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/09/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-38.pdf,38,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE39.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-39.pdf,39,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE40.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-40-1.pdf,40,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE41.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-41.pdf,41,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE42.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-42.pdf,42,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE43.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/10/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-43.pdf,43,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE44.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/11/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-44-1.pdf,44,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE45.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/11/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-45.pdf,45,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE46.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/11/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-46.pdf,46,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE47.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/11/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-47.pdf,47,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE48.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-48.pdf,48,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE49.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-49.pdf,49,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE50.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-50.pdf,50,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE51.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-51.pdf,51,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE52.pdf,https://www.salud.gob.ec/wp-content/uploads/2025/12/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-52.pdf,52,error,,,,,,,No se encontró tabla provincial (dengue)
+2025,2025_SE53.pdf,https://www.salud.gob.ec/wp-content/uploads/2026/01/Enfermedades-Trasmitidas-por-Vectores-DNVE-SE-53.pdf,53,error,,,,,,,No se encontró tabla provincial (dengue)
