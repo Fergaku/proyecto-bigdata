@@ -21,7 +21,8 @@ Reglas (iguales a la versión pandas):
   - Variables de la fila t: solo semanas <= t (rezagos con ventanas de Spark).
   - Objetivo de la fila t: suma de la tasa de dengue en t+2..t+4, solo si esas tres semanas quedan
     cubiertas exactamente por observaciones cuyo intervalo cae dentro de la ventana.
-  - Alerta: objetivo > percentil 75 de la provincia calculado solo con 2020-2023.
+  - Riesgo bajo/medio/alto con los percentiles 75 y 90 de la provincia en 2020-2023 (mínimo 1 por 100 mil);
+    alerta = nivel alto.
   - Partición: entrenamiento (ventana dentro de 2020-2024), prueba (t en 2025-2026), frontera (descartada).
 
 Ejecutar dentro del clúster:
@@ -151,11 +152,23 @@ def main() -> None:
     t = t.withColumn("objetivo_lepto_hay_casos_t2_t4",
                      F.when(F.col("objetivo_lepto_casos_t2_t4").isNotNull(), (F.col("objetivo_lepto_casos_t2_t4") > 0).cast("int")))
 
+    # Niveles de riesgo de dengue (definidos solo con 2020-2023, sin mirar la prueba):
+    #   bajo  : objetivo <= umbral medio (p75 de la provincia)
+    #   medio : entre p75 y p90
+    #   alto  : objetivo > p90 de la provincia  -> es la "alerta"
+    # Ambos umbrales tienen un mínimo de 1 caso por 100 mil en 3 semanas, para que en la sierra
+    # (p75 ~ 0) un único caso aislado no cuente como riesgo.
+    MINIMO = 1.0
     umbral = (t.filter(F.col("anio_epi") <= 2023).groupBy("codigo_provincia")
-               .agg(F.expr("percentile(objetivo_dengue_tasa_t2_t4, 0.75)").alias("umbral_alerta_dengue_p75")))
-    t = t.join(umbral, "codigo_provincia", "left").withColumn(
-        "objetivo_dengue_alerta", F.when(F.col("objetivo_dengue_tasa_t2_t4").isNotNull(),
-                                         (F.col("objetivo_dengue_tasa_t2_t4") > F.col("umbral_alerta_dengue_p75")).cast("int")))
+               .agg(F.expr("percentile(objetivo_dengue_tasa_t2_t4, 0.75)").alias("p75"),
+                    F.expr("percentile(objetivo_dengue_tasa_t2_t4, 0.90)").alias("p90"))
+               .select("codigo_provincia", F.greatest("p75", F.lit(MINIMO)).alias("umbral_dengue_medio"),
+                       F.greatest("p90", F.lit(MINIMO)).alias("umbral_dengue_alto")))
+    obj = F.col("objetivo_dengue_tasa_t2_t4")
+    t = (t.join(umbral, "codigo_provincia", "left")
+          .withColumn("objetivo_dengue_nivel", F.when(obj.isNull(), None).when(obj > F.col("umbral_dengue_alto"), "alto")
+                      .when(obj > F.col("umbral_dengue_medio"), "medio").otherwise("bajo"))
+          .withColumn("objetivo_dengue_alerta", F.when(obj.isNotNull(), (obj > F.col("umbral_dengue_alto")).cast("int"))))
     ultimo_2024 = t.filter(F.col("anio_epi") == 2024).agg(F.max("orden")).first()[0]
     t = t.withColumn("particion", F.when(F.col("anio_epi") >= 2025, "prueba")
                      .when(F.col("orden") + H_FIN <= ultimo_2024, "entrenamiento").otherwise("frontera")).drop("orden")

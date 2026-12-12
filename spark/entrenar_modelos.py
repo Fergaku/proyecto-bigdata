@@ -5,7 +5,7 @@ Entrada: tabla integrada provincia x semana (ingestion/build_modeling_table.py),
 
 Modelos (decisión de Pau, 12-dic-2026: "Ambos modelos"):
   1. Regresión de la tasa de dengue por 100 mil sumada en t+2..t+4  -> RandomForestRegressor y GBTRegressor
-  2. Alerta de dengue (objetivo > percentil 75 de la provincia)      -> RandomForestClassifier y GBTClassifier
+  2. Alerta de dengue (riesgo alto: objetivo > p90 de la provincia) -> RandomForestClassifier y GBTClassifier
   3. Leptospirosis: ¿habrá al menos un caso en t+2..t+4?            -> RandomForestClassifier y GBTClassifier
 Cada modelo se compara con una línea base de persistencia ("lo que pasó en las últimas semanas se repite").
 
@@ -270,7 +270,7 @@ def main() -> None:
 
     reg = regresion(ajuste_val, validacion, entrenamiento, prueba, args.salida, resultados)
     ale = clasificacion("objetivo_dengue_alerta", DENGUE + CLIMA + POBLACION, "base_alerta", "dengue_alerta",
-                        *[d.withColumn("base_alerta", F.when(F.col("base_dengue_tasa") > F.col("umbral_alerta_dengue_p75"), 1.0)
+                        *[d.withColumn("base_alerta", F.when(F.col("base_dengue_tasa") > F.col("umbral_dengue_alto"), 1.0)
                                        .otherwise(0.0)) for d in (ajuste_val, validacion, entrenamiento, prueba)],
                         args.salida, resultados)
     lep = clasificacion("objetivo_lepto_hay_casos_t2_t4", LEPTO + CLIMA + POBLACION, "base_lepto_hay_casos", "lepto",

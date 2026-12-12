@@ -184,3 +184,9 @@
 - **Umbral orientado a recall:** se maximiza F2 en la validación 2024 (pesa el recall el doble).
 - **Datos:** `data/processed/satellite/sentinel1_agua_semanal_provincia.csv` consolida las 354 semanas de Sentinel-1 v2 (8.496 filas).
 - **Resultados de prueba** (`reports/modelos/metricas_prueba_local_v3_2026-12-12.json`): regresión RF MAE 10,02 frente a 9,95, top-5 0,807 frente a 0,785. Leptospirosis RF: recall 0,96, F2 0,874 frente a 0,762 de la persistencia. Alerta dengue: con F2 el umbral baja a 0,05–0,10, recall 1,0 y precisión 0,59 (igual a la prevalencia): en la práctica alerta casi siempre, porque el 59–72 % de las semanas supera el p75 de 2020–2023. Hay que revisar la definición de alerta.
+
+## 2026-12-12 — Riesgo de dengue bajo/medio/alto (decisión de Pau)
+
+- **Definición** (en `spark/batch_integracion.py`, solo con datos de 2020–2023): bajo ≤ p75 de la provincia; medio entre p75 y p90; alto > p90. Mínimo de 1 por 100 mil en las 3 semanas, para que en la sierra un caso aislado no cuente como riesgo. La alerta (`objetivo_dengue_alerta`) es el nivel alto; la columna `objetivo_dengue_nivel` alimenta el mapa bajo/medio/alto.
+- **Prevalencia de "alto":** 18 % en entrenamiento y 40 % en prueba (antes, con p75: 35 % y 59 %).
+- **Resultados de prueba** (`reports/modelos/metricas_prueba_local_v4_2026-12-12.json`): GBT con recall 0,959, precisión 0,535, F2 0,827 y AUC 0,879, frente a la persistencia con recall 0,748, F2 0,768 y AUC 0,834. RF: recall 0,988, F2 0,779. Ranking (top-5) 0,807; leptospirosis RF recall 0,947, F2 0,875.
