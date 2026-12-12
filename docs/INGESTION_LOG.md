@@ -145,3 +145,12 @@
 - **Decisión (Pau):** objetivo de dengue = tasa por 100 mil en todos los años (INEC para los años con casos, tasa MSP desde 2025-SE21).
 - **Reglas:** semana de la gaceta = semana del archivo cuando el encabezado tiene errata; gacetas idénticas a la anterior se descartan (2026-SE40 = SE39); diferencias negativas (revisiones del MSP) quedan como faltantes.
 - **Validación:** `reports/dengue/validacion_dengue.md`. Pruebas: `tests/test_extract_dengue_tasas.py` (3) y `tests/test_extract_leptospirosis.py` (9), OK.
+
+## 2026-12-12 — Tabla integrada provincia × semana para modelado
+
+- **Script:** `ingestion/build_modeling_table.py`. **Salida:** `data/processed/modelado/provincia_semana.csv` (8.784 filas = 24 provincias × 366 semanas, 48 columnas) y `manifiesto_provincia_semana.json`.
+- **Entradas:** calendario epidemiológico, dimensión provincial INEC, población INEC, `dengue_historico_v2.csv` (casos → tasa con población INEC hasta 2025-SE20), `dengue_tasas.csv` (tasa MSP desde 2025-SE21), leptospirosis, CHIRPS, Open-Meteo ERA5 y 354 semanas de Sentinel-1 v2.
+- **Decisión (Pau):** dos modelos de dengue: regresión de la tasa sumada en t+2..t+4 (`objetivo_dengue_tasa_t2_t4`) y clasificación de alerta (`objetivo_dengue_alerta`: objetivo > percentil 75 de la provincia en 2020–2023). Leptospirosis: `objetivo_lepto_hay_casos_t2_t4`.
+- **Reglas anti-fuga:** variables solo con semanas ≤ t (rezagos 1–4); umbral calculado sin años de prueba; partición temporal (entrenamiento = ventana objetivo dentro de 2020–2024; prueba = t en 2025–2026; 96 filas de frontera descartadas). Faltantes no se rellenan con cero; las diferencias multisemana no se reparten.
+- **Validación:** El Oro 2024-SE9: objetivo = (275 + 295 + 318) / 748.627 × 100.000 = 118,62, igual que la tabla; El Oro 2024-SE10 sin objetivo porque falta la gaceta SE14; ventanas que cruzan de 2025 a 2026 correctas.
+- **Observaciones:** filas con objetivo de dengue: 4.594 de entrenamiento y 1.896 de prueba. La proporción de alertas es 35 % en entrenamiento y 59 % en prueba (2025–2026 epidémico). En la sierra el percentil 75 es casi 0 (Carchi 0,0), por lo que cualquier caso sería alerta: pendiente decidir un mínimo absoluto.

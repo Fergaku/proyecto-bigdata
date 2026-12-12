@@ -1,0 +1,34 @@
+{
+  "generado_utc": "2026-12-12T04:29:37+00:00",
+  "filas": 8784,
+  "provincias": 24,
+  "archivos_sentinel1": 354,
+  "filas_por_particion": {
+    "entrenamiento": 6168,
+    "prueba": 2520,
+    "frontera": 96
+  },
+  "filas_con_objetivo_dengue": {
+    "entrenamiento": 4594,
+    "frontera": 0,
+    "prueba": 1896
+  },
+  "alertas_dengue_por_particion": {
+    "entrenamiento": 1627,
+    "frontera": 0,
+    "prueba": 1113
+  },
+  "filas_con_objetivo_lepto": {
+    "entrenamiento": 3701,
+    "frontera": 96,
+    "prueba": 1933
+  },
+  "cobertura_variables_pct": {
+    "dengue_tasa_semana": 77.7,
+    "lepto_casos_semana": 70.0,
+    "lluvia_mm": 97.5,
+    "temperatura_media_c": 98.6,
+    "s1_agua_nueva_pct": 95.8
+  },
+  "reglas": "- Ningún faltante se reemplaza por 0. Cada valor semanal lleva su método de origen.\n  - Una diferencia multisemana (k semanas) cubre las semanas w-k+1..w; no se reparte entre ellas.\n  - Variables (features) de la fila t: solo semanas <= t (rezagos).\n  - Objetivo de la fila t: suma de la tasa de dengue en t+2..t+4, definida solo si esas tres\n    semanas quedan cubiertas exactamente por observaciones cuyo intervalo cae dentro de la ventana.\n  - Partición temporal: 'entrenamiento' si la ventana objetivo termina en 2024 o antes;\n    'prueba' si la semana t es de 2025-2026; 'frontera' (se descarta) si t es de 2024 y su\n    objetivo cae en 2025."
+}
