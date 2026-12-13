@@ -133,6 +133,22 @@ services:
       kafka:
         condition: service_healthy
 
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    networks: [bigdata]
+    ports:
+      - "8501:8501"
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      KAFKA_TOPIC: alertas-riesgo
+      DASHBOARD_FUENTE: kafka
+    volumes:
+      - ./dashboard/data:/app/data   # GeoJSON de provincias sin reconstruir la imagen
+    depends_on:
+      kafka:
+        condition: service_healthy
+
 networks:
   bigdata:
     driver: bridge
