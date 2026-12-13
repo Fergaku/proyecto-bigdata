@@ -23,6 +23,8 @@ MAP_STYLE = os.getenv("MAP_STYLE", "carto-positron")
 REFRESCO_SEG = int(os.getenv("REFRESCO_SEG", "3"))
 
 NIVELES = ["bajo", "medio", "alto", "sin datos"]
+ORDEN_NIVEL = {"bajo": 0, "medio": 1, "alto": 2}
+NIVEL_DE_ORDEN = {v: k for k, v in ORDEN_NIVEL.items()}
 COLORES = {"bajo": "#2e9e5b", "medio": "#f0a500", "alto": "#d62d20", "sin datos": "#b0b0b0"}
 ICONOS = {"bajo": "🟢", "medio": "🟠", "alto": "🔴", "sin datos": "⚪"}
 FUENTE_KAFKA, FUENTE_DEMO = "Kafka (alertas-riesgo)", "Demo simulada"
@@ -56,23 +58,41 @@ def etiqueta(key):
 
 
 def resumen_semana(df, key):
-    """Una fila por provincia (las 24), con el mayor riesgo entre las enfermedades filtradas."""
-    d = df[df.semana_key == key]
+    """Una fila por provincia (las 24). El nivel es el mas alto entre las enfermedades filtradas
+    (el nivel lo define el modelo en Spark; solo se recalcula si el mensaje no lo trae)."""
+    d = df[df.semana_key == key].copy()
+    d["nivel_ord"] = d.nivel_riesgo.map(ORDEN_NIVEL)
     cat = pd.DataFrame({"provincia_cod": list(PROVINCIAS)})
     if d.empty:
-        agg = pd.DataFrame(columns=["provincia_cod", "prob_brote", "casos", "lluvia_mm"])
+        agg = pd.DataFrame(columns=["provincia_cod", "prob_brote", "nivel_ord", "casos", "lluvia_mm", "tasa_100k"])
     else:
         agg = d.groupby("provincia_cod", as_index=False).agg(
-            prob_brote=("prob_brote", "max"), casos=("casos", "sum"), lluvia_mm=("lluvia_mm", "mean"))
+            prob_brote=("prob_brote", "max"), nivel_ord=("nivel_ord", "max"),
+            casos=("casos", lambda x: x.sum(min_count=1)), lluvia_mm=("lluvia_mm", "mean"),
+            tasa_100k=("tasa_100k", "max"))
     res = cat.merge(agg, on="provincia_cod", how="left")
     res["provincia"] = res.provincia_cod.map(lambda c: PROVINCIAS[c][0])
     res["lat"] = res.provincia_cod.map(lambda c: PROVINCIAS[c][1])
     res["lon"] = res.provincia_cod.map(lambda c: PROVINCIAS[c][2])
-    res["nivel"] = res.prob_brote.map(fuentes.nivel_desde_prob)
+    res["nivel"] = res.nivel_ord.map(NIVEL_DE_ORDEN).fillna("sin datos")
     for enf in ("dengue", "leptospirosis"):
         p = d[d.enfermedad == enf].set_index("provincia_cod").prob_brote
         res[f"prob_{enf}"] = res.provincia_cod.map(p)
     return res
+
+
+def ordenar_ranking(res, enf_sel):
+    """Dengue: por tasa predicha (como el ranking del modelo); leptospirosis: por probabilidad;
+    ambas: por nivel y luego probabilidad."""
+    r = res.copy()
+    r["nivel_ord"] = r.nivel_ord.fillna(-1)
+    if enf_sel == "Dengue" and r.tasa_100k.notna().any():
+        claves = ["tasa_100k", "prob_brote"]
+    elif enf_sel == "Ambas":
+        claves = ["nivel_ord", "prob_brote"]
+    else:
+        claves = ["prob_brote"]
+    return r.sort_values(claves, ascending=False, na_position="last").reset_index(drop=True)
 
 
 # ----------------------------------------------------------------- vistas
@@ -80,7 +100,8 @@ def vista_mapa(res):
     res = res.copy()
     res["prob_txt"] = res.prob_brote.map(lambda p: "s/d" if pd.isna(p) else f"{p:.0%}")
     res["casos_txt"] = res.casos.map(lambda c: "s/d" if pd.isna(c) else f"{int(c)}")
-    hover = {"provincia": True, "nivel": True, "prob_txt": True, "casos_txt": True,
+    res["tasa_txt"] = res.tasa_100k.map(lambda t: "s/d" if pd.isna(t) else f"{t:.1f}")
+    hover = {"provincia": True, "nivel": True, "prob_txt": True, "tasa_txt": True, "casos_txt": True,
              "provincia_cod": False, "lat": False, "lon": False}
     orden = {"nivel": NIVELES}
     if GEOJSON_PATH.exists():
@@ -107,30 +128,44 @@ def vista_evolucion(df, cod, enf_sel):
     if d.empty:
         st.info("Sin datos para esta provincia.")
         return
-    llu = d.groupby("semana_key", as_index=False).lluvia_mm.mean()
+    hay_casos, hay_lluvia = bool(d.casos.notna().any()), bool(d.lluvia_mm.notna().any())
     fig = make_subplots(specs=[[{"secondary_y": True}]])
-    fig.add_trace(go.Bar(x=llu.semana_key.map(etiqueta), y=llu.lluvia_mm, name="Lluvia semanal (mm)",
-                         marker_color="#7fb3e6", opacity=0.55), secondary_y=True)
+    if hay_lluvia:
+        llu = d.groupby("semana_key", as_index=False).lluvia_mm.mean().dropna()
+        fig.add_trace(go.Bar(x=llu.semana_key.map(etiqueta), y=llu.lluvia_mm, name="Lluvia semanal (mm)",
+                             marker_color="#7fb3e6", opacity=0.55), secondary_y=True)
     colores_enf = {"dengue": "#8e24aa", "leptospirosis": "#ef6c00"}
+    campo, titulo = ("casos", "Casos por semana") if hay_casos else ("prob_brote", "Probabilidad de brote")
     for enf, g in d.groupby("enfermedad"):
-        fig.add_trace(go.Scatter(x=g.semana_key.map(etiqueta), y=g.casos, mode="lines+markers",
-                                 name=f"Casos de {enf}", line=dict(color=colores_enf.get(enf), width=2.5),
-                                 marker=dict(size=4)), secondary_y=False)
-    fig.update_yaxes(title_text="Casos por semana", secondary_y=False)
-    fig.update_yaxes(title_text="Lluvia (mm)", secondary_y=True, showgrid=False)
+        g = g.dropna(subset=[campo])
+        fig.add_trace(go.Scatter(x=g.semana_key.map(etiqueta), y=g[campo], mode="lines+markers",
+                                 name=f"{'Casos' if hay_casos else 'Prob.'} de {enf}",
+                                 line=dict(color=colores_enf.get(enf), width=2.5), marker=dict(size=4)),
+                      secondary_y=False)
+    fig.update_yaxes(title_text=titulo, secondary_y=False)
+    fig.update_yaxes(title_text="Lluvia (mm)", secondary_y=True, showgrid=False, visible=hay_lluvia)
     fig.update_xaxes(title_text="Semana epidemiológica", tickangle=-45, nticks=24)
     fig.update_layout(height=520, hovermode="x unified", margin=dict(l=0, r=0, t=30, b=0),
                       legend=dict(orientation="h", y=1.08))
     st.plotly_chart(fig, width="stretch")
-    st.caption("Los brotes suelen aparecer entre 2 y 6 semanas después de las lluvias intensas: "
-               "observa el desfase entre las barras (lluvia) y las líneas (casos).")
+    if not (hay_casos and hay_lluvia):
+        st.info("Las alertas recibidas no incluyen "
+                + ("casos ni lluvia" if not hay_casos and not hay_lluvia else "casos" if not hay_casos else "lluvia")
+                + " (campos `casos_dengue`, `casos_lepto` y `lluvia_mm`, ver README). "
+                + ("Se muestra la probabilidad de brote en el tiempo." if not hay_casos else ""))
+    else:
+        st.caption("Los brotes suelen aparecer entre 2 y 6 semanas después de las lluvias intensas: "
+                   "observa el desfase entre las barras (lluvia) y las líneas (casos).")
 
 
 def vista_ranking(res, enf_sel):
-    r = res.sort_values("prob_brote", ascending=False, na_position="last").reset_index(drop=True)
+    r = ordenar_ranking(res, enf_sel)
     r.insert(0, "prioridad", range(1, len(r) + 1))
     r["riesgo"] = r.nivel.map(lambda n: f"{ICONOS[n]} {n}")
-    columnas = ["prioridad", "provincia", "riesgo", "prob_brote", "casos", "lluvia_mm"]
+    columnas = ["prioridad", "provincia", "riesgo", "prob_brote"]
+    if enf_sel != "Leptospirosis" and r.tasa_100k.notna().any():
+        columnas.append("tasa_100k")
+    columnas += ["casos", "lluvia_mm"]
     if enf_sel == "Ambas":
         columnas += ["prob_dengue", "prob_leptospirosis"]
     config = {
@@ -138,6 +173,7 @@ def vista_ranking(res, enf_sel):
         "provincia": "Provincia",
         "riesgo": "Riesgo",
         "prob_brote": st.column_config.ProgressColumn("Prob. de brote", min_value=0, max_value=1, format="%.2f"),
+        "tasa_100k": st.column_config.NumberColumn("Tasa predicha (x100 mil)", format="%.1f"),
         "casos": st.column_config.NumberColumn("Casos (semana)", format="%d"),
         "lluvia_mm": st.column_config.NumberColumn("Lluvia (mm)", format="%.1f"),
         "prob_dengue": st.column_config.NumberColumn("Prob. dengue", format="%.2f"),
@@ -156,7 +192,9 @@ def vista_ranking(res, enf_sel):
                           xaxis_title="Probabilidad de brote", yaxis_title=None, xaxis_range=[0, 1],
                           showlegend=False)
         st.plotly_chart(fig, width="stretch")
-        st.caption(f"Niveles: bajo < {fuentes.UMBRAL_MEDIO:.2f} ≤ medio < {fuentes.UMBRAL_ALTO:.2f} ≤ alto.")
+        criterio = {"Dengue": "tasa predicha de dengue", "Leptospirosis": "probabilidad de leptospirosis",
+                    "Ambas": "nivel de riesgo y probabilidad"}[enf_sel]
+        st.caption(f"Orden de prioridad: {criterio}. El nivel (bajo, medio, alto) lo define el modelo de Spark.")
 
 
 # ----------------------------------------------------------------- panel
@@ -185,7 +223,7 @@ def panel(fuente, enf_sel, sem_sel, prov_cod):
     c1.metric("Semana epidemiológica", etiqueta(key))
     c2.metric("Provincias en riesgo alto", int((res.nivel == "alto").sum()))
     c3.metric("Provincias en riesgo medio", int((res.nivel == "medio").sum()))
-    top = res.sort_values("prob_brote", ascending=False).iloc[0]
+    top = ordenar_ranking(res, enf_sel).iloc[0]
     c4.metric("Mayor riesgo", top.provincia if pd.notna(top.prob_brote) else "s/d",
               None if pd.isna(top.prob_brote) else f"{top.prob_brote:.0%}", delta_color="off")
 
@@ -200,8 +238,10 @@ def panel(fuente, enf_sel, sem_sel, prov_cod):
 
     if fuente == FUENTE_KAFKA:
         c = consumidor()
+        modelos = ", ".join(sorted(df.modelo.dropna().unique())) or "s/d"
+        horizonte = df.horizonte.dropna().iloc[-1] if df.horizonte.notna().any() else "s/d"
         st.caption(f"Tópico `{KAFKA_TOPIC}` · mensajes recibidos: {c.total} · inválidos: {c.invalidos} "
-                   f"· actualización cada {REFRESCO_SEG} s")
+                   f"· modelo: {modelos} · horizonte: {horizonte} · actualización cada {REFRESCO_SEG} s")
 
 
 @st.fragment(run_every=REFRESCO_SEG)
