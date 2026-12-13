@@ -13,7 +13,7 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 import fuentes
-from provincias import PROVINCIAS
+from data.geo.provincias import PROVINCIAS
 
 KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "localhost:29092")
 KAFKA_TOPIC = os.getenv("KAFKA_TOPIC", "alertas-riesgo")

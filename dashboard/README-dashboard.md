@@ -9,8 +9,9 @@ Muestra, para dengue y leptospirosis: **mapa de riesgo por provincia** (bajo, me
 proyecto-bigdata/
 ├── docker-compose.yml          <- añadir el servicio de docker-compose.dashboard.yml
 └── dashboard/
-    ├── app.py  fuentes.py  provincias.py  simulador_alertas.py
+    ├── app.py  fuentes.py
     ├── Dockerfile  requirements.txt
+    ├── data/geo/provincias.py  <- catálogo de códigos y centroides provinciales
     ├── scripts/preparar_geojson.py
     └── data/geo/ecuador_provincias.geojson   <- se genera en el paso 2
 ```
@@ -44,6 +45,11 @@ docker compose exec spark-master /opt/spark/bin/spark-submit --master spark://sp
 #    http://localhost:8501  (se actualiza solo con cada alerta publicada en alertas-riesgo)
 ```
 (El comando del docstring de `streaming_alertas.py` usa `-f docker-compose.spark.yml`; con el compose unificado basta `docker compose exec`.)
+
+`fuentes.py` consume `alertas-riesgo` y convierte cada mensaje Spark (una fila provincial con
+campos de dengue y leptospirosis) a las filas por enfermedad que usa el dashboard. `provincias.py`
+no contiene casos ni predicciones: solo relaciona códigos provinciales con nombres y centroides.
+Los casos y la lluvia solo se mostrarán si Spark incluye esos campos opcionales en el mensaje.
 
 ## 5. Probar sin el modelo (datos simulados)
 ```powershell
