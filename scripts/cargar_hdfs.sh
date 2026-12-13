@@ -2,7 +2,7 @@
 # Copia los CSV del repo (montados en el namenode como /datos, solo lectura) a HDFS.
 # Requiere el clúster levantado con docker-compose.spark.yml. Uso: bash scripts/cargar_hdfs.sh
 set -euo pipefail
-DC="docker compose -f docker-compose.yml -f docker-compose.spark.yml"
+DC="docker compose"
 $DC exec -T namenode bash -c '
   hdfs dfs -mkdir -p /raw/calendario /raw/provincias /raw/poblacion /raw/chirps /raw/clima /raw/dengue /raw/leptospirosis /raw/sentinel1 /processed /models
   hdfs dfs -put -f /datos/processed/calendar/dim_calendario_epidemiologico_2020_2026.csv /raw/calendario/
