@@ -68,11 +68,11 @@ def _contorno(fig: go.Figure, gj: dict, cod: str | None):
                                     hoverinfo="skip", marker=dict(line=dict(color=T.INK, width=2.6))))
 
 
-def _capa(fig, gj, cods, color, tips, opacidad=0.92):
+def _capa(fig, gj, cods, color, tips, opacidad=0.92, borde="white"):
     fig.add_trace(go.Choropleth(
         geojson=gj, featureidkey="properties.codigo", locations=list(cods), z=[1] * len(cods),
         colorscale=[[0, color], [1, color]], showscale=False,
-        marker=dict(line=dict(color="white", width=1.2), opacity=opacidad), text=list(tips),
+        marker=dict(line=dict(color=borde, width=1.2), opacity=opacidad), text=list(tips),
         hovertemplate="%{text}<extra></extra>", selected=dict(marker=dict(opacity=1)),
         unselected=dict(marker=dict(opacity=opacidad))))
 
@@ -108,7 +108,10 @@ def mapa_riesgo(gj: dict, res: pd.DataFrame, enfermedad: str, seleccion: str | N
     for nivel in ["fuera", "sin dato"] + T.NIVELES:
         s = d[d.nivel == nivel]
         if len(s):
-            _capa(fig, gj, s.cod, FUERA if nivel == "fuera" else T.RIESGO[nivel], s.tip, 0.8 if nivel == "sin dato" else 0.92)
+            if nivel == "sin dato":  # ausencia de dato = provincia hueca con contorno (no se confunde con riesgo bajo ni con cero)
+                _capa(fig, gj, s.cod, "#FFFFFF", s.tip, 1, borde=T.CONTORNO)
+            else:
+                _capa(fig, gj, s.cod, FUERA if nivel == "fuera" else T.RIESGO[nivel], s.tip, 0.92)
     _contorno(fig, gj, seleccion)
     _recuadro_galapagos(fig)
     _rotulos(fig, etiquetas, [seleccion, *rotular])
@@ -311,7 +314,7 @@ def linea_tiempo(a: pd.DataFrame, semanas: list[int], semana: int, nivel: str = 
     paso = max(1, len(semanas) // 8)
     fig.update_layout(height=alto, margin=dict(l=0, r=0, t=10, b=24), bargap=0.25, clickmode="event+select", dragmode=False,
                       xaxis=dict(type="category", tickvals=x[::paso], ticks="", linecolor=T.LINE_STRONG, tickangle=0, fixedrange=True),
-                      yaxis=dict(range=[0, tope], fixedrange=True, nticks=4, title=dict(text="Provincias", font=dict(size=11, color=T.INK_MUTED)),
+                      yaxis=dict(range=[0, tope], fixedrange=True, nticks=4, title=dict(text="Provincias", font=dict(size=12, color=T.INK_MUTED)),
                                  gridcolor=T.LINE))
     return fig
 
@@ -392,7 +395,7 @@ def multiples(h: pd.DataFrame, cods: list[str], enfermedad: str, hasta: int, sem
     if len(d):
         fechas_es(fig, d.fecha_inicio.min(), d.fecha_inicio.max(), cada_meses=12)
     fig.update_yaxes(fixedrange=True, nticks=4)
-    fig.update_yaxes(title=dict(text=unidad, font=dict(size=11, color=T.INK_MUTED)), row=1, col=1)
+    fig.update_yaxes(title=dict(text=unidad, font=dict(size=12, color=T.INK_MUTED)), row=1, col=1)
     for an in fig.layout.annotations:
         an.update(font=dict(size=12.5, color=T.INK, family=T.FUENTE_UI), x=an.x, xanchor="center")
     return fig
@@ -463,7 +466,7 @@ def streamgraph(h: pd.DataFrame, enfermedad: str, periodo=None, region: str = "t
     if enfermedad == "leptospirosis" and reg.index.min() < pd.Timestamp("2023-01-01") < reg.index.max():
         fig.add_vline(x=pd.Timestamp("2023-01-01").timestamp() * 1000, line=dict(dash="dot", color=T.INK_MUTED, width=1))
         fig.add_annotation(x=pd.Timestamp("2023-01-01"), y=float(-total.max() / 2), text="cambio de definición<br>(A270–A279)",
-                           showarrow=False, xanchor="right", yanchor="bottom", xshift=-6, font=dict(size=11, color=T.INK_MUTED))
+                           showarrow=False, xanchor="right", yanchor="bottom", xshift=-6, font=dict(size=12, color=T.INK_MUTED))
     fig.update_layout(height=alto, showlegend=False, hovermode="closest", margin=dict(l=0, r=0, t=26, b=10))
     fig.update_yaxes(visible=False, range=[-total.max() / 2 * 1.08, total.max() / 2 * 1.32])
     fechas_es(fig, reg.index.min(), reg.index.max())
@@ -488,7 +491,7 @@ def lineas_region(h: pd.DataFrame, enfermedad: str, periodo=None, region: str = 
                                      textfont=dict(size=11, color=T.INK, family=T.FUENTE_UI)), row=i, col=1)
     fig.update_layout(height=alto if len(reg.columns) > 1 else 280, showlegend=False, margin=dict(l=0, r=30, t=24, b=10))
     fig.update_yaxes(nticks=3, rangemode="tozero")
-    fig.update_yaxes(title=dict(text="casos / mes", font=dict(size=11, color=T.INK_MUTED)), row=1, col=1)
+    fig.update_yaxes(title=dict(text="casos / mes", font=dict(size=12, color=T.INK_MUTED)), row=1, col=1)
     if len(reg):
         fechas_es(fig, reg.index.min(), reg.index.max())
     for an in fig.layout.annotations:
@@ -545,7 +548,7 @@ def calendario(h: pd.DataFrame, anio: int, enfermedad: str, provincias: list[str
     fig.add_trace(go.Heatmap(z=pos.values, x=x, y=y, colorscale=escala, zmin=0, zmax=tope, xgap=2, ygap=2,
                              hovertemplate="<b>%{y}</b> · %{x}<br>%{z:.1f} " + unidad + "<extra></extra>",
                              colorbar=dict(thickness=8, len=0.5, outlinewidth=0, y=1, yanchor="top",
-                                           tickfont=dict(color=T.INK_MUTED, size=10, family=T.FUENTE_UI))))
+                                           tickfont=dict(color=T.INK_MUTED, size=11.5, family=T.FUENTE_UI))))
     # «Sin dato» = celda vacía (fondo blanco con las líneas de la rejilla), distinta de cero (crema) y de incidencia (lavanda)
     fig.add_trace(go.Heatmap(z=m.isna().astype(float).where(m.isna()).values, x=x, y=y, showscale=False, xgap=2, ygap=2,
                              colorscale=[[0, "white"], [1, "white"]], hovertemplate="<b>%{y}</b> · %{x}<br>sin dato<extra></extra>"))
@@ -594,6 +597,8 @@ NOMBRES_VARIABLE = {
     "provincia": "Provincia", "densidad_hab_km2": "Densidad poblacional", "semana_sin": "Estacionalidad (seno)",
     "semana_cos": "Estacionalidad (coseno)", "temperatura_media_c": "Temperatura media (t)", "falta_dengue_t": "Falta el dato de t",
     "lluvia_4sem_mm": "Lluvia acumulada 4 semanas", "humedad_lag2": "Humedad (t−2)", "s1_agua_lag2": "Agua superficial S1 (t−2)",
+    "dengue_exceso_canal": "Exceso sobre el canal endémico (dengue, t)", "lepto_exceso_canal": "Exceso sobre el canal endémico (lepto, t)",
+    "falta_lepto_t": "Falta el dato de t", "lluvia_mm": "Lluvia de la semana (t)", "humedad_relativa_media_pct": "Humedad relativa (t)",
 }
 
 
@@ -619,7 +624,7 @@ def importancias(pares: list[list], alto: int | None = None) -> go.Figure:
                            hovertemplate="%{y}: %{x:.1f} % de la importancia total<extra></extra>"))
     fig.update_layout(height=alto or 26 * len(d) + 40, margin=dict(l=0, r=48, t=4, b=24), bargap=0.35, dragmode=False,
                       xaxis=dict(fixedrange=True, ticksuffix=" %", nticks=4, showgrid=True, gridcolor=T.LINE,
-                                 title=dict(text="% de la importancia total", font=dict(size=11, color=T.INK_MUTED))),
+                                 title=dict(text="% de la importancia total", font=dict(size=12, color=T.INK_MUTED))),
                       yaxis=dict(fixedrange=True, gridcolor="rgba(0,0,0,0)", tickfont=dict(family=T.FUENTE_UI, size=12, color=T.INK_2)))
     return fig
 
@@ -644,6 +649,6 @@ def barras_pronostico(a: pd.DataFrame, seleccion: str, dengue: bool) -> go.Figur
                       xaxis=dict(fixedrange=True, showgrid=True, gridcolor="#EDEDF0", nticks=6,
                                  ticksuffix=" %",
                                  title=dict(text="probabilidad de brote en las semanas 2 a 4",
-                                            font=dict(size=11, color=T.INK_MUTED))),
+                                            font=dict(size=12, color=T.INK_MUTED))),
                       yaxis=dict(fixedrange=True, tickfont=dict(family=T.FUENTE_UI, size=12, color=T.INK_2)))
     return fig

@@ -4,6 +4,7 @@ Primer vistazo (1440×900): encabezado compacto → filtros → aviso de fuente 
 Después: dengue y leptospirosis a la vez → hallazgos de la semana (reglas fijas, sin causalidad).
 «Acerca de Vigía» (propósito, datos, glosario) vive en un panel bajo demanda del encabezado.
 """
+from html import escape
 import pandas as pd
 import streamlit as st
 
@@ -76,8 +77,14 @@ LIMITE_DENGUE = carga.pct_alto_prueba("dengue")
 SATURA = LIMITE_DENGUE is not None and LIMITE_DENGUE > 80
 
 
+prob_de = dict(zip(actual.provincia_cod, actual.prob_brote))
+nombres_prov = [f"{PROVINCIAS[c][0]} · " + (f"{prob_de[c] * 100:.0f} %" if pd.notna(prob_de.get(c)) else "sin dato")
+                for c in orden_prov]
+
+
 def puntos(marcar: set, color: str, titulo: str) -> str:
-    return C.puntos24([color if c in marcar else VACIO for c in orden_prov], titulo)
+    """24 puntos, uno por provincia, en orden de probabilidad: relleno = cumple; anillo = no cumple."""
+    return C.puntos24([color if c in marcar else None for c in orden_prov], titulo, nombres=nombres_prov)
 
 
 def spark(valores, color, titulo, ancho=84) -> str:
@@ -105,7 +112,7 @@ ac2.download_button("Exportar CSV", tabla.to_csv(index=False).encode("utf-8"), i
 n_alto = conteo.get("alto", 0)
 altos = set(actual.provincia_cod[actual.nivel_riesgo == "alto"])
 hay_previa = previa is not None and len(previa) > 0
-vs = f"vs. {ref_previa.replace('la semana del ', 'sem. del ')}" if hay_previa else ""
+vs = (f'<span title="Comparado con {escape(ref_previa)}">vs. semana anterior</span>' if hay_previa else "")
 celdas = []
 det = C.delta(n_alto - int((previa.nivel_riesgo == "alto").sum()), vs) if hay_previa else ""
 RANK = DENGUE and SATURA and actual.prob_brote.notna().any()
@@ -190,9 +197,10 @@ else:
                        pie=f'<span class="kpi-sec">media de las 24 provincias, CHIRPS</span>'))
 with st.container(key="kpis7"):
     C.kpi_franja(celdas)
-    C.html(f'<div class="kpi-ley">{C.puntos24(["#9AA4AE"], "punto lleno")} Provincia en ese nivel&nbsp;&nbsp;'
-           f'{C.puntos24([VACIO], "punto vacío")} Provincia fuera de él (24 puntos = 24 provincias)<span class="sep"></span>{C.sparkline([1, 2, 1.5, 3], "#9AA4AE", "serie", 26, 12)} Últimas 12 '
-           f'semanas, hasta el {hasta}</div>')
+    C.html(f'<div class="kpi-ley"><span>{C.puntos24([T.INK_2, None], "Punto relleno y anillo")}<span>Cada punto, una provincia: '
+           f'<b>relleno</b> cumple el indicador, <b>anillo</b> no</span></span><span class="sep"></span>'
+           f'<span>{C.sparkline([1, 2, 1.5, 3], T.INK_2, "Línea de tendencia", 26, 12)}<span>Tendencia de las últimas 12 semanas '
+           f'(hasta el {hasta})</span></span></div>')
 # ================================================================== mapa + ranking
 sel = ss.get("prov_sel") if ss.get("prov_sel") in PROVINCIAS else (actual.provincia_cod.iloc[0] if len(actual) else "09")
 c_mapa, c_rank = st.columns([7, 5], gap="medium")
@@ -215,16 +223,20 @@ with c_rank, C.tarjeta("ranking", "apila"):
         C.limite(f"<b>{carga.num(LIMITE_DENGUE, 1)} %</b> de las semanas de prueba salen «alto» en dengue: el nivel distingue "
                  "poco. Prioriza por puesto.", "Ver por qué", "modelo")
     top10 = actual.head(10)
-    tope = float(top10.valor.max() or 1)
+    u = carga.umbrales(enfermedad) or {}
+    marcas = [(u.get("medio"), "Umbral de riesgo medio"), (u.get("alto"), "Umbral de riesgo alto")]
     filas = []
     for i, r in enumerate(top10.itertuples(), 1):
         nivel = r.nivel_riesgo if pd.notna(r.nivel_riesgo) else "sin dato"
         celdas = {"nivel": C.nivel_html(nivel),
                   "valor": f"{r.prob_brote * 100:.0f} %" if pd.notna(r.prob_brote) else "—"}
         filas.append({"cod": r.provincia_cod, "pos": i, "prov": PROVINCIAS[r.provincia_cod][0].replace(
-            "Santo Domingo de los Tsáchilas", "Sto. Domingo"), "barra": (r.valor or 0) / tope,
+            "Santo Domingo de los Tsáchilas", "Sto. Domingo"), "barra": float(r.prob_brote) if pd.notna(r.prob_brote) else 0.0,
             "color": T.RIESGO[nivel], "celdas": celdas})
-    C.ranking(filas, [("nivel", "Nivel"), ("valor", "Prob.")], seleccion=sel, corte=5 if DENGUE and SATURA else None)
+    C.ranking(filas, [("nivel", "Nivel"), ("valor", "Prob.")], seleccion=sel, corte=5 if DENGUE and SATURA else None,
+              marcas=marcas, titulo_barra="Probabilidad")
+    C.html('<div class="rank-esc">Barras en escala fija de 0 a 100 %. Las marcas <b>|</b> son los umbrales de '
+           'riesgo medio y alto.</div>')
     p1, p2 = st.columns([1, 1], vertical_alignment="bottom")
     opciones = list(actual.provincia_cod) + [c for c in PROVINCIAS if c not in set(actual.provincia_cod)]
     elegida = p1.selectbox("Provincia", opciones, index=opciones.index(sel), label_visibility="collapsed",

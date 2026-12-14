@@ -19,3 +19,6 @@ token*.json
 secrets/
 *.pem
 *.key
+
+# Salida temporal de spark/explicar_shap.py (los CSV finales se copian a reports/modelos/)
+spark/_salidas_shap/

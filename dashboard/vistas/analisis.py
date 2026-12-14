@@ -39,7 +39,8 @@ with cab:
                f"{'' if region == 'todas' else ' en la ' + T.REGION_NOMBRE[region]}. Análisis descriptivo de datos observados.")
 
 # «Casos y lluvia» va primero: es el gráfico que pide el enunciado (casos vs precipitación por provincia).
-t2, t1, t3 = st.tabs(["Casos y lluvia", "Estacionalidad", "Calendario semanal"])
+t2, t1, t3 = st.tabs([":material/stacked_line_chart: Casos y lluvia", ":material/area_chart: Estacionalidad",
+                     ":material/calendar_month: Calendario semanal"])
 
 with t1:
     with C.tarjeta("an_est"):
@@ -47,7 +48,8 @@ with t1:
         with c1:
             marca = C.origen("estimado", "tasa × población INEC") if DENGUE else C.origen("observado", "gacetas MSP")
             C.seccion(f"Casos por mes y región, {periodo[0]}–{periodo[1]}",
-                      "Cifra sobre cada pico: máximo mensual del año" + (" en la región elegida." if region != "todas" else "."), marca)
+                      ("Todas las regiones" if region == "todas" else f"Región {T.REGION_NOMBRE.get(region, region)}")
+                      + " · no usa el filtro de provincia · cifra sobre cada pico: máximo mensual del año", marca)
         forma = c2.segmented_control("Forma", ["Corriente", "Líneas con escala"], default="Corriente", key="an_forma",
                                      label_visibility="collapsed") or "Corriente"
         fig = (viz.streamgraph(h, enfermedad, periodo, region) if forma == "Corriente"
@@ -71,7 +73,8 @@ with t1:
 with t2:
     with C.tarjeta("an_lluvia"):
         C.seccion(f"{PROVINCIAS[cod][0]}: precipitación e incidencia, {periodo[0]}–{periodo[1]}",
-                  "Mismo eje de tiempo en ambos paneles; sin doble eje vertical.", C.origen("observado", "MSP · CHIRPS"))
+                  "Arriba: lluvia semanal (mm, CHIRPS). Abajo: " + ("tasa de dengue por 100 000 hab." if DENGUE
+                  else "casos de leptospirosis por semana") + " (MSP).", C.origen("observado", "MSP · CHIRPS"))
         st.plotly_chart(viz.lluvia_incidencia(h, cod, enfermedad, periodo), width="stretch", config=CFG, key="an_lluvia")
         C.nota("Que la lluvia y los casos suban juntos indica asociación temporal, no causalidad. Los cortes en la línea son "
                "semanas sin dato. Cambia la provincia y el periodo en los filtros de arriba.")
@@ -85,8 +88,10 @@ with t3:
         anio = c1.selectbox("Año", anios_p, key="an_anio")
         fig, tope = viz.calendario(h, anio, enfermedad, None if region == "todas" else en_region)
         unidad = "por 100 000 hab." if DENGUE else "casos"
-        C.seccion(f"Incidencia semanal por provincia, {anio}", "", C.origen("observado", "gacetas MSP"))
-        C.leyenda([C.item_leyenda("#FFFFFF", "Sin dato", borde=T.LINE_STRONG),
+        C.seccion(f"Incidencia semanal por provincia, {anio} ({unidad})",
+                  "Todas las provincias" if region == "todas" else f"Región {T.REGION_NOMBRE.get(region, region)}",
+                  C.origen("observado", "gacetas MSP"))
+        C.leyenda([C.item_leyenda("#FFFFFF", "Sin dato", borde=T.CONTORNO),
                    C.item_leyenda(viz.CERO, "Cero"),
                    C.item_leyenda(T.SECUENCIAL[3], f"Incidencia ({unidad})")],
                   f'El color se satura en el p95 del año{": " + carga.num(tope) if tope else ""}')

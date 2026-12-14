@@ -13,6 +13,7 @@ from ui import filtros as F
 from ui import tema
 from ui import tokens as T
 from ui import viz
+from ui.iconos import svg
 
 ctx = st.session_state["ctx"]
 alertas, h, fuente = ctx["alertas"], ctx["historico"], ctx["fuente"]
@@ -166,19 +167,28 @@ with c_ficha, C.tarjeta("ficha_terr", "apila"):
         f = fila.iloc[0]
         nivel = f.nivel_riesgo if pd.notna(f.nivel_riesgo) else "sin dato"
         puesto = list(actual.provincia_cod).index(sel) + 1
-        C.html(f'<div class="ficha-nivel"><span class="nivel-chip" style="color:{T.RIESGO_INK[nivel]};background:'
+        # Protagonista: probabilidad + nivel, sobre la escala real de umbrales del modelo de esta enfermedad
+        prob_txt = f"{f.prob_brote * 100:.0f}" if pd.notna(f.prob_brote) else "—"
+        C.html(f'<div class="ficha-prob"><span class="fp-num num">{prob_txt}<small>%</small></span>'
+               f'<span class="fp-txt"><span class="nivel-chip" style="color:{T.RIESGO_INK[nivel]};background:'
                f'{viz._rgba(T.RIESGO[nivel], .12)}">{T.RIESGO_FORMA[nivel]} Riesgo {nivel}</span>'
-               f'<span class="card-nota">Puesto <b class="num">{puesto}</b> de 24 en probabilidad</span></div>')
+               f'<span class="card-nota">probabilidad de brote · puesto <b class="num">{puesto}</b> de 24</span></span></div>')
+        # Dengue y leptospirosis lado a lado: cada una con su propio modelo y sus propios cortes
+        comp = []
+        for enf, etq_enf in (("dengue", "Dengue"), ("leptospirosis", "Leptospirosis")):
+            fe = alertas[(alertas.enfermedad == enf) & (alertas.semana_key == semana) & (alertas.provincia_cod == sel)]
+            ue = carga.umbrales(enf) or {}
+            pe = fe.iloc[0].prob_brote if len(fe) else None
+            ne = fe.iloc[0].nivel_riesgo if len(fe) and pd.notna(fe.iloc[0].nivel_riesgo) else "sin dato"
+            comp.append(f'<div class="fc-enf{" act" if enf == enfermedad else ""}"><div class="fc-cab"><b>{etq_enf}</b>'
+                        f'{C.nivel_html(ne)}</div>{C.barra_umbrales(pe, ue.get("medio"), ue.get("alto"), compacta=True)}</div>')
+        C.html('<div class="ficha-comp"><div class="fc-tit">Las dos enfermedades, cada una con sus umbrales</div>'
+               + "".join(comp) + "</div>")
         C.html(f'<div class="ficha-sub">{C.origen_prediccion(fuente)}</div>')
-        otra = "leptospirosis" if DENGUE else "dengue"
-        fo = alertas[(alertas.enfermedad == otra) & (alertas.semana_key == semana) & (alertas.provincia_cod == sel)]
         filas = [("Semana consultada", etq_sem),
-                 ("Pronóstico para", carga.horizonte(h, semana)),
-                 ("Probabilidad de brote", f"{f.prob_brote * 100:.0f} %" if pd.notna(f.prob_brote) else "—")]
+                 ("Pronóstico para", carga.horizonte(h, semana))]
         if DENGUE and pd.notna(f.tasa_100k):
             filas.append(("Tasa estimada (regresión)", f'{carga.num(f.tasa_100k)} <span style="color:{T.INK_MUTED}">por 100 000</span>'))
-        if len(fo) and pd.notna(fo.iloc[0].nivel_riesgo):
-            filas.append((f"Nivel de {otra}", C.nivel_html(fo.iloc[0].nivel_riesgo)))
         C.ficha(filas)
         C.nota("«Brote» = superar el canal endémico de la provincia (media + 2 desviaciones estándar de esa semana "
                "del año en 2020–2024). Es una probabilidad, no una medida de gravedad clínica.")
@@ -186,7 +196,8 @@ with c_ficha, C.tarjeta("ficha_terr", "apila"):
 # ------------------------------------------------------------------ perfil de la provincia (pestañas)
 C.seccion_pagina(f"Perfil de {nombre}", "Lo que el modelo sabía al emitir el pronóstico, lo que predijo y lo observado.",
                  f"{T.REGION_NOMBRE[reg]} · {NOMBRE_ENF}")
-t_res, t_pro, t_his, t_amb = st.tabs(["Resumen", "Pronóstico de riesgo", "Historial de casos", "Condiciones ambientales"])
+t_res, t_pro, t_his, t_amb = st.tabs([":material/dashboard: Resumen", ":material/speed: Pronóstico de riesgo",
+                                     ":material/show_chart: Historial de casos", ":material/water_drop: Condiciones ambientales"])
 hp = h[h.codigo_provincia == sel].sort_values("semana_key") if h is not None else None
 anios_h = sorted(h.anio_epi.unique().tolist()) if h is not None else []
 
@@ -240,12 +251,22 @@ with t_res, C.tarjeta("perfil_resumen"):
             filas_html.append(f'<div class="ctx-fila"><span class="ctx-etq">Densidad poblacional (INEC)</span>'
                               f'<span class="ctx-val num">{carga.num(dens, 0)} <small>hab./km²</small></span>'
                               f'<span class="ctx-comp">puesto {int(rk.get(sel, 0))} de 24 provincias</span><span class="ctx-sp"></span></div>')
+        clave = [("cloud-rain", "Lluvia de la semana", "lluvia_mm", "mm", 0),
+                 ("droplets", "Humedad relativa", "humedad_relativa_media_pct", "%", 0),
+                 ("layers", "Agua superficial nueva", "s1_agua_nueva_pct", "% del área", 1),
+                 ("activity", "Tasa de dengue" if DENGUE else "Casos de leptospirosis", col_enf,
+                  "por 100 000" if DENGUE else "casos", 1 if DENGUE else 0)]
+        items = []
+        for ico, etq, col, uni, dec in clave:
+            v, ref = fila_t.get(col), (misma[col].mean() if col in misma else float("nan"))
+            items.append(C.comparacion_historica(ico, etq, v, ref, uni, dec))
+        C.html('<div class="cond-clave">' + "".join(items) + '</div>')
         C.html('<div class="ctx"><div class="ctx-fila cab"><span>Variable</span><span>Valor</span>'
                '<span>Comparación con la misma semana, 2020–2024</span><span>12 semanas hasta la consultada</span></div>'
                + "".join(filas_html) + "</div>")
-        C.nota("Estas cifras describen las condiciones de la provincia; no explican por sí solas por qué el modelo dio "
-               "esta probabilidad ni implican causa. La importancia de variables de Pronóstico de riesgo es global (de "
-               "todo el modelo), no una explicación para esta provincia. Los casos son por semana de reporte.")
+        C.html(f'<div class="ctx-aviso">{svg("info", 15)}<span><b>Contexto observado, no la explicación del modelo.</b> '
+               'No indica causa. La importancia de variables (Pronóstico › Detalles técnicos) es global. Casos por semana '
+               'de reporte.</span></div>')
 
 with t_pro, C.tarjeta("perfil_pronostico"):
     C.card_cab("Probabilidad de brote emitida cada semana",
@@ -257,8 +278,28 @@ with t_pro, C.tarjeta("perfil_pronostico"):
     st.plotly_chart(viz.serie_probabilidad(a_p, semana, umbral, alto=230, etiquetas=etqs), width="stretch", config=CFG,
                     key="terr_serie")
     if umbral:
-        C.nota(f"Modelo {umbral['algoritmo'].upper()} · umbral medio {umbral['medio'] * 100:.0f} % (mejor F2) · umbral alto "
-               f"{umbral['alto'] * 100:.0f} % (mejor F1), elegidos en la validación 2023–2024.")
+        regla = ("proporción de brotes del entrenamiento" if umbral.get("regla") == "proporcion"
+                 else "mejor F2 y mejor F1")
+        C.nota(f"Modelo {umbral['algoritmo'].upper()} · umbral medio {umbral['medio'] * 100:.0f} % · umbral alto "
+               f"{umbral['alto'] * 100:.0f} % ({regla}, elegidos en la validación 2023–2024).")
+
+    # Explicación local (SHAP): qué familias de variables subieron o bajaron ESTA probabilidad en el modelo
+    C.card_cab("Qué pesó en esta predicción",
+               f"Aporte de cada grupo de variables a la probabilidad de {etq_sem}, en puntos porcentuales. "
+               "Explica el cálculo del modelo, no las causas del brote.", C.origen("derivado", "SHAP sobre el modelo"))
+    sh = carga.shap(enfermedad)
+    f_sh = sh[(sh.provincia_cod == sel) & (sh.semana_key == semana)] if sh is not None else None
+    f_al = a[(a.provincia_cod == sel) & (a.semana_key == semana)]
+    if sh is None:
+        C.html('<div class="vacio">Aún no se han calculado las explicaciones (spark/explicar_shap.py).</div>')
+    elif f_sh.empty:
+        C.html('<div class="vacio">Sin explicación para esta provincia y semana.</div>')
+    elif len(f_al) and pd.notna(f_al.iloc[0].prob_brote) and abs(f_sh.iloc[0].prob_modelo - f_al.iloc[0].prob_brote) > 0.002:
+        # el CSV se generó con otra versión del modelo: no se muestra una explicación que no corresponde
+        C.html('<div class="vacio">La explicación guardada corresponde a otra versión del modelo; vuelve a correr '
+               'spark/explicar_shap.py.</div>')
+    else:
+        C.html(C.aportes_shap(f_sh.iloc[0], viz.nombre_variable))
     k_h = carga.horizonte_claves(h, semana)
     if hp is not None and k_h:
         with st.expander("Ver lo que se observó después (retrospectivo, no disponible al emitir)", icon=":material/history:"):

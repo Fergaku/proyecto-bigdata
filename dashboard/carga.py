@@ -86,6 +86,20 @@ def umbrales(enfermedad: str) -> dict | None:
             "alto": r.get("umbral_alto", r.get("umbral_alto_f1")), "regla": r.get("regla_umbrales", "fbeta")}
 
 
+@st.cache_data
+def _shap(ruta: str, mtime: float) -> pd.DataFrame:
+    d = pd.read_csv(ruta, dtype={"codigo_provincia": str})
+    d["provincia_cod"] = d.codigo_provincia.str.zfill(2)
+    d["semana_key"] = d.anio_epi.astype(int) * 100 + d.semana_epi.astype(int)
+    return d
+
+
+def shap(enfermedad: str) -> pd.DataFrame | None:
+    """Aportes SHAP por provincia-semana (spark/explicar_shap.py). None si aún no se ha corrido."""
+    ruta = METRICAS_DIR / f"shap_{'dengue' if enfermedad == 'dengue' else 'lepto'}_2025_2026.csv"
+    return _shap(str(ruta), ruta.stat().st_mtime) if ruta.exists() else None
+
+
 def pct_alto_prueba(enfermedad: str) -> float | None:
     """% de provincia-semanas de prueba (2025–2026, con etiqueta) que el modelo pone en «alto».
     Se deduce de las métricas: marcadas = VP / precisión = recall · prevalencia · n / precisión."""

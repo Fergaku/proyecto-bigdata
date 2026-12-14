@@ -253,8 +253,12 @@ def leyenda_riesgo(conteo: dict | None = None, niveles=("bajo", "medio", "alto",
     for n in niveles:
         if n == "sin dato" and conteo is not None and not conteo.get(n):
             continue  # solo se muestra si hay provincias sin dato
-        items.append(item_leyenda(T.RIESGO[n], f"Riesgo {n}" if n != "sin dato" else "Sin dato",
-                                  conteo.get(n, 0) if conteo is not None else None, T.RIESGO_FORMA[n]))
+        if n == "sin dato":
+            items.append(item_leyenda("#FFFFFF", "Sin dato", conteo.get(n, 0) if conteo is not None else None,
+                                      borde=T.CONTORNO))
+        else:
+            items.append(item_leyenda(T.RIESGO[n], f"Riesgo {n}", conteo.get(n, 0) if conteo is not None else None,
+                                      T.RIESGO_FORMA[n]))
     leyenda(items)
 
 
@@ -270,13 +274,21 @@ def franja(celdas: list[dict]):
 
 
 # ================================================================== mini-visuales (SVG en línea, datos reales)
-def puntos24(colores: list[str], titulo: str, n: int | None = None) -> str:
-    """Un punto por provincia (12 por fila); el color marca las que cumplen la condición del indicador."""
+def puntos24(colores: list[str | None], titulo: str, n: int | None = None, nombres: list[str] | None = None) -> str:
+    """Un punto por provincia (12 por fila). Relleno = cumple la condición del indicador; None = anillo con contorno
+    (mismo patrón que las rejillas de Confiabilidad, contraste ≥ 3:1). `nombres` añade un tooltip por punto."""
     r, paso = 4.2, 12.5
     cols = min(12, len(colores))
     filas = (len(colores) + 11) // 12
-    circ = "".join(f'<circle cx="{6 + (i % 12) * paso:.1f}" cy="{6 + (i // 12) * paso:.1f}" r="{r}" fill="{c}"/>'
-                   for i, c in enumerate(colores))
+
+    def punto(i, c):
+        cx, cy = 6 + (i % 12) * paso, 6 + (i // 12) * paso
+        forma = (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{c}"/>' if c else
+                 f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r - .75:.2f}" fill="none" stroke="{T.CONTORNO}" stroke-width="1.3"/>')
+        if nombres and i < len(nombres):
+            return f'<g><title>{escape(nombres[i])}</title>{forma}</g>'
+        return forma
+    circ = "".join(punto(i, c) for i, c in enumerate(colores))
     return (f'<svg class="mini" width="{cols * paso + 2:.0f}" height="{filas * paso + 1:.0f}" role="img" '
             f'aria-label="{escape(titulo)}"><title>{escape(titulo)}</title>{circ}</svg>')
 
@@ -376,7 +388,8 @@ def anillo(pct: float, color: str, centro: str, sub: str = "", tam: int = 148) -
             f'font-family="Geist, -apple-system, sans-serif">{escape(sub)}</text></svg>')
 
 
-def ranking(filas: list[dict], columnas: list[tuple[str, str]], seleccion: str | None = None, corte: int | None = None):
+def ranking(filas: list[dict], columnas: list[tuple[str, str]], seleccion: str | None = None, corte: int | None = None,
+            marcas: list[tuple[float, str]] = (), titulo_barra: str = ""):
     """Tabla de lectura (no hoja de cálculo): posición, provincia, nivel con forma, barra y cifra.
     filas: [{cod, pos, prov, nivel, barra (0–1), color, celdas{col: html}}]; columnas: [(clave, título)].
     corte: dibuja una línea tras esa posición (p. ej. las 5 prioritarias)."""
@@ -384,12 +397,14 @@ def ranking(filas: list[dict], columnas: list[tuple[str, str]], seleccion: str |
     cuerpo = []
     for f in filas:
         celdas = "".join(f'<td class="{"n" if k != "nivel" else ""}">{f["celdas"].get(k, "")}</td>' for k, _ in columnas)
-        barra = f'<div class="barra"><i style="width:{max(2, f["barra"] * 100):.0f}%;background:{f["color"]}"></i></div>'
+        cortes = "".join(f'<b style="left:{m * 100:.1f}%" title="{escape(t)}"></b>' for m, t in marcas if m)
+        barra = (f'<div class="barra" title="{escape(f["prov"])}: {f["barra"] * 100:.0f} % (escala 0–100 %)">'
+                 f'<i style="width:{max(1.5, f["barra"] * 100):.1f}%;background:{f["color"]}"></i>{cortes}</div>')
         clases = " ".join(c for c in ("sel" if f["cod"] == seleccion else "", "top" if corte and f["pos"] <= corte else "",
                                       "corte" if corte and f["pos"] == corte else "") if c)
         cuerpo.append(f'<tr class="{clases}"><td class="pos">{f["pos"]}</td>'
-                      f'<td class="prov">{f["prov"]}</td><td style="width:22%">{barra}</td>{celdas}</tr>')
-    html(f'<table class="ranking"><thead><tr><th></th><th>Provincia</th><th></th>{cab}</tr></thead>'
+                      f'<td class="prov">{f["prov"]}</td><td style="width:34%">{barra}</td>{celdas}</tr>')
+    html(f'<table class="ranking"><thead><tr><th></th><th>Provincia</th><th>{titulo_barra}</th>{cab}</tr></thead>'
          f'<tbody>{"".join(cuerpo)}</tbody></table>')
 
 
@@ -405,7 +420,7 @@ def rejilla_unidades(n_lleno: int, color: str, color_vacio: str, titulo: str, fo
         if i < n_lleno:
             celdas.append(f'<circle cx="{cx}" cy="{cy}" r="5.2" fill="{color}"/>')
         else:
-            celdas.append(f'<circle cx="{cx}" cy="{cy}" r="4.4" fill="none" stroke="{color_vacio}" stroke-width="1.6"/>')
+            celdas.append(f'<circle cx="{cx}" cy="{cy}" r="4.4" fill="none" stroke="{T.CONTORNO}" stroke-width="1.6"/>')
     return (f'<svg class="rejilla" viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="{escape(titulo)}">'
             f'<title>{escape(titulo)}</title>{"".join(celdas)}</svg>')
 
@@ -554,3 +569,123 @@ def kpi_franja(celdas: list[dict]):
                    f'{c.get("lateral", "")}</div><div class="kfr-det">{c.get("detalle", "")}</div>'
                    f'<div class="kfr-pie">{c.get("pie", "")}</div></div>')
     html(f'<div class="kfr">{"".join(out)}</div>')
+
+
+def barra_umbrales(prob: float | None, medio: float | None, alto: float | None, compacta: bool = False,
+                   etiqueta: str = "") -> str:
+    """Escala fija 0–100 % con los tramos bajo / medio / alto del modelo y un marcador en la probabilidad.
+    Los cortes vienen de las métricas reales (carga.umbrales); si faltan, no se dibuja nada."""
+    if medio is None or alto is None:
+        return ""
+    m, a = max(0.0, min(1.0, float(medio))), max(0.0, min(1.0, float(alto)))
+    tramos = [("bajo", 0.0, m), ("medio", m, a), ("alto", a, 1.0)]
+    seg = "".join(f'<i class="bu-seg" style="left:{i * 100:.2f}%;width:{(f - i) * 100:.2f}%;background:{T.RIESGO[n]}" '
+                  f'title="Riesgo {n}: {i * 100:.0f}–{f * 100:.0f} %"></i>' for n, i, f in tramos if f > i)
+    if 0 < m < a < 1 and a - m < 0.09:  # cortes muy próximos: una sola etiqueta para que no se encimen
+        cortes = (f'<span class="bu-corte bu-tick" style="left:{m * 100:.2f}%"></span>'
+                  f'<span class="bu-corte bu-junta" style="left:{a * 100:.2f}%">'
+                  f'{m * 100:.0f} | {a * 100:.0f} %</span>')
+    else:
+        cortes = "".join(f'<span class="bu-corte" style="left:{v * 100:.2f}%">{v * 100:.0f} %</span>'
+                         for v in sorted({m, a}) if 0 < v < 1)
+    cero = '<span class="bu-0">0 %</span>' if not (0 < m < 0.07) else ""
+    marca = ""
+    if prob is not None and pd.notna(prob):
+        p = max(0.0, min(1.0, float(prob)))
+        marca = (f'<span class="bu-marca" style="left:{p * 100:.2f}%"><b>{etiqueta or f"{p * 100:.0f} %"}</b></span>')
+    return (f'<div class="bu{" bu-compacta" if compacta else ""}" role="img" aria-label="Escala de riesgo 0 a 100 %: '
+            f'medio desde {m * 100:.0f} %, alto desde {a * 100:.0f} %'
+            + (f', probabilidad {float(prob) * 100:.0f} %' if prob is not None and pd.notna(prob) else "") + '">'
+            f'<div class="bu-pista">{seg}{marca}</div><div class="bu-ejes">{cero}{cortes}'
+            f'<span class="bu-100">100 %</span></div></div>')
+
+
+def comparacion_historica(icono: str, etiqueta: str, valor, ref, unidad: str, dec: int = 0) -> str:
+    """Indicador compacto: valor de la semana y barra frente al promedio 2020–2024 de esa misma semana (marca vertical).
+    Sin promedio no se dibuja la comparación; sin valor se dice «sin dato» (no se confunde con cero)."""
+    from carga import num  # import local para no crear dependencia circular
+    if valor is None or pd.isna(valor):
+        cuerpo = '<span class="cc-val sd">sin dato</span>'
+        barra = ""
+        dif_txt = ""
+    else:
+        cuerpo = f'<span class="cc-val num">{num(valor, dec)}<small>{unidad}</small></span>'
+        barra, dif_txt = "", ""
+        if ref is not None and pd.notna(ref) and ref > 0:
+            tope = max(float(valor), float(ref)) * 1.25 or 1
+            dif = (float(valor) - float(ref)) / float(ref)
+            arriba = dif >= 0.05
+            abajo = dif <= -0.05
+            color = T.LAVENDER if arriba else T.TURQUESA if abajo else T.INK_2  # sin semáforo: arriba del promedio no es «riesgo»
+            barra = (f'<div class="cc-barra" title="Promedio 2020–2024 de esta semana: {num(ref, dec)} {unidad}">'
+                     f'<i style="width:{float(valor) / tope * 100:.1f}%;background:{color}"></i>'
+                     f'<b style="left:{float(ref) / tope * 100:.1f}%"></b></div>')
+            flecha = svg("arrow-up", 13) if arriba else svg("arrow-down", 13) if abajo else svg("minus", 13)
+            dif_txt = (f'<span class="cc-dif">{flecha}{"+" if dif >= 0 else "−"}{abs(dif) * 100:.0f} % vs. promedio'
+                       f' ({num(ref, dec)})</span>' if (arriba or abajo) else
+                       f'<span class="cc-dif">{flecha}similar al promedio ({num(ref, dec)})</span>')
+    return (f'<div class="cc"><div class="cc-etq">{svg(icono, 16)}{escape(etiqueta)}</div>{cuerpo}{barra}{dif_txt}</div>')
+
+
+FAMILIAS_SHAP = {  # mismas familias que spark/explicar_shap.py
+    "casos_recientes": "Casos de las últimas semanas", "canal_endemico": "Posición en el canal endémico",
+    "lluvia": "Lluvia", "temperatura": "Temperatura", "humedad": "Humedad",
+    "agua_superficial": "Agua superficial (Sentinel-1)", "densidad_poblacional": "Densidad poblacional",
+    "epoca_del_anio": "Época del año", "datos_faltantes": "Datos faltantes", "provincia": "Provincia (efecto propio)",
+}
+
+
+def aportes_shap(fila: pd.Series, nombre_var, n: int = 5) -> str:
+    """Barras divergentes con los aportes SHAP por familia de variables: cuánto sube (lavanda, a la derecha) o baja
+    (turquesa, a la izquierda) cada familia la probabilidad respecto del punto de partida del modelo.
+    La suma de todas las barras + punto de partida = probabilidad (se comprobó en explicar_shap.py)."""
+    fams = {k[8:]: float(v) for k, v in fila.items() if k.startswith("familia_") and pd.notna(v)}
+    orden = sorted(fams, key=lambda k: -abs(fams[k]))
+    filas = [(FAMILIAS_SHAP.get(k, k), fams[k], k) for k in orden[:n]]
+    resto = orden[n:]
+    if resto:
+        filas.append((f"Otras {len(resto)} familias", sum(fams[k] for k in resto), None))
+    tope = max((abs(v) for _, v, _ in filas), default=0) or 1
+
+    def detalle(fam):  # tooltip: variables de la familia con su valor y su aporte
+        from carga import num
+        if fam is None:
+            return ", ".join(FAMILIAS_SHAP.get(k, k) for k in resto)
+        if fam == "provincia":
+            return "Lo que el modelo aprendió de la provincia en sí (no es una variable medida)"
+        vs = [(k[5:], float(v)) for k, v in fila.items() if k.startswith("shap_") and pd.notna(v) and _de_familia(k[5:], fam)]
+        partes = []
+        for var, a in sorted(vs, key=lambda x: -abs(x[1]))[:4]:
+            val = fila.get(f"valor_{var}")
+            v_txt = "sin dato (se usó la mediana)" if val is None or pd.isna(val) else num(val, 1)
+            partes.append(f"{nombre_var(var)}: {v_txt} → {pts(a)} pts")
+        return " · ".join(partes)
+
+    def pts(v):
+        return f"{'+' if v >= 0 else '−'}{abs(v) * 100:.1f}".replace(".", ",")
+
+    cuerpo = []
+    for etq, v, fam in filas:
+        ancho = abs(v) / tope * 50
+        color = T.LAVENDER if v >= 0 else T.TURQUESA
+        lado = f"left:50%;width:{ancho:.1f}%" if v >= 0 else f"left:{50 - ancho:.1f}%;width:{ancho:.1f}%"
+        cuerpo.append(f'<div class="sh-fila" title="{escape(detalle(fam))}"><span class="sh-etq">{escape(etq)}</span>'
+                      f'<span class="sh-pista"><i style="{lado};background:{color}"></i></span>'
+                      f'<span class="sh-val num">{pts(v)}<small> pts</small></span></div>')
+    base, prob = float(fila.valor_base), float(fila.prob_modelo)
+    cab = (f'<div class="sh-cab"><span>Punto de partida <b class="num">{base * 100:.0f} %</b></span>'
+           f'<span class="sh-ley"><i style="background:{T.LAVENDER}"></i>sube <i style="background:{T.TURQUESA}"></i>baja</span>'
+           f'<span>Probabilidad <b class="num">{prob * 100:.0f} %</b></span></div>')
+    return (f'<div class="shap" role="img" aria-label="Aportes a la probabilidad: '
+            + escape("; ".join(f"{e} {pts(v)} puntos" for e, v, _ in filas)) + f'">{cab}{"".join(cuerpo)}</div>')
+
+
+_PREFIJOS_FAMILIA = {
+    "casos_recientes": ("dengue_tasa", "lepto_casos"), "canal_endemico": ("dengue_exceso", "lepto_exceso"),
+    "lluvia": ("lluvia",), "temperatura": ("temperatura",), "humedad": ("humedad",), "agua_superficial": ("s1_agua",),
+    "densidad_poblacional": ("densidad",), "epoca_del_anio": ("semana_",), "datos_faltantes": ("falta_",),
+}
+
+
+def _de_familia(var: str, fam: str) -> bool:
+    return var.startswith(_PREFIJOS_FAMILIA.get(fam, ("\0",)))

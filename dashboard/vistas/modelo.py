@@ -79,7 +79,8 @@ EVENTO = (f"la {'tasa de dengue' if DENGUE else 'cantidad de casos de leptospiro
           "endémico (media + 2 desviaciones estándar de esa semana del año en 2020–2024) en al menos una de las semanas "
           "2 a 4 siguientes")
 
-t1, t2, t3 = st.tabs(["Pronóstico por provincia", "Confiabilidad", "Detalles técnicos"])
+t1, t2, t3 = st.tabs([":material/speed: Pronóstico por provincia", ":material/verified: Confiabilidad",
+                     ":material/tune: Detalles técnicos"])
 
 # ================================================================== 1 · pronóstico por provincia
 with t1:
@@ -108,6 +109,7 @@ with t1:
                        f'semanas después de la semana consultada. Es una probabilidad de que ocurra el evento, no una medida '
                        f'de su gravedad clínica.'
                        + ('' if fuente == "kafka" else ' En modo demostración la cifra es sintética.') + '</p></div></div>')
+                C.html(C.barra_umbrales(float(f.prob_brote), u_medio, u_alto))
                 puesto = int(a.index[a.provincia_cod == cod][0]) + 1
                 cifras = []
                 cifras.append(("Puesto nacional", f'{puesto}<small>de 24</small>', "por probabilidad de brote"))
@@ -127,6 +129,7 @@ with t1:
                     for e, v, s in cifras) + "</div>")
         with c2, C.tarjeta("pron_que"):
             C.card_cab("¿Qué significa cada nivel?", "Reglas fijas del modelo, iguales para todas las provincias.")
+            C.html(C.barra_umbrales(None, u_medio, u_alto))
             filas = [("alto", "Alto", f"Probabilidad de brote de {u_alto * 100:.0f} % o más (" +
                       (f"marca el {PREV * 100:.0f} % de provincia-semanas con más probabilidad, la frecuencia de brotes de "
                        "2020–2024)." if PROPORCION else "umbral que maximiza F1 en la validación 2023–2024).")),

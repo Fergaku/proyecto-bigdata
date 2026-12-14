@@ -1,0 +1,47 @@
+{
+  "metodo": "TreeSHAP exacto (shap.TreeExplainer) sobre el modelo MLlib guardado",
+  "shap_version": "0.49.1",
+  "particion": "prueba",
+  "enfermedades": {
+    "dengue": {
+      "modelo": "rf",
+      "filas": 2520,
+      "valor_base": 0.1331,
+      "error_aditividad_max": 1.3322676295501878e-15,
+      "umbral_medio": 0.2215,
+      "umbral_alto": 0.2652,
+      "importancia_media_abs_por_familia": {
+        "familia_canal_endemico": 0.0631,
+        "familia_casos_recientes": 0.0434,
+        "familia_humedad": 0.018,
+        "familia_temperatura": 0.0157,
+        "familia_densidad_poblacional": 0.01,
+        "familia_provincia": 0.0079,
+        "familia_epoca_del_anio": 0.0056,
+        "familia_lluvia": 0.0055,
+        "familia_agua_superficial": 0.0045,
+        "familia_datos_faltantes": 0.0007
+      }
+    },
+    "lepto": {
+      "modelo": "rf",
+      "filas": 2520,
+      "valor_base": 0.1217,
+      "error_aditividad_max": 3.3306690738754696e-16,
+      "umbral_medio": 0.01,
+      "umbral_alto": 0.11,
+      "importancia_media_abs_por_familia": {
+        "familia_casos_recientes": 0.0566,
+        "familia_humedad": 0.0098,
+        "familia_temperatura": 0.0086,
+        "familia_canal_endemico": 0.0063,
+        "familia_epoca_del_anio": 0.0048,
+        "familia_agua_superficial": 0.0038,
+        "familia_provincia": 0.0035,
+        "familia_lluvia": 0.0032,
+        "familia_densidad_poblacional": 0.003,
+        "familia_datos_faltantes": 0.0002
+      }
+    }
+  }
+}

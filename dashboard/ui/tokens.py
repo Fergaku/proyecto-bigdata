@@ -22,6 +22,7 @@ INK_2 = "#4A4458"           # texto secundario (8,4:1)
 INK_MUTED = "#6B6578"       # notas, ejes, etiquetas (5,1:1 sobre blanco)
 LINE = "#EAE3DC"            # bordes de tarjeta y separadores
 LINE_STRONG = "#D6CDC6"     # bordes de controles
+CONTORNO = "#857C92"        # contorno de marcas vacías / sin dato (≥3,3:1 sobre todos los fondos pastel, WCAG 1.4.11)
 FILL_HOVER = "rgba(31,26,43,.04)"
 FILL_PRESS = "rgba(31,26,43,.08)"
 

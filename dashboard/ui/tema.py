@@ -36,7 +36,7 @@ def css(compacta: bool = False, activa: str = "general") -> str:
     iconos_nav += (f"\n{sel} {{ background: var(--lav-bg); box-shadow: none; }}"
                    f"\n{sel}::before {{ background-color: var(--pri) !important; }}"
                    f"\n{sel} p {{ color: var(--lav-ink) !important; font-weight: 600 !important; }}")
-    ancho = 92 if compacta else 292  # incluye 14 px de margen a cada lado de la tarjeta
+    ancho = 100 if compacta else 292  # incluye 14 px de margen a cada lado de la tarjeta
     base = f"""
 <style>
 :root {{
@@ -197,12 +197,18 @@ div[class*="st-key-filtros"] [data-testid="stHorizontalBlock"] {{ gap: {E['md']}
 [data-testid="stSliderThumbValue"], [data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] {{ color: var(--ink-2) !important;
   font-family: var(--ui) !important; font-size: 12.5px !important; }}
 /* pestañas: texto + subrayado, claramente distintas de los filtros */
-[data-testid="stTabs"] [data-baseweb="tab-list"] {{ gap: {E['lg']}px; }}
-[data-testid="stTabs"] button[role="tab"] {{ padding: 0 0 10px 0; }}
-[data-testid="stTabs"] button[role="tab"] p {{ font-size: 15px; font-weight: 500; color: var(--muted); }}
-[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {{ color: var(--ink); font-weight: 600; }}
-[data-testid="stTabs"] button[role="tab"]:hover p {{ color: var(--ink); }}
-[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{ background: var(--pri) !important; height: 2px; }}
+/* Subpestañas: navegación entre secciones (distinta del control segmentado de filtros y de las capas del mapa) */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {{ gap: 4px; }}
+[data-testid="stTabs"] [role="tab"] {{ padding: 9px 14px 11px; border-radius: 10px 10px 0 0; transition: background .15s ease, color .15s ease; }}
+[data-testid="stTabs"] [role="tab"] p {{ font-size: 15px; font-weight: 500; color: var(--ink-2); }}
+[data-testid="stTabs"] [role="tab"] [data-testid="stIconMaterial"] {{ color: var(--muted); font-size: 19px; }}
+[data-testid="stTabs"] [role="tab"]:hover {{ background: var(--surface-2); }}
+[data-testid="stTabs"] [role="tab"]:hover p {{ color: var(--ink); }}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {{ background: var(--lav-bg); }}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p {{ color: var(--lav-ink); font-weight: 600; }}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] [data-testid="stIconMaterial"] {{ color: var(--lav-ink); }}
+[data-testid="stTabs"] [role="tab"]:focus-visible {{ outline: 2px solid var(--pri); outline-offset: 2px; }}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{ background: var(--lav-ink) !important; height: 3px; border-radius: 2px; }}
 [data-testid="stTabs"] [data-baseweb="tab-border"] {{ background: var(--line) !important; }}
 [data-testid="stTabs"] [data-baseweb="tab-panel"] {{ padding-top: {E['lg']}px; }}
 /* multiselección */
@@ -311,7 +317,75 @@ svg.mini {{ display:block; overflow: visible; }}
 .ranking tr.sel td {{ border-bottom-color: transparent; }}
 .ranking tr.sel td:first-child {{ border-radius: 10px 0 0 10px; }}
 .ranking tr.sel td:last-child {{ border-radius: 0 10px 10px 0; }}
-.ranking .barra {{ height: 6px; border-radius: 3px; background: #EFEFF2; min-width: 60px; overflow: hidden; }}
+.ranking .barra {{ position: relative; height: 6px; border-radius: 3px; background: #ECE6E0; min-width: 60px; }}
+.ranking .barra b {{ position: absolute; top: -3px; width: 1.5px; height: 12px; background: {T.CONTORNO}; border-radius: 1px; }}
+/* escala de umbrales 0–100 % (bajo / medio / alto) con marcador de la probabilidad */
+.bu {{ margin: 30px 4px 6px; }}
+.bu-pista {{ position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); }}
+.bu-seg {{ position: absolute; top: 0; height: 100%; opacity: .9; }}
+.bu-seg:first-child {{ border-radius: 6px 0 0 6px; }}
+.bu-seg:last-of-type {{ border-radius: 0 6px 6px 0; }}
+.bu-marca {{ position: absolute; top: -7px; width: 3px; height: 26px; margin-left: -1.5px; background: var(--ink); border-radius: 2px;
+  box-shadow: 0 0 0 2px #fff; }}
+.bu-marca b {{ position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 15px; font-weight: 700;
+  color: var(--ink); white-space: nowrap; font-feature-settings: "tnum"; }}
+.bu-ejes {{ position: relative; height: 18px; margin-top: 6px; font-size: 12px; color: var(--ink-2); font-feature-settings: "tnum"; }}
+.bu-ejes span {{ position: absolute; top: 0; white-space: nowrap; }}
+.bu-corte {{ transform: translateX(-50%); }}
+.bu-corte::before {{ content: ""; position: absolute; left: 50%; top: -8px; width: 1.5px; height: 7px; background: {T.CONTORNO}; }}
+.bu-junta {{ transform: none !important; margin-left: -4px; }}
+.bu-junta::before {{ left: 4px !important; }}
+.bu-0 {{ left: 0; }} .bu-100 {{ right: 0; }}
+.bu-compacta {{ margin: 24px 2px 2px; }}
+.bu-compacta .bu-pista {{ height: 8px; }}
+.bu-compacta .bu-marca {{ height: 20px; top: -6px; }}
+.bu-compacta .bu-marca b {{ font-size: 13px; bottom: 23px; }}
+/* ficha provincial: probabilidad protagonista, escala de umbrales y comparación entre enfermedades */
+.ficha-prob {{ display: flex; align-items: center; gap: 14px; margin: 10px 0 2px; }}
+.fp-num {{ font-size: 46px; font-weight: 700; line-height: 1; color: var(--ink); letter-spacing: -.02em; }}
+.fp-num small {{ font-size: 20px; font-weight: 600; margin-left: 2px; color: var(--ink-2); }}
+.fp-txt {{ display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }}
+.ficha-comp {{ margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }}
+.fc-tit {{ font-size: 12.5px; color: var(--ink-2); font-weight: 500; margin-bottom: 2px; }}
+.fc-enf {{ padding: 4px 0 2px; opacity: .8; }}
+.fc-enf.act {{ opacity: 1; }}
+.fc-cab {{ display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink); }}
+/* condiciones clave frente al promedio histórico (franja sin tarjetas) */
+.cond-clave {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 4px 0 18px; }}
+.cc {{ padding: 4px 18px 6px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }}
+.cc:first-child {{ border-left: 0; padding-left: 0; }}
+.cc-etq {{ display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); font-weight: 500; }}
+.cc-etq svg {{ color: var(--muted); }}
+.cc-val {{ font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.1; }}
+.cc-val small {{ font-size: 13px; font-weight: 500; color: var(--ink-2); margin-left: 4px; }}
+.cc-val.sd {{ font-size: 15px; font-weight: 500; color: var(--muted); font-style: italic; }}
+.cc-barra {{ position: relative; height: 6px; border-radius: 3px; background: var(--surface-2); max-width: 220px; }}
+.cc-barra i {{ display: block; height: 100%; border-radius: 3px; }}
+.shap {{ display: flex; flex-direction: column; gap: 7px; margin: 6px 0 4px; max-width: 760px; }}
+.sh-cab {{ display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--ink-2);
+          padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 2px; }}
+.sh-cab b {{ color: var(--ink); font-size: 15px; font-weight: 600; margin-left: 4px; }}
+.sh-ley {{ display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; }}
+.sh-ley i {{ display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }}
+.sh-fila {{ display: grid; grid-template-columns: minmax(150px, 34%) 1fr 76px; align-items: center; gap: 12px; font-size: 13.5px; }}
+.sh-etq {{ color: var(--ink); }}
+.sh-pista {{ position: relative; height: 12px; }}
+.sh-pista::before {{ content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: {T.CONTORNO}; }}
+.sh-pista i {{ position: absolute; top: 0; height: 100%; border-radius: 3px; min-width: 2px; }}
+.sh-val {{ text-align: right; color: var(--ink); font-weight: 600; }}
+.sh-val small {{ color: var(--ink-2); font-weight: 400; }}
+@media (max-width: 760px) {{ .sh-fila {{ grid-template-columns: 120px 1fr 64px; gap: 8px; }} }}
+.cc-barra b {{ position: absolute; top: -4px; width: 2px; height: 14px; margin-left: -1px; background: var(--ink); border-radius: 1px; }}
+.cc-dif {{ display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--ink-2); font-feature-settings: "tnum"; }}
+.ctx-aviso {{ display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 12.5px; color: var(--ink-2); }}
+.ctx-aviso svg {{ color: var(--lav-ink); flex: none; margin-top: 2px; }}
+@media (max-width: 1100px) {{ .cond-clave {{ grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }}
+  .cc:nth-child(3) {{ border-left: 0; padding-left: 0; }} }}
+@media (max-width: 1180px) {{ [data-testid="stButtonGroup"] button {{ padding-left: 7px !important; padding-right: 7px !important; }}
+  [data-testid="stButtonGroup"] button p {{ font-size: 13px !important; }} }}
+.rank-esc {{ font-size: 12px; color: var(--muted); margin: 6px 10px 4px; }}
+.rank-esc b {{ color: {T.CONTORNO}; font-weight: 700; }}
+.st-key-kpis7 .kpi-ley > span, .kpi-ley > span {{ display: inline-flex !important; align-items: center; gap: 6px; }}
 .ranking .barra i {{ display:block; height: 100%; border-radius: 3px; }}
 .ranking th, .ranking td, .ranking tr, .ranking {{ border-left: none !important; border-right: none !important; border-top: none !important; }}
 .ranking tr {{ background: transparent !important; }}
@@ -353,6 +427,8 @@ svg.rejilla {{ display:block; }}
 .ficha dt {{ color: var(--ink-2); padding: 9px 16px 9px 0; border-top: 1px solid #F0F0F3; }}
 .ficha dd {{ white-space: nowrap; margin: 0; padding: 9px 0; border-top: 1px solid #F0F0F3; color: var(--ink); font-weight: 500;
   font-feature-settings: "tnum"; text-align: right; }}
+[data-testid="stExpander"] .ficha {{ grid-template-columns: minmax(120px, 34%) 1fr; }}
+[data-testid="stExpander"] .ficha dd {{ white-space: normal; text-align: left; font-weight: 400; color: var(--ink-2); }}
 .prov-region {{ font-size: 13.5px; color: var(--muted); font-weight: 500; }}
 .prov-nombre {{ font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--ink); margin-top: 4px; }}
 .nivel-chip {{ display:inline-flex; align-items:center; gap: 6px; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 4px 12px; margin-top: 8px; }}
@@ -484,11 +560,15 @@ div[class*="st-key-cardnoticia"] {{ min-height: 100%; }}
 
 /* pestañas (Streamlit ≥ 1.5x: react-aria) */
 [data-testid="stTabs"] [role="tablist"] {{ gap: {E['lg']}px; border-bottom: 1px solid var(--line); }}
-[data-testid="stTab"] {{ padding: 0 0 10px 0 !important; }}
-[data-testid="stTab"] p {{ font-size: 15px !important; font-weight: 500 !important; color: var(--muted) !important; }}
-[data-testid="stTab"][aria-selected="true"] p {{ color: var(--ink) !important; font-weight: 600 !important; }}
+[data-testid="stTab"] {{ padding: 9px 14px 11px !important; border-radius: 10px 10px 0 0; transition: background .15s ease; }}
+[data-testid="stTab"] p {{ font-size: 15px !important; font-weight: 500 !important; color: var(--ink-2) !important; }}
+[data-testid="stTab"] [data-testid="stIconMaterial"] {{ color: var(--muted) !important; }}
+[data-testid="stTab"]:hover {{ background: var(--surface-2); }}
 [data-testid="stTab"]:hover p {{ color: var(--ink) !important; }}
-[data-testid="stTab"] .react-aria-SelectionIndicator {{ background: var(--pri) !important; height: 2.5px !important; border-radius: 2px; }}
+[data-testid="stTab"][aria-selected="true"] {{ background: var(--lav-bg); }}
+[data-testid="stTab"][aria-selected="true"] p, [data-testid="stTab"][aria-selected="true"] [data-testid="stIconMaterial"] {{ color: var(--lav-ink) !important; font-weight: 600 !important; }}
+[data-testid="stTab"]:focus-visible {{ outline: 2px solid var(--pri); outline-offset: 2px; }}
+[data-testid="stTab"] .react-aria-SelectionIndicator {{ background: var(--lav-ink) !important; height: 3px !important; border-radius: 2px; }}
 [data-testid="stTabs"] [role="tabpanel"] {{ padding-top: {E['lg']}px; }}
 /* tarjetas de una misma fila con la misma altura */
 [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:only-child:has(> div[class*="st-key-card"]) {{
@@ -547,10 +627,10 @@ div[class*="st-key-cardnoticia"] {{ min-height: 100%; }}
 .sb-mini {{ display:none; }}
 .prop-glosa {{ margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }}
 .prop-glosa b {{ color: var(--ink); font-weight: 600; }}
-.kpi-ley {{ display:flex; flex-wrap: wrap; align-items:center; gap: 6px; font-size: 12px; color: var(--muted);
+.kpi-ley {{ display:flex; flex-wrap: wrap; align-items:center; gap: 6px 18px; font-size: 12.5px; color: var(--ink-2);
   margin: 14px 20px 0 20px; padding-top: 12px; border-top: 1px solid var(--line); }}
 .kpi-ley .sep {{ width: 16px; }}
-.kpi-ley svg {{ vertical-align: middle; }}
+.kpi-ley svg {{ vertical-align: middle; display: inline-block !important; flex: none; }}
 .kpi-sec {{ color: var(--muted); font-weight: 400; }}
 div[class*="st-key-limite_"] {{ background: #FDF3E4; border-radius: 8px; padding: 8px 10px; gap: 2px !important; margin-top: 8px; }}
 div[class*="st-key-limite_"] [data-testid="stPageLink"] a {{ padding: 0 !important; min-height: 0; margin-left: 0; }}
@@ -606,7 +686,7 @@ div[class*="st-key-card_kpis"] {{ padding: 16px 8px 14px 8px !important; }}
 .kpi-ley {{ margin-top: 10px; padding-top: 9px; }}
 .kfr-pie {{ margin-top: 4px; }}
 .st-key-acciones_pagina button p, div[class*="st-key-reset_"] button p {{ white-space: nowrap; }}
-@media (max-width: 1320px) {{ .st-key-acciones_pagina button {{ padding-left: 10px !important; padding-right: 10px !important; }} }}
+@media (max-width: 1320px) {{ .st-key-acciones_pagina button {{ padding-left: 7px !important; padding-right: 7px !important; }} }}
 .kfr-val small {{ display:inline-block; max-width: 150px; overflow:hidden; text-overflow: ellipsis; vertical-align: baseline; }}
 .kfr-fila .spark {{ flex: 0 0 auto; }}
 /* ================================================================ v7 · identidad v3 sobre la estructura actual */
@@ -632,7 +712,19 @@ div[class*="st-key-cardapila_mapa"], div[class*="st-key-cardapila_ranking"], div
 div[class*="st-key-card_noticia"] {{ background: transparent !important; border: 0 !important; box-shadow: none !important;
   padding: 0 !important; border-radius: 0 !important; }}
 div[class*="st-key-card_conjunta"] {{ border-top: 1px solid var(--line-strong) !important; padding-top: 22px !important; }}
-div[class*="st-key-card_noticia"] {{ border-top: 2px solid var(--ink) !important; padding-top: 14px !important; }}
+/* «Esta semana en Ecuador»: tarjetas con la misma forma y fondos suaves que los KPI de arriba (pedido de Pau, 14-dic) */
+div.st-key-card_noticia_cambios, div.st-key-card_noticia_region, div.st-key-card_noticia_lluvia {{ border-radius: 12px !important;
+  padding: 16px 18px !important; height: 100%; }}
+div.st-key-card_noticia_cambios {{ background: {T.LAVENDER_BG} !important; }}
+div.st-key-card_noticia_region {{ background: #F8E9EC !important; }}
+div.st-key-card_noticia_lluvia {{ background: {T.TURQUESA_BG} !important; }}
+div[class*="st-key-card_noticia"] .bc-pista {{ background: rgba(255,255,255,.75); }}
+div[class*="st-key-card_noticia"] .noticia-tit.peq {{ margin-top: 10px; }}
+div[class*="st-key-card_noticia"] .noticia-vis {{ margin-top: 16px; }}
+@media (max-width: 1180px) {{
+  div.st-key-card_noticia_cambios, div.st-key-card_noticia_region, div.st-key-card_noticia_lluvia {{ padding: 14px 14px !important; }}
+  div[class*="st-key-card_noticia"] .bc-fila {{ grid-template-columns: 60px 1fr auto; gap: 6px; }} }}
+div[class*="st-key-card_noticia"] .bc-val, div[class*="st-key-card_noticia"] .bc-fila > span:last-child {{ white-space: nowrap; }}
 .st-key-acciones_pagina button {{ min-height: 34px !important; height: 34px; padding: 0 12px !important; }}
 .st-key-acciones_pagina button p {{ font-size: 13.5px !important; }}
 .st-key-acciones_pagina button[data-testid="stBaseButton-tertiary"] p {{ text-decoration: none !important; color: var(--ink-2); }}
@@ -668,6 +760,35 @@ div[class*="st-key-card_noticia"] {{ border-top: 2px solid var(--ink) !important
 .sb-mini-ico i {{ position:absolute; right: -3px; top: -2px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #fff; }}
 .sb-mini-txt {{ font-size: 10.5px; line-height: 1.15; color: var(--sb-muted); text-align:center; max-width: 52px; word-break: normal; }}
 .st-key-sb_fuente {{ width: 60px; margin-left: auto; margin-right: auto; padding: 10px 4px !important; }}
+/* Plegada (pedido de Pau, 14-dic): columna de 48 px real, iconos centrados, 20 px y separados por 6 px */
+[data-testid="stSidebarUserContent"] {{ padding: 18px 0 !important; width: 100% !important; margin: 0 !important; box-sizing: border-box; }}
+[data-testid="stSidebarUserContent"] > div, [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"],
+[data-testid="stSidebarUserContent"] [data-testid="stLayoutWrapper"] {{ width: 100% !important; min-width: 0 !important; }}
+[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {{ align-items: center; gap: 8px !important; }}
+[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"] {{ width: 100% !important; display: flex; justify-content: center; }}
+[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(.sb-grupo) {{ min-height: 0 !important; }}
+[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has([data-testid="stPageLink"]) {{ height: 44px !important;
+  min-height: 44px !important; margin: 0 !important; }}
+[data-testid="stLayoutWrapper"]:has(> .st-key-sb_fuente) {{ display: flex !important; justify-content: center !important; }}
+.st-key-sb_fuente {{ flex: 0 0 44px !important; max-width: 44px !important; min-height: 44px !important; }}
+.st-key-sb_cab {{ align-items: center !important; gap: 10px !important; }}
+.st-key-ico_sb_toggle {{ display: flex; justify-content: center; width: 100%; }}
+.st-key-ico_sb_toggle button {{ width: 44px !important; height: 44px !important; min-height: 44px !important; padding: 0 !important;
+  border-radius: 12px !important; justify-content: center !important; }}
+.st-key-ico_sb_toggle button:hover {{ background: var(--bg) !important; }}
+.st-key-ico_sb_toggle button span {{ width: auto !important; min-width: 0 !important; gap: 0 !important; justify-content: center; }}
+.st-key-ico_sb_toggle button [data-testid="stMarkdownContainer"] {{ display: none !important; }}
+.st-key-ico_sb_toggle [data-testid="stIconMaterial"] {{ font-size: 21px !important; width: 21px; height: 21px; color: var(--sb-txt); font-variation-settings: "wght" 300; }}
+[data-testid="stSidebar"] [data-testid="stPageLink"] {{ width: 44px; }}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a {{ width: 44px !important; height: 44px; min-height: 44px; margin: 0 auto; }}
+.sb-sep {{ width: 28px; margin: 10px auto !important; }}
+.st-key-sb_fuente {{ width: 44px !important; height: 44px; padding: 0 !important; margin-top: 18px !important; border-radius: 12px;
+  display: flex !important; align-items: center !important; justify-content: center !important; }}
+.st-key-sb_fuente [data-testid="stVerticalBlock"] {{ gap: 0 !important; }}
+.sb-mini {{ gap: 0; }}
+.sb-mini-txt {{ display: none; }}
+.sb-mini-ico svg {{ width: 20px; height: 20px; }}
+.sb-mini-ico i {{ right: -4px; top: -3px; width: 9px; height: 9px; }}
 </style>
 """
     return base
@@ -679,7 +800,7 @@ def aplicar(compacta: bool = False, activa: str = "general"):
 
 def _plantilla() -> go.layout.Template:
     t = go.layout.Template()
-    eje = dict(tickfont=dict(family=T.FUENTE_UI, color=T.INK_MUTED, size=11.5), title=dict(font=dict(size=12, color=T.INK_MUTED)))
+    eje = dict(tickfont=dict(family=T.FUENTE_UI, color=T.INK_2, size=12), title=dict(font=dict(size=12, color=T.INK_MUTED)))
     t.layout = go.Layout(
         font=dict(family=T.FUENTE_UI, color=T.INK_2, size=12),
         separators=", ",  # coma decimal y espacio de miles (es-EC)
