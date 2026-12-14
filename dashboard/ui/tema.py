@@ -33,10 +33,10 @@ def css(compacta: bool = False, activa: str = "general") -> str:
     iconos_nav = "\n".join(
         f'[data-testid="stPageLink"] a[href="{_href(ruta)}"] {{ --ico: url("{data_uri(ico)}"); }}' for ruta, ico in ICONOS_NAV.items())
     sel = f'[data-testid="stPageLink"] a[href="{_href(activa)}"]'
-    iconos_nav += (f"\n{sel} {{ background: var(--surface); box-shadow: 0 1px 2px rgba(16,34,47,.06), 0 4px 12px rgba(11,114,162,.08); }}"
+    iconos_nav += (f"\n{sel} {{ background: var(--lav-bg); box-shadow: none; }}"
                    f"\n{sel}::before {{ background-color: var(--pri) !important; }}"
-                   f"\n{sel} p {{ color: var(--ink) !important; font-weight: 600 !important; }}")
-    ancho = 76 if compacta else 264
+                   f"\n{sel} p {{ color: var(--lav-ink) !important; font-weight: 600 !important; }}")
+    ancho = 92 if compacta else 292  # incluye 14 px de margen a cada lado de la tarjeta
     base = f"""
 <style>
 :root {{
@@ -54,11 +54,7 @@ def css(compacta: bool = False, activa: str = "general") -> str:
   --sombra:{T.SOMBRA}; --h-ctl:{T.ALTO_CONTROL}px;
 }}
 html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiased; }}
-.stApp {{ background:
-  radial-gradient(900px 420px at 18% -120px, rgba(79,184,230,.16), transparent 70%),
-  radial-gradient(760px 380px at 92% -80px, rgba(26,166,175,.10), transparent 70%),
-  radial-gradient(600px 300px at 60% 0, rgba(242,208,169,.16), transparent 70%), var(--bg) !important;
-  background-attachment: fixed !important; }}
+.stApp {{ background: var(--bg) !important; }}
 [data-testid="stMain"], [data-testid="stAppViewContainer"] {{ background: transparent !important; }}
 /* ---------- lienzo: márgenes exteriores 32/40 px y 24 px entre bloques de primer nivel */
 .block-container {{ padding: 40px 48px 64px 48px !important; max-width: 1440px; }}
@@ -92,20 +88,20 @@ html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiase
 [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {{ gap: 4px; }}
 .marca {{ display:flex; align-items:center; gap: 12px; padding: 0 4px; min-height: 44px; }}
 .marca .logo {{ width: 38px; height: 38px; border-radius: 11px; display:flex; flex: 0 0 38px;
-  box-shadow: 0 6px 16px rgba(79,184,230,.30), 0 1px 2px rgba(16,34,47,.10); }}
+  box-shadow: 0 6px 16px rgba(142,125,190,.30), 0 1px 2px rgba(31,26,43,.10); }}
 .marca .logo svg {{ display:block; width: 38px; height: 38px; }}
 .marca > div:last-child {{ min-width: 0; }}
 .marca b {{ display:block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 18px; font-weight: 650;
   letter-spacing: -.02em; color: var(--ink); line-height: 1.15; }}
 .marca span {{ display:block; white-space: nowrap; font-size: 12.5px; color: var(--sb-muted); line-height: 1.35; margin-top: 2px; }}
 .st-key-sb_cab {{ flex-direction: row !important; align-items: center; justify-content: space-between; margin-bottom: {E['lg']}px;
-  padding-bottom: {E['lg']}px; border-bottom: 1px solid rgba(11,114,162,.12); }}
+  padding-bottom: {E['lg']}px; border-bottom: 1px solid rgba(91,74,155,.12); }}
 .st-key-sb_cab button[data-testid="stBaseButton-tertiary"] {{ color: var(--sb-muted) !important; }}
-.st-key-sb_cab button[data-testid="stBaseButton-tertiary"]:hover {{ background: rgba(11,114,162,.08) !important; color: var(--ink) !important; }}
+.st-key-sb_cab button[data-testid="stBaseButton-tertiary"]:hover {{ background: rgba(91,74,155,.08) !important; color: var(--ink) !important; }}
 .st-key-sb_cab > div:first-child {{ flex: 1; min-width: 0; }}
 .st-key-sb_cab > div:last-child {{ flex: 0 0 auto; width: auto !important; }}
 .sb-grupo {{ font-size: 12.5px; font-weight: 600; color: var(--sb-muted); padding: {E['xs']}px 12px {E['xs']}px 12px; }}
-.sb-sep {{ height: 1px; background: rgba(11,114,162,.12); margin: {E['md']}px 4px; }}
+.sb-sep {{ height: 1px; background: rgba(91,74,155,.12); margin: {E['md']}px 4px; }}
 [data-testid="stPageLink"] a {{ display:flex; align-items:center; gap: 12px; padding: 0 12px !important; min-height: 40px;
   border-radius: var(--r-ctl); color: var(--sb-txt); text-decoration: none; transition: background-color .12s ease; }}
 [data-testid="stPageLink"] a::before {{ content:""; flex: 0 0 18px; width:18px; height:18px; background-color: var(--sb-muted);
@@ -121,7 +117,7 @@ html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiase
 [data-testid="stPageLink"] a[aria-current="page"] span, [data-testid="stPageLink"] a[aria-current="page"] p {{ color: var(--ink); font-weight: 600; }}
 [data-testid="stPageLink"] [data-testid="stIconMaterial"] {{ display:none; }}
 /* tarjeta de la fuente, abajo de la navegación */
-.st-key-sb_fuente {{ margin-top: {E['lg']}px; background: rgba(255,255,255,.75); border: 1px solid rgba(11,114,162,.12);
+.st-key-sb_fuente {{ margin-top: {E['lg']}px; background: rgba(255,255,255,.75); border: 1px solid rgba(91,74,155,.12);
   border-radius: var(--r-card); padding: {E['md']}px; gap: {E['sm']}px !important; }}
 .sb-tit {{ display:flex; align-items:center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }}
 .sb-tit svg {{ color: var(--pri); }}
@@ -129,7 +125,7 @@ html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiase
   padding: {E['sm']}px 2px 0 2px; border-top: 1px solid var(--line); margin-top: {E['sm']}px; }}
 .sb-estado-linea {{ display:flex; align-items:center; gap: 8px; font-size: 13px; color: var(--sb-txt); }}
 .sb-estado-linea i {{ width: 8px; height: 8px; border-radius: 50%; display:inline-block; flex: 0 0 8px;
-  box-shadow: 0 0 0 3px rgba(16,34,47,.06); }}
+  box-shadow: 0 0 0 3px rgba(31,26,43,.06); }}
 .sb-estado-linea b {{ font-weight: 600; }}
 .sb-fila {{ display:flex; gap: 8px; align-items:flex-start; }}
 .sb-fila svg {{ flex: 0 0 14px; margin-top: 1px; color: var(--sb-muted); }}
@@ -183,7 +179,7 @@ div[class*="st-key-filtros"] [data-testid="stHorizontalBlock"] {{ gap: {E['md']}
 [data-baseweb="select"] > div {{ min-height: var(--h-ctl); border-radius: var(--r-ctl) !important; border-color: var(--line-strong) !important;
   background: var(--surface) !important; font-size: 14px; }}
 [data-baseweb="select"] > div:hover {{ border-color: var(--pri-suave) !important; }}
-[data-baseweb="select"] > div:focus-within {{ border-color: var(--celeste) !important; box-shadow: 0 0 0 3px rgba(79,184,230,.22); }}
+[data-baseweb="select"] > div:focus-within {{ border-color: var(--celeste) !important; box-shadow: 0 0 0 3px rgba(142,125,190,.22); }}
 /* control segmentado (enfermedad, capas): pista celeste pálida y selección blanca con texto celeste profundo */
 [data-testid="stButtonGroup"] > div {{ background: var(--pri-bg); border-radius: 12px; padding: 3px; gap: 2px; display: inline-flex; flex-wrap: nowrap; }}
 [data-testid="stButtonGroup"] button {{ border: none !important; background: transparent !important; border-radius: 9px !important;
@@ -191,7 +187,7 @@ div[class*="st-key-filtros"] [data-testid="stHorizontalBlock"] {{ gap: {E['md']}
 [data-testid="stButtonGroup"] button p {{ font-size: 13.5px; font-weight: 500; white-space: nowrap; }}
 [data-testid="stButtonGroup"] button:hover {{ background: rgba(255,255,255,.7) !important; color: var(--pri-osc) !important; }}
 [data-testid="stButtonGroup"] button[aria-checked="true"] {{ background: var(--surface) !important; color: var(--pri-osc) !important;
-  box-shadow: 0 1px 2px rgba(16,34,47,.08), 0 2px 8px rgba(79,184,230,.25) !important; }}
+  box-shadow: 0 1px 2px rgba(31,26,43,.08), 0 2px 8px rgba(142,125,190,.25) !important; }}
 [data-testid="stButtonGroup"] button[aria-checked="true"] p {{ color: var(--pri-osc) !important; }}
 [data-testid="stButtonGroup"] button[aria-checked="true"] p {{ font-weight: 600; }}
 [data-testid="stButtonGroup"] button:focus-visible {{ outline: 2px solid var(--foco) !important; outline-offset: 1px; }}
@@ -230,7 +226,7 @@ div[class*="st-key-filtros"] [data-testid="stHorizontalBlock"] {{ gap: {E['md']}
   transition: background-color .12s ease, border-color .12s ease, transform .06s ease; box-shadow: none; }}
 .stButton button p, .stDownloadButton button p {{ font-size: 13.5px !important; font-weight: 500 !important; }}
 button[data-testid="stBaseButton-primary"] {{ background: var(--pri-fill) !important; border: 1px solid var(--pri-suave) !important;
-  color: var(--pri-osc) !important; box-shadow: 0 2px 8px rgba(79,184,230,.18) !important; }}
+  color: var(--pri-osc) !important; box-shadow: 0 2px 8px rgba(142,125,190,.18) !important; }}
 button[data-testid="stBaseButton-primary"] p, button[data-testid="stBaseButton-primary"] [data-testid="stIconMaterial"] {{
   color: var(--pri-osc) !important; font-weight: 600 !important; }}
 button[data-testid="stBaseButton-primary"]:hover {{ background: var(--pri-suave) !important; border-color: var(--celeste) !important; }}
@@ -422,17 +418,20 @@ svg.rejilla {{ display:block; }}
 [data-testid="stElementContainer"]:has(.splash) {{ position: absolute !important; height: 0 !important; }}
 .splash {{ position: fixed; inset: 0; z-index: 1000000; display:flex; align-items:center; justify-content:center;
   background:
-    radial-gradient(600px 480px at 12% 18%, rgba(26,166,175,.14), transparent 70%),
+    radial-gradient(600px 480px at 12% 18%, rgba(90,163,148,.14), transparent 70%),
     radial-gradient(640px 520px at 88% 80%, rgba(242,176,120,.22), transparent 70%),
-    radial-gradient(700px 520px at 80% 10%, rgba(79,184,230,.22), transparent 70%),
-    linear-gradient(180deg, #F7F9FD 0%, #F3F6FB 100%);
-  animation: splash-fuera .55s ease 2.3s forwards; }}
+    radial-gradient(700px 520px at 80% 10%, rgba(142,125,190,.22), transparent 70%),
+    linear-gradient(180deg, #FBF8F4 0%, #F4ECE3 100%);
+  animation: splash-fuera .3s ease 15s forwards; }}  /* respaldo: inicio.py la retira al terminar la carga */
+.splash.fuera {{ animation: splash-fuera .5s ease forwards; }}
+.splash.fuera .splash-marca, .splash.fuera .splash-titulo, .splash.fuera .splash-eslogan {{ animation: none !important; }}
+.splash.fuera .splash-msg {{ animation: splash-late 1.6s ease-in-out infinite; }}
 .splash-centro {{ display:flex; flex-direction:column; align-items:center; text-align:center; padding: 24px; }}
 .splash-marca {{ position: relative; width: 128px; height: 128px; margin-bottom: 36px;
   animation: splash-entra .6s cubic-bezier(.2,.8,.2,1) both; }}
 .splash-anillo {{ position:absolute; inset: 0; width: 128px; height: 128px; animation: splash-gira 1.1s linear infinite; }}
 .splash-logo {{ position:absolute; left: 50%; top: 50%; width: 72px; height: 72px; transform: translate(-50%,-50%);
-  filter: drop-shadow(0 10px 22px rgba(79,184,230,.38)); }}
+  filter: drop-shadow(0 10px 22px rgba(142,125,190,.38)); }}
 .splash-titulo {{ font-size: 40px; font-weight: 650; letter-spacing: -.03em; color: var(--ink); line-height: 1.1;
   animation: splash-sube .6s cubic-bezier(.2,.8,.2,1) .12s both; }}
 .splash-eslogan {{ font-size: 16px; color: var(--ink-2); margin-top: 10px; animation: splash-sube .6s cubic-bezier(.2,.8,.2,1) .22s both; }}
@@ -445,7 +444,7 @@ svg.rejilla {{ display:block; }}
 @keyframes splash-fuera {{ to {{ opacity: 0; visibility: hidden; pointer-events: none; }} }}
 @media (prefers-reduced-motion: reduce) {{
   .splash-anillo, .splash-msg {{ animation: none; }}
-  .splash {{ animation: splash-fuera .01s linear 1.6s forwards; }}
+  .splash.fuera {{ animation: splash-fuera .01s linear forwards; }}
 }}
 .seccion-pagina h2 {{ font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); margin: 6px 0 0 0;
   padding: 0; line-height: 1.25; }}
@@ -608,6 +607,49 @@ div[class*="st-key-card_kpis"] {{ padding: 16px 8px 14px 8px !important; }}
 .kfr-pie {{ margin-top: 4px; }}
 .st-key-acciones_pagina button p, div[class*="st-key-reset_"] button p {{ white-space: nowrap; }}
 @media (max-width: 1320px) {{ .st-key-acciones_pagina button {{ padding-left: 10px !important; padding-right: 10px !important; }} }}
+.kfr-val small {{ display:inline-block; max-width: 150px; overflow:hidden; text-overflow: ellipsis; vertical-align: baseline; }}
+.kfr-fila .spark {{ flex: 0 0 auto; }}
+/* ================================================================ v7 · identidad v3 sobre la estructura actual */
+.cab7-ctx {{ font-size: 13px; font-weight: 500; color: var(--lav-ink); margin-bottom: 4px; }}
+.cab7 .titulo-pagina {{ font-weight: 600; letter-spacing: -.03em; }}
+.cab7 .subtitulo-pagina {{ margin-top: 2px; }}
+.cab7-meta {{ display:flex; flex-wrap: wrap; align-items:center; gap: 4px 10px; margin-top: 8px; font-size: 13px;
+  color: var(--muted); font-variant-numeric: tabular-nums; }}
+.cab7-meta b {{ color: var(--ink); font-weight: 500; }}
+.cab7-meta svg {{ vertical-align: -2px; color: var(--lav-ink); }}
+.cab7-meta .div {{ width: 1px; height: 14px; background: var(--line-strong); }}
+.st-key-acciones_pagina {{ margin-top: 2px; }}
+/* KPI: cuatro tarjetas con fondo semántico (riesgo alto, medio, cambio, lluvia) */
+.st-key-kpis7 .kfr {{ gap: 14px; }}
+.st-key-kpis7 .kfr-c {{ border-left: 0; border-radius: 12px; padding: 16px 18px 14px 18px; }}
+.st-key-kpis7 .kfr-c:nth-child(1) {{ background: #F8E9EC; }}
+.st-key-kpis7 .kfr-c:nth-child(2) {{ background: #FBEBD8; }}
+.st-key-kpis7 .kfr-c:nth-child(3) {{ background: {T.LAVENDER_BG}; }}
+.st-key-kpis7 .kfr-c:nth-child(4) {{ background: {T.TURQUESA_BG}; }}
+.st-key-kpis7 .kpi-ley {{ margin: 10px 2px 0 2px; padding-top: 0; border-top: 0; }}
+/* menos contenedores: mapa, ranking y secciones van sobre el fondo, agrupados por espacio y divisores */
+div[class*="st-key-cardapila_mapa"], div[class*="st-key-cardapila_ranking"], div[class*="st-key-card_conjunta"],
+div[class*="st-key-card_noticia"] {{ background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; border-radius: 0 !important; }}
+div[class*="st-key-card_conjunta"] {{ border-top: 1px solid var(--line-strong) !important; padding-top: 22px !important; }}
+div[class*="st-key-card_noticia"] {{ border-top: 2px solid var(--ink) !important; padding-top: 14px !important; }}
+.st-key-acciones_pagina button {{ min-height: 34px !important; height: 34px; padding: 0 12px !important; }}
+.st-key-acciones_pagina button p {{ font-size: 13.5px !important; }}
+.st-key-acciones_pagina button[data-testid="stBaseButton-tertiary"] p {{ text-decoration: none !important; color: var(--ink-2); }}
+.st-key-kpis7 .kfr-c {{ min-width: 0; overflow: hidden; }}
+@media (max-width: 1360px) {{ .st-key-kpis7 .kfr-fila .spark {{ display: none; }} }}
+/* barra lateral como tarjeta flotante (inspirada en Schaman, con la paleta de Vigía) */
+[data-testid="stSidebar"] {{ background: var(--bg) !important; border-right: 0 !important; }}
+[data-testid="stSidebarResizeHandle"] {{ display: none !important; }}
+[data-testid="stSidebar"] > div:not([data-testid]) {{ background: transparent !important; border: 0 !important; box-shadow: none !important; }}
+[data-testid="stSidebarContent"] {{ margin: 14px; width: calc(100% - 28px) !important; height: calc(100vh - 28px); background: var(--surface) !important;
+  border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 1px 2px rgba(31,26,43,.04), 0 10px 28px rgba(31,26,43,.05);
+  overflow-y: auto; }}
+.st-key-sb_cab {{ border-bottom-color: var(--line) !important; }}
+.sb-sep {{ background: var(--line) !important; }}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {{ background: var(--bg); }}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a {{ border-radius: 12px; }}
+.st-key-sb_fuente {{ background: var(--surface-2) !important; border: 0 !important; }}
 </style>
 """
     if compacta:
@@ -675,9 +717,9 @@ dataframeHeaderBackgroundColor = "#FFFFFF"
 showWidgetBorder = true
 baseRadius = "{T.RADIO['control']}px"
 baseFontSize = 14
-font = "Geist:{T.URL_UI}"
-headingFont = "Geist:{T.URL_UI}"
-codeFont = "Geist Mono:{T.URL_MONO}"
+font = "IBM Plex Sans:{T.URL_UI}"
+headingFont = "IBM Plex Sans:{T.URL_UI}"
+codeFont = "IBM Plex Mono:{T.URL_MONO}"
 
 [theme.sidebar]
 backgroundColor = "{T.SIDEBAR}"

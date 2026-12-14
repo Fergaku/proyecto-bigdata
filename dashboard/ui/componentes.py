@@ -36,9 +36,10 @@ def logo_svg(tam: int = 36, id_: str = "lg") -> str:
             f'{_degradado(id_)}<rect width="24" height="24" rx="6.5" fill="url(#{id_})"/>{_simbolo()}</svg>')
 
 
-def splash(mensaje: str = "Conectando con Kafka y preparando el panorama…"):
+def splash(mensaje: str = "Conectando con Kafka y preparando el panorama…", saliendo: bool = False, retraso: float = 0.0):
     """Pantalla de entrada (solo la primera carga de la sesión): degradado de color, logo en un anillo que gira,
-    nombre y estado. Es CSS puro: se desvanece sola y no bloquea la página que se dibuja debajo."""
+    nombre y estado. inicio.py la vuelve a dibujar con saliendo=True al terminar la carga real: entonces solo se
+    desvanece (sin repetir la entrada). Un respaldo de 15 s la retira si algo falla antes."""
     anillo = ('<svg class="splash-anillo" viewBox="0 0 120 120" aria-hidden="true">'
               '<defs><linearGradient id="sp_arco" x1="0" y1="0" x2="1" y2="1">'
               f'<stop offset="0" stop-color="{T.TURQUESA}"/><stop offset="1" stop-color="{T.CELESTE}"/></linearGradient></defs>'
@@ -48,7 +49,8 @@ def splash(mensaje: str = "Conectando con Kafka y preparando el panorama…"):
     centro = (f'<svg class="splash-logo" viewBox="0 0 24 24" aria-hidden="true">{_degradado("sp_lg")}'
               f'<circle cx="12" cy="12" r="12" fill="url(#sp_lg)"/>'
               f'<g transform="translate(4.2 4.1) scale(.65)">{_simbolo(1.9)}</g></svg>')
-    html(f'<div class="splash" role="status" aria-live="polite"><div class="splash-centro">'
+    estilo = f' style="animation-delay:{retraso:.2f}s"' if saliendo else ""
+    html(f'<div class="splash{" fuera" if saliendo else ""}"{estilo} role="status" aria-live="polite"><div class="splash-centro">'
          f'<div class="splash-marca">{anillo}{centro}</div>'
          f'<div class="splash-titulo">{escape(T.PRODUCTO)}</div>'
          f'<div class="splash-eslogan">Alerta temprana de dengue y leptospirosis en Ecuador</div>'
@@ -527,9 +529,9 @@ def limite(texto: str, enlace: str = "", pagina: str = ""):
             st.page_link(st.session_state["paginas"][pagina], label=enlace, icon=":material/arrow_forward:")
 
 
-def acerca_vigia():
+def acerca_vigia(width: str = "stretch"):
     """Panel bajo demanda: qué es Vigía, qué anticipa, con qué datos y cómo leer brote / alerta / riesgo."""
-    with st.popover("Acerca de Vigía", icon=":material/info:", width="stretch"):
+    with st.popover("Acerca de Vigía", icon=":material/info:", width=width):
         filas = [("activity", "Vigila", "Dengue y leptospirosis en las 24 provincias."),
                  ("calendar-days", "Anticipa", "Si una provincia superará su canal endémico en las semanas 2 a 4."),
                  ("database", "Usa", "Gacetas MSP, lluvia CHIRPS, clima ERA5, agua Sentinel-1, población INEC."),

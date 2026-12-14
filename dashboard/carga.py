@@ -82,7 +82,22 @@ def umbrales(enfermedad: str) -> dict | None:
         return None
     alg = m[clave].get("algoritmo_elegido", "rf")
     r = m[clave].get(alg, {})
-    return {"algoritmo": alg, "medio": r.get("umbral_medio_f2"), "alto": r.get("umbral_alto_f1")}
+    return {"algoritmo": alg, "medio": r.get("umbral_medio", r.get("umbral_medio_f2")),
+            "alto": r.get("umbral_alto", r.get("umbral_alto_f1")), "regla": r.get("regla_umbrales", "fbeta")}
+
+
+def pct_alto_prueba(enfermedad: str) -> float | None:
+    """% de provincia-semanas de prueba (2025–2026, con etiqueta) que el modelo pone en «alto».
+    Se deduce de las métricas: marcadas = VP / precisión = recall · prevalencia · n / precisión."""
+    m, _ = metricas()
+    clave = "dengue_brote" if enfermedad == "dengue" else "lepto_brote"
+    if not m or clave not in m:
+        return None
+    r = m[clave].get(m[clave].get("algoritmo_elegido", "rf"), {})
+    t = r.get("prueba_2025_2026_nivel_alto")
+    if not t or not t.get("precision"):
+        return None
+    return 100 * t["recall"] * t["prevalencia"] / t["precision"]
 
 
 def historico() -> pd.DataFrame | None:

@@ -195,9 +195,12 @@ services:
       KAFKA_TOPIC: alertas-riesgo
       DASHBOARD_FUENTE: kafka
       HISTORICO_PATH: /app/historico/provincia_semana.csv
+      METRICAS_DIR: /app/metricas
     volumes:
       - ./dashboard/data:/app/data   # GeoJSON de provincias sin reconstruir la imagen
       - ./data/processed/modelado:/app/historico:ro   # casos y lluvia observados (grafico casos vs lluvia)
+      - ./reports/modelos:/app/metricas:ro   # metricas y umbrales del modelo (vista Pronostico)
+      - ./data/processed/dimensions:/data/processed/dimensions:ro   # nombres/poblacion INEC por provincia
     depends_on:
       kafka:
         condition: service_healthy

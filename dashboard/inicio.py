@@ -13,6 +13,7 @@ Las versiones anteriores (app.py de Diego y tablero.py) siguen disponibles sin c
 from pathlib import Path
 
 import os
+import time
 import streamlit as st
 
 import carga
@@ -42,9 +43,14 @@ AYUDA = {"general": "Situación de las 24 provincias en la semana elegida",
 ss["paginas"] = PAGINAS
 pg = st.navigation(list(PAGINAS.values()), position="hidden")
 tema.aplicar(compacta, next((k for k, p in PAGINAS.items() if p.url_path == pg.url_path), "general"))
+# Pantalla de entrada: solo en la primera carga de la sesión. Se retira cuando termina la inicialización real
+# (alertas, consumidor de Kafka, histórico y la primera página dibujada), no con un temporizador.
+splash = None
 if not ss.get("splash_visto"):
     ss["splash_visto"] = True
-    C.splash()
+    splash, t_splash = st.empty(), time.monotonic()
+    with splash:
+        C.splash()
 
 
 def _plegar():
@@ -81,3 +87,8 @@ with tarjeta:
 
 ss["ctx"] = {"fuente": fuente, "alertas": alertas, "historico": h, "error": k.error if k else None, "consumidor": k}
 pg.run()
+if splash is not None:
+    # Se desvanece al terminar la carga, pero no antes de ~3 s para que su animación de entrada se vea completa
+    # (decisión de Pau, 14-dic). El retraso lo aplica el navegador (CSS): el servidor no espera.
+    with splash:
+        C.splash(saliendo=True, retraso=max(0.0, 3.0 - (time.monotonic() - t_splash)))

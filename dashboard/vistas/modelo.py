@@ -70,8 +70,10 @@ otro = "gbt" if algoritmo == "rf" else "rf"
 mod_medio = bloque[algoritmo]["prueba_2025_2026"]
 mod = bloque[algoritmo].get("prueba_2025_2026_nivel_alto", mod_medio)  # métricas de la alerta = nivel alto
 base = bloque["linea_base_prueba"]
-u_medio = bloque[algoritmo].get("umbral_medio_f2")
-u_alto = bloque[algoritmo].get("umbral_alto_f1", u_medio)
+u_medio = bloque[algoritmo].get("umbral_medio", bloque[algoritmo].get("umbral_medio_f2"))
+u_alto = bloque[algoritmo].get("umbral_alto", bloque[algoritmo].get("umbral_alto_f1", u_medio))
+PROPORCION = bloque[algoritmo].get("regla_umbrales") == "proporcion"
+PREV = bloque[algoritmo].get("prevalencia_entrenamiento") or 0
 umbral = u_alto
 EVENTO = (f"la {'tasa de dengue' if DENGUE else 'cantidad de casos de leptospirosis'} de la provincia supera su canal "
           "endémico (media + 2 desviaciones estándar de esa semana del año en 2020–2024) en al menos una de las semanas "
@@ -125,18 +127,23 @@ with t1:
                     for e, v, s in cifras) + "</div>")
         with c2, C.tarjeta("pron_que"):
             C.card_cab("¿Qué significa cada nivel?", "Reglas fijas del modelo, iguales para todas las provincias.")
-            filas = [("alto", "Alto", f"Probabilidad de brote de {u_alto * 100:.0f} % o más (umbral que maximiza F1 en "
-                                      "la validación 2023–2024)."),
-                     ("medio", "Medio", f"Entre {u_medio * 100:.0f} % y {u_alto * 100:.0f} % (umbral que maximiza F2: "
-                                        "prioriza no dejar pasar brotes)." if u_alto > u_medio else
+            filas = [("alto", "Alto", f"Probabilidad de brote de {u_alto * 100:.0f} % o más (" +
+                      (f"marca el {PREV * 100:.0f} % de provincia-semanas con más probabilidad, la frecuencia de brotes de "
+                       "2020–2024)." if PROPORCION else "umbral que maximiza F1 en la validación 2023–2024).")),
+                     ("medio", "Medio", f"Entre {u_medio * 100:.0f} % y {u_alto * 100:.0f} % (" +
+                      ("hasta el doble de esa proporción)." if PROPORCION else
+                       "umbral que maximiza F2: prioriza no dejar pasar brotes).") if u_alto > u_medio else
                       "En este modelo los dos umbrales coinciden, así que el nivel medio no aparece."),
                      ("bajo", "Bajo", f"Menos de {u_medio * 100:.0f} %.")]
             C.html('<ul class="lista">' + "".join(
                 f'<li><span class="forma" style="color:{T.RIESGO[n]}">{T.RIESGO_FORMA[n]}</span><div><b>{e}</b><span>{d}</span></div></li>'
                 for n, e, d in filas) + "</ul>")
+            pct = carga.pct_alto_prueba("dengue") if DENGUE else None
             C.nota(("Limitación: en dengue los umbrales elegidos son tan bajos que casi todas las provincias quedan en «alto» "
-                    "(99,6 % de las provincia-semanas de prueba). Para priorizar se usa el puesto en el ranking. "
-                    if DENGUE else "Los umbrales son bajos a propósito: en alerta temprana pesa más no dejar pasar un brote "
+                    f"({carga.num(pct, 1)} % de las provincia-semanas de prueba). Para priorizar se usa el puesto en el ranking. "
+                    if DENGUE and pct and pct > 80 else
+                    f"En la prueba 2025–2026, «alto» marcó el {carga.num(pct, 0)} % de las provincia-semanas. "
+                    if DENGUE and pct else "Los umbrales son bajos a propósito: en alerta temprana pesa más no dejar pasar un brote "
                     "que emitir una falsa alarma. ") + "Ver Confiabilidad."
                    + (" En modo demostración los niveles son sintéticos y no siguen estas reglas." if fuente == "demo" else ""))
 
@@ -225,7 +232,10 @@ with t2:
 with t3:
     with C.tarjeta("tec_resumen", "gris"):
         C.html(f'<div class="texto">Clasificador <b>{algoritmo.upper()}</b> de Spark MLlib. Hiperparámetros y umbrales '
-               f'(medio <b>{coma(u_medio)}</b>, mejor F2; alto <b>{coma(u_alto)}</b>, mejor F1) elegidos con validación móvil: '
+               f'(medio <b>{coma(u_medio)}</b>, alto <b>{coma(u_alto)}</b>; ' +
+               ("cortes por proporción: alto marca la frecuencia de brotes del entrenamiento y medio el doble, porque en la "
+                "validación 2023–2024 la prevalencia fue 58 % y F1/F2 marcaban casi todo" if PROPORCION else
+                "medio = mejor F2, alto = mejor F1") + ') elegidos con validación móvil: '
                f'ajuste hasta 2022 → valida 2023 y ajuste hasta 2023 → valida 2024, con el canal endémico de cada pliegue '
                f'calculado solo con años anteriores. Modelo final entrenado con 2020–2024 y evaluado una sola vez en 2025–2026 (<span class="num">{mod["n"]:,}</span> '
                f'provincia-semanas).</div>'.replace(",", " ")

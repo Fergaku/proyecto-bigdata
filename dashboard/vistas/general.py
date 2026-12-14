@@ -21,23 +21,35 @@ alertas, h, fuente = ctx["alertas"], ctx["historico"], ctx["fuente"]
 ss = st.session_state
 N = len(PROVINCIAS)
 
-cab = st.container()
-with C.barra_filtros("general", "se aplican a toda la página"):
-    f1, f2, f3 = st.columns([4, 4, 4], vertical_alignment="bottom")
+# Encabezado en una sola franja (identidad v3, decisión de Pau 14-dic): título y contexto a la izquierda,
+# filtros y acciones a la derecha. Sin tarjeta de filtros.
+izq, der = st.columns([5, 7], gap="large", vertical_alignment="top")
+with der:
+    f1, f2 = st.columns([5, 6], vertical_alignment="bottom")
     enfermedad = F.enfermedad(f1)
     semana, semanas = F.semana(f2, alertas, enfermedad)
-    if semana:
-        f3.markdown(f'<div class="filtro-info"><span><i class="ico-filtro">{svg("trending-up", 15)}</i>Pronóstico para</span>'
-                    f'<b>{carga.horizonte(h, semana)}</b></div>',
-                    unsafe_allow_html=True)
+    acciones = st.container(horizontal=True, horizontal_alignment="right", gap="small", key="acciones_pagina")
 DENGUE = enfermedad == "dengue"
 NOMBRE_ENF = "dengue" if DENGUE else "leptospirosis"
-with cab:
-    acciones = C.cabecera("layout-dashboard", "Monitoreo", "Panorama nacional",
-                          "Dónde podría haber un brote de dengue o leptospirosis en las próximas 2 a 4 semanas.", 4)
-    ac1, ac2 = acciones.columns([1, 1], gap="small")
-    with ac1:
-        C.acerca_vigia()
+
+
+def _restablecer():
+    for c in C.FILTROS_VISTA:
+        ss.pop(c, None)
+
+
+with izq:
+    meta = (f'<span>{carga.semana_legible(h, semana)}</span><span class="div"></span>'
+            f'<span>{svg("trending-up", 14)} Pronóstico para <b>{carga.horizonte(h, semana)}</b></span>' if semana else "")
+    C.html(f'<div class="cab7"><div class="cab7-ctx">{NOMBRE_ENF.capitalize()} · Ecuador, {N} provincias</div>'
+           f'<h1 class="titulo-pagina">Panorama nacional</h1>'
+           f'<div class="subtitulo-pagina">Dónde podría haber un brote en las próximas 2 a 4 semanas.</div>'
+           f'<div class="cab7-meta">{meta}</div></div>')
+with acciones:
+    st.button("Restablecer", key="btn_reset_general", type="tertiary", on_click=_restablecer, icon=":material/restart_alt:",
+              help="Volver a dengue y a la última semana disponible")
+    C.acerca_vigia(width="content")
+    ac2 = st.container()
 C.requiere_alertas(ctx, semana)
 C.aviso_fuente(fuente, ctx["error"])
 
@@ -58,7 +70,10 @@ hasta = carga.fechas_semana(h, semana).split("–")[-1].strip().rsplit(" ", 1)[0
 VACIO = "#E8E8ED"
 
 
-LIMITE_DENGUE = 99.6  # % de provincia-semanas de prueba 2025–2026 en «alto» (2 510 de 2 520; CANAL_ENDEMICO_RESULTADOS.md)
+# % de provincia-semanas de prueba 2025–2026 en «alto», deducido de las métricas vigentes (v2: ≈99 %).
+# Si el nivel «alto» satura (> 80 %), el dengue se prioriza por ranking y se muestra la nota de limitación.
+LIMITE_DENGUE = carga.pct_alto_prueba("dengue")
+SATURA = LIMITE_DENGUE is not None and LIMITE_DENGUE > 80
 
 
 def puntos(marcar: set, color: str, titulo: str) -> str:
@@ -84,7 +99,7 @@ tabla = pd.DataFrame({
     "fuente": "demostración (sintético)" if fuente == "demo" else "modelo vía Kafka (reproducción histórica)",
 }).dropna(axis=1, how="all")
 ac2.download_button("Exportar CSV", tabla.to_csv(index=False).encode("utf-8"), icon=":material/download:",
-                    file_name=f"panorama_{enfermedad}_{semana}.csv", mime="text/csv", type="secondary", width="stretch")
+                    file_name=f"panorama_{enfermedad}_{semana}.csv", mime="text/csv", type="secondary", width="content")
 
 # ================================================================== indicadores
 n_alto = conteo.get("alto", 0)
@@ -93,7 +108,7 @@ hay_previa = previa is not None and len(previa) > 0
 vs = f"vs. {ref_previa.replace('la semana del ', 'sem. del ')}" if hay_previa else ""
 celdas = []
 det = C.delta(n_alto - int((previa.nivel_riesgo == "alto").sum()), vs) if hay_previa else ""
-RANK = DENGUE and actual.prob_brote.notna().any()
+RANK = DENGUE and SATURA and actual.prob_brote.notna().any()
 if RANK:
     # Dengue: con los umbrales del modelo casi todo sale «alto» (LIMITE_DENGUE), así que la cifra útil es el top 5
     # del ranking por probabilidad (decisión de Pau, 14-dic: «Ranking + niveles con nota»).
@@ -173,10 +188,10 @@ else:
                        unidad="mm", detalle=det,
                        lateral=C.barras_mini(lluvia_rec, T.TURQUESA, "Lluvia media semanal, últimas 12 semanas", 84, 26),
                        pie=f'<span class="kpi-sec">media de las 24 provincias, CHIRPS</span>'))
-with C.tarjeta("kpis"):
+with st.container(key="kpis7"):
     C.kpi_franja(celdas)
-    C.html(f'<div class="kpi-ley">{C.puntos24(["#9AA4AE"] + [VACIO] * 3, "punto")} Cada punto, una provincia (ordenadas por '
-           f'probabilidad)<span class="sep"></span>{C.sparkline([1, 2, 1.5, 3], "#9AA4AE", "serie", 26, 12)} Últimas 12 '
+    C.html(f'<div class="kpi-ley">{C.puntos24(["#9AA4AE"], "punto lleno")} Provincia en ese nivel&nbsp;&nbsp;'
+           f'{C.puntos24([VACIO], "punto vacío")} Provincia fuera de él (24 puntos = 24 provincias)<span class="sep"></span>{C.sparkline([1, 2, 1.5, 3], "#9AA4AE", "serie", 26, 12)} Últimas 12 '
            f'semanas, hasta el {hasta}</div>')
 # ================================================================== mapa + ranking
 sel = ss.get("prov_sel") if ss.get("prov_sel") in PROVINCIAS else (actual.provincia_cod.iloc[0] if len(actual) else "09")
@@ -196,8 +211,8 @@ with c_mapa, C.tarjeta("mapa", "apila"):
 
 with c_rank, C.tarjeta("ranking", "apila"):
     C.card_cab("Prioridad de intervención", "Ordenadas por probabilidad de brote")
-    if DENGUE:
-        C.limite(f"<b>{carga.num(LIMITE_DENGUE)} %</b> de las semanas de prueba salen «alto» en dengue: el nivel distingue "
+    if DENGUE and SATURA:
+        C.limite(f"<b>{carga.num(LIMITE_DENGUE, 1)} %</b> de las semanas de prueba salen «alto» en dengue: el nivel distingue "
                  "poco. Prioriza por puesto.", "Ver por qué", "modelo")
     top10 = actual.head(10)
     tope = float(top10.valor.max() or 1)
@@ -209,7 +224,7 @@ with c_rank, C.tarjeta("ranking", "apila"):
         filas.append({"cod": r.provincia_cod, "pos": i, "prov": PROVINCIAS[r.provincia_cod][0].replace(
             "Santo Domingo de los Tsáchilas", "Sto. Domingo"), "barra": (r.valor or 0) / tope,
             "color": T.RIESGO[nivel], "celdas": celdas})
-    C.ranking(filas, [("nivel", "Nivel"), ("valor", "Prob.")], seleccion=sel, corte=5 if DENGUE else None)
+    C.ranking(filas, [("nivel", "Nivel"), ("valor", "Prob.")], seleccion=sel, corte=5 if DENGUE and SATURA else None)
     p1, p2 = st.columns([1, 1], vertical_alignment="bottom")
     opciones = list(actual.provincia_cod) + [c for c in PROVINCIAS if c not in set(actual.provincia_cod)]
     elegida = p1.selectbox("Provincia", opciones, index=opciones.index(sel), label_visibility="collapsed",

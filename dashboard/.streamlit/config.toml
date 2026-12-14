@@ -1,26 +1,26 @@
 # GENERADO por ui/tema.py desde ui/tokens.py. No editar a mano.
 [theme]
 base = "light"
-primaryColor = "#0B72A2"
-backgroundColor = "#F4F9FC"
+primaryColor = "#5B4A9B"
+backgroundColor = "#FAF7F3"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#10222F"
-linkColor = "#10222F"
-borderColor = "#C8D8E3"
+textColor = "#1F1A2B"
+linkColor = "#1F1A2B"
+borderColor = "#D6CDC6"
 dataframeBorderColor = "#EFEFF2"
 dataframeHeaderBackgroundColor = "#FFFFFF"
 showWidgetBorder = true
 baseRadius = "10px"
 baseFontSize = 14
-font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
-headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
-codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+headingFont = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
 
 [theme.sidebar]
-backgroundColor = "#EEF8FD"
+backgroundColor = "#F6EFE7"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#17324A"
-borderColor = "#C8D8E3"
+textColor = "#2A2436"
+borderColor = "#D6CDC6"
 
 [server]
 headless = true
