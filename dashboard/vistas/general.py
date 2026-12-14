@@ -93,27 +93,68 @@ hay_previa = previa is not None and len(previa) > 0
 vs = f"vs. {ref_previa.replace('la semana del ', 'sem. del ')}" if hay_previa else ""
 celdas = []
 det = C.delta(n_alto - int((previa.nivel_riesgo == "alto").sum()), vs) if hay_previa else ""
-celdas.append(dict(icono="triangle-alert", color=T.RIESGO_INK["alto"], etiqueta="Riesgo alto", valor=str(n_alto),
-                   unidad=f"de {N}", detalle=det,
-                   lateral=spark(serie_conteo("alto"), T.RIESGO["alto"], "Provincias en riesgo alto, últimas 12 semanas"),
-                   pie=puntos(altos, T.RIESGO["alto"], f"{n_alto} de {N} provincias en riesgo alto")))
-marc = set(actual.provincia_cod[actual.nivel_riesgo == "medio"])
-det = C.delta(len(marc) - int((previa.nivel_riesgo == "medio").sum()), vs) if hay_previa else ""
-celdas.append(dict(icono="activity", color=T.RIESGO_INK["medio"], etiqueta="Riesgo medio", valor=str(len(marc)),
-                   unidad=f"de {N}", detalle=det,
-                   lateral=spark(serie_conteo("medio"), T.RIESGO["medio"], "Provincias en riesgo medio, últimas 12 semanas"),
-                   pie=puntos(marc, T.RIESGO["medio"], f"{len(marc)} de {N} provincias en riesgo medio")))
-if hay_previa:
-    antes = previa.set_index("provincia_cod").nivel_riesgo.map(RANGO)
-    ahora = actual.set_index("provincia_cod").nivel_riesgo.map(RANGO)
-    dif = (ahora - antes.reindex(ahora.index)).dropna()
-    suben = set(dif[dif > 0].index)
-    celdas.append(dict(icono="trending-up", color=T.LAVENDER_INK, etiqueta="Subieron de nivel", valor=str(len(suben)),
-                       unidad=f"de {N}", detalle=f'<span class="kpi-sec">{int((dif < 0).sum())} bajaron · {vs}</span>',
-                       pie=puntos(suben, T.LAVENDER_INK, f"{len(suben)} provincias subieron de nivel")))
+RANK = DENGUE and actual.prob_brote.notna().any()
+if RANK:
+    # Dengue: con los umbrales del modelo casi todo sale «alto» (LIMITE_DENGUE), así que la cifra útil es el top 5
+    # del ranking por probabilidad (decisión de Pau, 14-dic: «Ranking + niveles con nota»).
+    top = actual.dropna(subset=["prob_brote"]).head(5)
+    p1, p5 = top.prob_brote.iloc[0] * 100, top.prob_brote.iloc[-1] * 100
+    nom1 = PROVINCIAS[top.provincia_cod.iloc[0]][0].replace("Santo Domingo de los Tsáchilas", "Sto. Domingo")
+    pmax = a[a.semana_key.isin(recientes)].groupby("semana_key").prob_brote.max().reindex(recientes).mul(100).tolist()
+    celdas.append(dict(icono="triangle-alert", color=T.RIESGO_INK["alto"], etiqueta="Top 5 por probabilidad",
+                       valor=f"{p1:.0f} %", unidad=nom1,
+                       detalle=f'<span class="kpi-sec">1.º–5.º: {p1:.0f}–{p5:.0f} % · {n_alto}/{N} en alto</span>',
+                       lateral=spark(pmax, T.RIESGO["alto"], "Probabilidad máxima de brote, últimas 12 semanas"),
+                       pie=puntos(set(top.provincia_cod), T.RIESGO["alto"], f"Top 5 de {N} provincias por probabilidad")))
 else:
-    celdas.append(dict(icono="trending-up", color=T.LAVENDER_INK, etiqueta="Subieron de nivel", valor="—",
-                       detalle='<span class="kpi-sec">sin semana previa</span>'))
+    celdas.append(dict(icono="triangle-alert", color=T.RIESGO_INK["alto"], etiqueta="Riesgo alto", valor=str(n_alto),
+                       unidad=f"de {N}", detalle=det,
+                       lateral=spark(serie_conteo("alto"), T.RIESGO["alto"], "Provincias en riesgo alto, últimas 12 semanas"),
+                       pie=puntos(altos, T.RIESGO["alto"], f"{n_alto} de {N} provincias en riesgo alto")))
+
+def _corto(c):
+    return PROVINCIAS[c][0].replace("Santo Domingo de los Tsáchilas", "Sto. Domingo")
+
+
+if RANK and hay_previa and previa.prob_brote.notna().any():
+    # Dengue: todo está en «alto», así que el movimiento se mide en el ranking y en la probabilidad (Pau, 14-dic).
+    top_now = set(actual.dropna(subset=["prob_brote"]).head(5).provincia_cod)
+    top_prev = set(previa.dropna(subset=["prob_brote"]).sort_values("prob_brote", ascending=False).head(5).provincia_cod)
+    nuevos = [c for c in actual.provincia_cod if c in top_now - top_prev]
+    det = (f'<span class="kpi-sec">{C.nombres_resumen([_corto(c) for c in nuevos], 2)}</span>' if nuevos
+           else f'<span class="kpi-sec">mismo top 5 · {vs}</span>')
+    celdas.append(dict(icono="activity", color=T.RIESGO_INK["medio"], etiqueta="Entraron al top 5", valor=str(len(nuevos)),
+                       unidad="de 5", detalle=det,
+                       pie=puntos(set(nuevos), T.RIESGO["medio"], f"{len(nuevos)} provincias entraron al top 5")))
+    dprob = (actual.set_index("provincia_cod").prob_brote
+             - previa.set_index("provincia_cod").prob_brote.reindex(actual.provincia_cod).values).dropna() * 100
+    suben = set(dprob[dprob > 0].index)
+    if len(dprob) and dprob.max() > 0:
+        mejor = dprob.idxmax()
+        valor, unidad = f"+{dprob.max():.0f} pp", _corto(mejor)
+    else:
+        valor, unidad = "0 pp", ""
+    celdas.append(dict(icono="trending-up", color=T.LAVENDER_INK, etiqueta="Mayor subida de probabilidad", valor=valor,
+                       unidad=unidad, detalle=f'<span class="kpi-sec">{len(suben)} de {N} subieron · {vs}</span>',
+                       pie=puntos(suben, T.LAVENDER_INK, f"{len(suben)} provincias subieron de probabilidad")))
+else:
+    marc = set(actual.provincia_cod[actual.nivel_riesgo == "medio"])
+    det = C.delta(len(marc) - int((previa.nivel_riesgo == "medio").sum()), vs) if hay_previa else ""
+    celdas.append(dict(icono="activity", color=T.RIESGO_INK["medio"], etiqueta="Riesgo medio", valor=str(len(marc)),
+                       unidad=f"de {N}", detalle=det,
+                       lateral=spark(serie_conteo("medio"), T.RIESGO["medio"], "Provincias en riesgo medio, últimas 12 semanas"),
+                       pie=puntos(marc, T.RIESGO["medio"], f"{len(marc)} de {N} provincias en riesgo medio")))
+    if hay_previa:
+        antes = previa.set_index("provincia_cod").nivel_riesgo.map(RANGO)
+        ahora = actual.set_index("provincia_cod").nivel_riesgo.map(RANGO)
+        dif = (ahora - antes.reindex(ahora.index)).dropna()
+        suben = set(dif[dif > 0].index)
+        celdas.append(dict(icono="trending-up", color=T.LAVENDER_INK, etiqueta="Subieron de nivel", valor=str(len(suben)),
+                           unidad=f"de {N}", detalle=f'<span class="kpi-sec">{int((dif < 0).sum())} bajaron · {vs}</span>',
+                           pie=puntos(suben, T.LAVENDER_INK, f"{len(suben)} provincias subieron de nivel")))
+    else:
+        celdas.append(dict(icono="trending-up", color=T.LAVENDER_INK, etiqueta="Subieron de nivel", valor="—",
+                           detalle='<span class="kpi-sec">sin semana previa</span>'))
 esta = ref = None
 if h is not None:
     esta = h.loc[h.semana_key == semana, "lluvia_mm"].mean()
