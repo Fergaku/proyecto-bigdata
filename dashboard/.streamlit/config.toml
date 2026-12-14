@@ -1,0 +1,33 @@
+# GENERADO por ui/tema.py desde ui/tokens.py. No editar a mano.
+[theme]
+base = "light"
+primaryColor = "#1F56C4"
+backgroundColor = "#F2F5FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F1B2D"
+linkColor = "#0F1B2D"
+borderColor = "#CBD3DF"
+dataframeBorderColor = "#EFEFF2"
+dataframeHeaderBackgroundColor = "#FFFFFF"
+showWidgetBorder = true
+baseRadius = "10px"
+baseFontSize = 14
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#0E2544"
+secondaryBackgroundColor = "#16355E"
+textColor = "#E8EEF8"
+borderColor = "#2A4A75"
+
+[server]
+headless = true
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

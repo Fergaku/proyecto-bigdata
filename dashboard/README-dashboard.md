@@ -16,6 +16,11 @@ proyecto-bigdata/
 ```
 
 ## 2. GeoJSON de provincias (una vez)
+**Opción recomendada (ya incluida en el repo):** `dashboard/data/geo/ecuador_provincias.geojson` (122 KB) se genera
+desde la cartografía validada INEC DPA 2020 del repositorio con
+`python dashboard/scripts/simplificar_geojson_inec.py` (solo necesita shapely). Las instrucciones de abajo
+(shapefile de HDX) quedan como alternativa.
+
 1. Descargar el shapefile de límites administrativos (HDX, enlace en las instrucciones del proyecto) y usar el de **provincias** (24 filas).
 2. Desde `dashboard/` (usa pyshp, shapely y pyproj, que ya están en el `requirements.txt` de la raíz del repo; no hace falta geopandas):
    ```powershell
@@ -87,3 +92,10 @@ extras = base.select(*LLAVE,
 
 ## Variables de entorno
 `KAFKA_BOOTSTRAP`, `KAFKA_TOPIC`, `DASHBOARD_FUENTE` (`kafka`|`demo`), `GEOJSON_PATH`, `MAP_STYLE`, `REFRESCO_SEG`.
+
+## Casos vs lluvia (datos observados)
+La pestaña "Casos vs lluvia" lee la tabla histórica `data/processed/modelado/provincia_semana.csv`
+(en Docker se monta en `/app/historico`, variable `HISTORICO_PATH`). Muestra la tasa semanal de dengue
+(`dengue_tasa_semana`), los casos semanales de leptospirosis (`lepto_casos_semana`) y la lluvia CHIRPS
+(`lluvia_mm`). Son datos observados, no predicciones; las semanas sin dato quedan como huecos.
+La probabilidad predicha por el modelo queda en un desplegable debajo del gráfico.
