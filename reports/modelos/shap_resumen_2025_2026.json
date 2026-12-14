@@ -21,6 +21,12 @@
         "familia_lluvia": 0.0055,
         "familia_agua_superficial": 0.0045,
         "familia_datos_faltantes": 0.0007
+      },
+      "coincidencia_con_streaming": {
+        "estado": "coincide",
+        "ultima_corrida": "2026-12-14T14:05:23Z",
+        "filas": 2520,
+        "dif_max": 0.0005
       }
     },
     "lepto": {
@@ -41,6 +47,12 @@
         "familia_lluvia": 0.0032,
         "familia_densidad_poblacional": 0.003,
         "familia_datos_faltantes": 0.0002
+      },
+      "coincidencia_con_streaming": {
+        "estado": "coincide",
+        "ultima_corrida": "2026-12-14T14:05:23Z",
+        "filas": 2520,
+        "dif_max": 0.0005
       }
     }
   }

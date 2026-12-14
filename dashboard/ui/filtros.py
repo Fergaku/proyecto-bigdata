@@ -38,15 +38,23 @@ def semanas_disponibles(alertas, enf: str) -> list[int]:
     return sorted(alertas.loc[alertas.enfermedad == enf, "semana_key"].unique().tolist())
 
 
+def semana_inicial(h, semanas: list[int]) -> int:
+    """Última semana con alertas que además tiene dengue observado (las más recientes pueden no tener gaceta aún)."""
+    if h is None:
+        return semanas[-1]
+    observadas = set(h.loc[h.dengue_tasa_semana.notna(), "semana_key"])
+    return max((k for k in semanas if k in observadas), default=semanas[-1])
+
+
 def semana(col, alertas, enf: str, etiqueta: str = ":material/calendar_month: Semana consultada") -> tuple[int | None, list[int]]:
     semanas = semanas_disponibles(alertas, enf)
     if not semanas:
         col.selectbox(etiqueta, ["Sin alertas"], disabled=True, key="w_semana_vacia")
         return None, []
-    if ss.get("v_semana") not in semanas:
-        ss["v_semana"] = semanas[-1]
-    cb = persistente("w_semana", "v_semana", semanas[-1])
     h = ss.get("ctx", {}).get("historico")
+    if ss.get("v_semana") not in semanas:
+        ss["v_semana"] = semana_inicial(h, semanas)
+    cb = persistente("w_semana", "v_semana", ss["v_semana"])
     v = col.selectbox(etiqueta, semanas[::-1], key="w_semana", format_func=lambda k: carga.semana_legible(h, k), on_change=cb,
                       help="Semana epidemiológica (domingo a sábado, calendario del MSP) en la que se emitió el pronóstico. "
                            "El pronóstico cubre las semanas 2, 3 y 4 posteriores.")

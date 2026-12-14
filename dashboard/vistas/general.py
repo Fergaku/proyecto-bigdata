@@ -48,7 +48,7 @@ with izq:
            f'<div class="cab7-meta">{meta}</div></div>')
 with acciones:
     st.button("Restablecer", key="btn_reset_general", type="tertiary", on_click=_restablecer, icon=":material/restart_alt:",
-              help="Volver a dengue y a la última semana disponible")
+              help="Volver a dengue y a la última semana con datos observados")
     C.acerca_vigia(width="content")
     ac2 = st.container()
 C.requiere_alertas(ctx, semana)

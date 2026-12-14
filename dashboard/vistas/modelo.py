@@ -201,8 +201,11 @@ with t2:
         C.card_cab("¿Es mejor que no usar un modelo?", "Comparación con la persistencia: suponer que en 2 a 4 semanas pasará "
                    "lo mismo que esta semana.")
         rb, pb = de100(base["recall"]), de100(base["precision"])
+        # Diferencias de hasta 2 puntos se describen como parecidas
+        falsas = ("Ambos emiten falsas alarmas parecidas" if abs(prec - pb) <= 2 else
+                  f"El modelo emite {'menos' if prec > pb else 'más'} falsas alarmas")
         C.html(f'<div class="texto"><p>La persistencia habría anticipado <b>{rb} de cada 100</b> eventos; el modelo, '
-               f'<b>{rec}</b>. A cambio, el modelo emite más falsas alarmas: {prec} de cada 100 alertas se confirman frente a '
+               f'<b>{rec}</b>. {falsas}: {prec} de cada 100 alertas se confirman frente a '
                f'{pb} con la persistencia.</p><p>Las dos rejillas usan denominadores distintos: la primera cuenta eventos; la '
                f'segunda, alertas. En la prueba, {mod["prevalencia"] * 100:.0f} de cada 100 provincia-semanas fueron evento '
                f'(en la validación 2023–2024, {bloque["linea_base_validacion"]["prevalencia"] * 100:.0f}), lo que cambia la '
