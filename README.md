@@ -13,15 +13,36 @@ docker compose up -d --build          # el servicio dashboard arranca dashboard/
 # o, en local:  cd dashboard && streamlit run inicio.py
 ```
 
-Para ver predicciones, el clúster debe haber corrido antes `scripts/cargar_hdfs.sh`,
-`spark/batch_integracion.py`, `spark/entrenar_modelos.py` y `spark/streaming_alertas.py --desde-inicio`
-(ver `docs/FLUJO_STREAMING.md`).
+Para ver predicciones hay dos caminos: la **ruta rápida**, que carga las alertas ya calculadas, o la **ruta completa**,
+que las recalcula desde los datos. Para preparar la exposición, ver [docs/GUIA_EXPOSICION.md](docs/GUIA_EXPOSICION.md).
 
-### Arranque desde cero en otra computadora
+### Ruta rápida: ver el mismo tablero en otra computadora
 
-`git pull` trae el código, los datos procesados y las métricas, pero **no** el contenido de HDFS ni de Kafka:
-los modelos, la tabla Parquet y las alertas viven en los volúmenes de Docker de cada computadora. Para ver lo
-mismo que en las capturas hay que reconstruirlos una vez, en este orden (desde la carpeta del repo):
+`git pull` trae el código, los datos, las métricas, las explicaciones SHAP y las alertas guardadas. Kafka y HDFS viven en
+los contenedores de cada computadora, así que falta cargar las alertas. Desde la carpeta del repo, con Docker abierto:
+
+```bash
+git pull
+docker compose up -d --build
+docker compose exec dashboard python cargar_alertas.py
+```
+
+Al terminar, abre http://localhost:8501 y recarga la página.
+
+- Carga 2.520 alertas (24 provincias, 105 semanas de 2025 y 2026) de
+  `reports/modelos/alertas_reproduccion_historica_2025_2026.jsonl`. Son **predicciones** del modelo sobre semanas
+  históricas, calculadas por `spark/streaming_alertas.py` el 14-dic-2026 (14:05 UTC); no son casos observados.
+- Esta ruta **no ejecuta Spark ni HDFS**: reproduce un resultado ya calculado. Para demostrar el procesamiento
+  completo, usa la ruta de abajo.
+- Se puede repetir sin duplicar: solo publica lo que falte o sea distinto. Si ya habías generado alertas propias,
+  publica estas encima y el tablero muestra las últimas. Con `--revisar` solo compara.
+- `docker compose down` borra el contenido de Kafka y HDFS de esa computadora. Para apagar sin perderlo, usa
+  `docker compose stop` y luego `docker compose start`.
+
+### Ruta completa: reconstruir todo desde cero
+
+Recalcula la tabla, los modelos, las alertas y las explicaciones. Parte de un Kafka vacío (recién creado con
+`docker compose up`) y sigue este orden, desde la carpeta del repo (en Windows, con Git Bash o WSL):
 
 ```bash
 docker compose up -d --build                     # HDFS, Kafka, Spark y dashboard (la imagen de Spark incluye shap)
@@ -30,28 +51,32 @@ SUBMIT="docker compose exec -T spark-master /opt/spark/bin/spark-submit --master
 PKG="--conf spark.jars.ivy=/tmp/.ivy2 --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.2"
 $SUBMIT /opt/app/batch_integracion.py            # 2. tabla provincia x semana -> HDFS /processed (Parquet)
 $SUBMIT /opt/app/entrenar_modelos.py             # 3. modelos MLlib + métricas -> HDFS /models (tarda varios minutos)
-$SUBMIT $PKG /opt/app/productor_kafka.py --desde 2025-21 --max-semanas 20 --segundos 2   # 4. semanas de prueba -> Kafka
+$SUBMIT $PKG /opt/app/productor_kafka.py --desde 2025-1 --segundos 2   # 4. todas las semanas de 2025 y 2026 -> Kafka
 $SUBMIT $PKG /opt/app/streaming_alertas.py --desde-inicio   # 5. alertas -> tópico alertas-riesgo (Ctrl+C al terminar)
 $SUBMIT /opt/app/explicar_shap.py                # 6. explicaciones SHAP de esos mismos modelos
 cp spark/_salidas_shap/shap_* reports/modelos/ && docker compose restart dashboard
 ```
 
-- El paso 4 puede correr mientras el 5 escucha (otra terminal) o antes; con `--desde-inicio` el streaming lee todo.
-- Si el streaming ya se había corrido antes, `--desde-inicio` no basta: Spark retoma desde su checkpoint y no
-  vuelve a publicar. Bórralo primero (no borra datos ni modelos):
-  `docker compose exec -T namenode hdfs dfs -rm -r /processed/streaming/_checkpoint`. Espera a ver las líneas
-  `[lote N] … -> alertas-riesgo` antes de detenerlo con Ctrl+C.
+- El paso 4 envía las 105 semanas de prueba. Para una demostración corta, agrega `--max-semanas 5`.
+- En el paso 5, espera a ver las líneas `[lote N] … -> alertas-riesgo` hasta la semana 52 de 2026 antes de
+  detenerlo con Ctrl+C.
+- Usa `--desde-inicio` **solo si el productor se ejecutó una vez** en ese Kafka. Si se ejecutó varias, los tópicos
+  `casos-reportados` y `clima` tienen semanas repetidas y las alertas saldrían duplicadas. En ese caso, vacía Kafka
+  y HDFS con `docker compose down -v` y repite todo el orden.
 - `explicar_shap.py` imprime `vs. streaming: coincide` cuando las explicaciones corresponden a las alertas
-  publicadas. Si dice `NO coincide`, el streaming se corrió con otros modelos: repetir los pasos 5 y 6.
+  publicadas. Si dice `NO coincide`, las alertas se calcularon con otros modelos.
 - El dashboard lee los umbrales de `reports/modelos/metricas_canal_endemico_v3_2026-12-14.json`. Si al
   reentrenar cambian, exporta las métricas nuevas de HDFS `/models/metricas` a esa carpeta.
 - Spark Random Forest depende del reparto de los datos entre particiones, así que otra computadora puede obtener
-  probabilidades ligeramente distintas con la misma semilla.
+  probabilidades ligeramente distintas con la misma semilla. Para volver a las de la exposición, usa la ruta rápida y
+  recupera las explicaciones con `git checkout -- reports/modelos`.
 
 ### Capturas
 
 Tomadas el 14-dic-2026 con los mensajes reales del tópico `alertas-riesgo` (1.440 mensajes, modelos
-v3 del canal endémico), semana consultada 2025-SE40. Incluyen los paneles que solo aparecen al hacer clic.
+v3 del canal endémico), semana consultada 2025-SE40. Son anteriores a la corrección del clima en
+el streaming, así que algunas probabilidades no coinciden con las del tablero actual; los recortes vigentes están en
+`docs/guia_exposicion/`. Incluyen los paneles que solo aparecen al hacer clic.
 
 **Pantalla de carga** (solo al abrir la aplicación)
 
