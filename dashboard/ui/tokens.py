@@ -1,7 +1,7 @@
 """Design tokens: ÚNICO lugar donde se definen colores, tipografía, espacios, radios y sombras.
 
-v5 (13-dic-2026): paleta «lluvia y trópico». Cobalto para la interfaz, turquesa para la lluvia, lavanda para lo
-predicho, barra lateral azul marino. La paleta de riesgo es semántica e independiente y no cambia.
+v6 (13-dic-2026): paleta «celeste». Celeste claro para la interfaz, turquesa para la lluvia, lavanda para lo
+predicho, barra lateral celeste pálido. La paleta de riesgo es semántica e independiente y no cambia.
 """
 
 # ------------------------------------------------------------------ marca del producto (único lugar donde se nombra)
@@ -9,37 +9,40 @@ PRODUCTO = "Vigía"
 ESLOGAN = "Alerta temprana de brotes"
 TITULO_PESTANA = f"{PRODUCTO} · alerta temprana de dengue y leptospirosis"
 
-# ------------------------------------------------------------------ base (v5: «lluvia y trópico»)
-# Fondo frío con un velo de color, superficies blancas, texto azul marino. El color de interfaz es el COBALTO
-# (botones, controles, foco, navegación); la TURQUESA es la lluvia; la lavanda, lo que predice el modelo.
-BG = "#F2F5FA"              # fondo de la aplicación (bajo un degradado suave cobalto/turquesa)
+# ------------------------------------------------------------------ base (v6: «celeste»)
+# Fondo blanco azulado, superficies blancas, texto azul noche. El color de interfaz es un CELESTE claro: rellenos
+# suaves (celeste 100–200) con texto celeste profundo para que el contraste siga siendo legible. La TURQUESA es la
+# lluvia; la lavanda, lo que predice el modelo.
+BG = "#F4F9FC"              # fondo de la aplicación (bajo un velo celeste)
 SURFACE = "#FFFFFF"         # tarjetas y paneles
-SURFACE_2 = "#F6F8FC"       # superficie hundida (barras de filtros, pistas, leyendas)
-INK = "#0F1B2D"             # texto principal (17:1 sobre blanco)
-INK_2 = "#3A4658"           # texto secundario (9,6:1)
-INK_MUTED = "#5F6B7E"       # notas, ejes, etiquetas (5,6:1 sobre blanco)
-LINE = "#E2E7EF"            # bordes de tarjeta y separadores
-LINE_STRONG = "#CBD3DF"     # bordes de controles
-FILL_HOVER = "rgba(15,27,45,.04)"
-FILL_PRESS = "rgba(15,27,45,.08)"
+SURFACE_2 = "#F5FAFD"       # superficie hundida (barras de filtros, pistas, leyendas)
+INK = "#10222F"             # texto principal (16:1 sobre blanco)
+INK_2 = "#3B5162"           # texto secundario (8,4:1)
+INK_MUTED = "#5E7282"       # notas, ejes, etiquetas (5,1:1 sobre blanco)
+LINE = "#E0EBF2"            # bordes de tarjeta y separadores
+LINE_STRONG = "#C8D8E3"     # bordes de controles
+FILL_HOVER = "rgba(16,34,47,.04)"
+FILL_PRESS = "rgba(16,34,47,.08)"
 
-# color de interfaz
-PRIMARIO = "#1F56C4"        # cobalto (6,3:1 sobre blanco)
-PRIMARIO_OSC = "#163F94"
-PRIMARIO_BG = "#EAF1FD"
-PRIMARIO_SUAVE = "#C3D5F6"
-TURQUESA = "#0E9AA7"
+# color de interfaz: celeste
+CELESTE = "#4FB8E6"         # celeste vivo (logo, anillo de carga, detalles gráficos; no para texto)
+PRIMARIO = "#0B72A2"        # celeste profundo para texto e iconos (5,3:1 sobre blanco)
+PRIMARIO_OSC = "#095A80"
+PRIMARIO_BG = "#E8F6FD"     # celeste 50: pistas y chips
+PRIMARIO_SUAVE = "#BDE4F6"  # celeste 200: bordes activos y hover
+PRIMARIO_FILL = "#D3EEFB"   # celeste 100: relleno de botón principal
+TURQUESA = "#1AA6AF"
 TURQUESA_INK = "#0A6E78"
-TURQUESA_BG = "#E1F4F5"
+TURQUESA_BG = "#E1F5F5"
 AMBAR_INK = "#A15C07"
 AMBAR_BG = "#FDF0DC"
 FOCO = PRIMARIO             # anillo de foco (teclado)
 
-# barra lateral oscura (azul marino)
-SIDEBAR = "#0E2544"
-SIDEBAR_2 = "#0A1B33"
-SIDEBAR_TXT = "#E8EEF8"
-SIDEBAR_MUTED = "#93A4BE"
+# barra lateral clara (celeste muy pálido)
+SIDEBAR = "#EEF8FD"
+SIDEBAR_2 = "#E3F2FA"
+SIDEBAR_TXT = "#17324A"
+SIDEBAR_MUTED = "#587286"
 
 # ------------------------------------------------------------------ marca (identidad y datos)
 ROSE = "#D88C9A"
@@ -83,5 +86,5 @@ ESP = {"xxs": 4, "xs": 8, "sm": 12, "md": 16, "lg": 24, "xl": 32, "xxl": 48}
 SEPARACION = 28             # entre bloques de primer nivel de una página
 RADIO = {"control": 10, "tarjeta": 16, "pequeno": 8}
 ALTO_CONTROL = 40
-SOMBRA = "0 1px 2px rgba(15,27,45,.05), 0 2px 6px rgba(15,27,45,.03)"
+SOMBRA = "0 1px 2px rgba(16,34,47,.04), 0 2px 8px rgba(11,114,162,.04)"
 SOMBRA_ELEVADA = "0 4px 16px rgba(0,0,0,.08)"

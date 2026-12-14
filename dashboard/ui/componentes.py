@@ -27,7 +27,7 @@ def _simbolo(trazo: float = 1.5) -> str:
 
 def _degradado(id_: str) -> str:
     return (f'<defs><linearGradient id="{id_}" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="{T.PRIMARIO}"/><stop offset="1" stop-color="{T.TURQUESA}"/></linearGradient></defs>')
+            f'<stop offset="0" stop-color="{T.CELESTE}"/><stop offset="1" stop-color="{T.TURQUESA}"/></linearGradient></defs>')
 
 
 def logo_svg(tam: int = 36, id_: str = "lg") -> str:
@@ -41,7 +41,7 @@ def splash(mensaje: str = "Conectando con Kafka y preparando el panorama…"):
     nombre y estado. Es CSS puro: se desvanece sola y no bloquea la página que se dibuja debajo."""
     anillo = ('<svg class="splash-anillo" viewBox="0 0 120 120" aria-hidden="true">'
               '<defs><linearGradient id="sp_arco" x1="0" y1="0" x2="1" y2="1">'
-              f'<stop offset="0" stop-color="{T.TURQUESA}"/><stop offset="1" stop-color="{T.PRIMARIO}"/></linearGradient></defs>'
+              f'<stop offset="0" stop-color="{T.TURQUESA}"/><stop offset="1" stop-color="{T.CELESTE}"/></linearGradient></defs>'
               f'<circle cx="60" cy="60" r="54" fill="none" stroke="{T.PRIMARIO_SUAVE}" stroke-opacity=".55" stroke-width="5"/>'
               '<circle class="arco" cx="60" cy="60" r="54" fill="none" stroke="url(#sp_arco)" stroke-width="5" '
               'stroke-linecap="round" stroke-dasharray="78 262"/></svg>')

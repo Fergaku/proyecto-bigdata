@@ -1,12 +1,12 @@
 # GENERADO por ui/tema.py desde ui/tokens.py. No editar a mano.
 [theme]
 base = "light"
-primaryColor = "#1F56C4"
-backgroundColor = "#F2F5FA"
+primaryColor = "#0B72A2"
+backgroundColor = "#F4F9FC"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F1B2D"
-linkColor = "#0F1B2D"
-borderColor = "#CBD3DF"
+textColor = "#10222F"
+linkColor = "#10222F"
+borderColor = "#C8D8E3"
 dataframeBorderColor = "#EFEFF2"
 dataframeHeaderBackgroundColor = "#FFFFFF"
 showWidgetBorder = true
@@ -17,10 +17,10 @@ headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500
 codeFont = "Geist Mono:https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
 
 [theme.sidebar]
-backgroundColor = "#0E2544"
-secondaryBackgroundColor = "#16355E"
-textColor = "#E8EEF8"
-borderColor = "#2A4A75"
+backgroundColor = "#EEF8FD"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#17324A"
+borderColor = "#C8D8E3"
 
 [server]
 headless = true

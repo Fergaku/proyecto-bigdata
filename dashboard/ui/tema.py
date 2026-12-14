@@ -33,9 +33,9 @@ def css(compacta: bool = False, activa: str = "general") -> str:
     iconos_nav = "\n".join(
         f'[data-testid="stPageLink"] a[href="{_href(ruta)}"] {{ --ico: url("{data_uri(ico)}"); }}' for ruta, ico in ICONOS_NAV.items())
     sel = f'[data-testid="stPageLink"] a[href="{_href(activa)}"]'
-    iconos_nav += (f"\n{sel} {{ background: rgba(255,255,255,.10); box-shadow: inset 3px 0 0 {T.TURQUESA}; }}"
-                   f"\n{sel}::before {{ background-color: #7FD6DD !important; }}"
-                   f"\n{sel} p {{ color: #fff !important; font-weight: 600 !important; }}")
+    iconos_nav += (f"\n{sel} {{ background: var(--surface); box-shadow: 0 1px 2px rgba(16,34,47,.06), 0 4px 12px rgba(11,114,162,.08); }}"
+                   f"\n{sel}::before {{ background-color: var(--pri) !important; }}"
+                   f"\n{sel} p {{ color: var(--ink) !important; font-weight: 600 !important; }}")
     ancho = 76 if compacta else 264
     base = f"""
 <style>
@@ -46,6 +46,7 @@ def css(compacta: bool = False, activa: str = "general") -> str:
   --lav:{T.LAVENDER}; --lav-ink:{T.LAVENDER_INK}; --lav-bg:{T.LAVENDER_BG};
   --apricot-bg:{T.APRICOT_BG}; --apricot-ink:{T.APRICOT_INK}; --sage-ink:{T.SAGE_INK};
   --pri:{T.PRIMARIO}; --pri-osc:{T.PRIMARIO_OSC}; --pri-bg:{T.PRIMARIO_BG}; --pri-suave:{T.PRIMARIO_SUAVE};
+  --pri-fill:{T.PRIMARIO_FILL}; --celeste:{T.CELESTE};
   --tur:{T.TURQUESA}; --tur-ink:{T.TURQUESA_INK}; --tur-bg:{T.TURQUESA_BG}; --amb-ink:{T.AMBAR_INK}; --amb-bg:{T.AMBAR_BG};
   --sb:{T.SIDEBAR}; --sb-2:{T.SIDEBAR_2}; --sb-txt:{T.SIDEBAR_TXT}; --sb-muted:{T.SIDEBAR_MUTED};
   --mono:{T.FUENTE_MONO}; --ui:{T.FUENTE_UI};
@@ -54,8 +55,8 @@ def css(compacta: bool = False, activa: str = "general") -> str:
 }}
 html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiased; }}
 .stApp {{ background:
-  radial-gradient(900px 420px at 18% -120px, rgba(31,86,196,.11), transparent 70%),
-  radial-gradient(760px 380px at 92% -80px, rgba(14,154,167,.12), transparent 70%),
+  radial-gradient(900px 420px at 18% -120px, rgba(79,184,230,.16), transparent 70%),
+  radial-gradient(760px 380px at 92% -80px, rgba(26,166,175,.10), transparent 70%),
   radial-gradient(600px 300px at 60% 0, rgba(242,208,169,.16), transparent 70%), var(--bg) !important;
   background-attachment: fixed !important; }}
 [data-testid="stMain"], [data-testid="stAppViewContainer"] {{ background: transparent !important; }}
@@ -81,7 +82,7 @@ html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiase
 [data-testid="stDecoration"] {{ display:none; }}
 
 /* ================================================================ barra lateral (propia) */
-[data-testid="stSidebar"] {{ background: linear-gradient(180deg, var(--sb) 0%, var(--sb-2) 100%) !important; border-right: none;
+[data-testid="stSidebar"] {{ background: linear-gradient(180deg, var(--sb) 0%, var(--sb-2) 100%) !important; border-right: 1px solid var(--line);
   min-width: {ancho}px !important; max-width: {ancho}px !important; width: {ancho}px !important; transition: none; }}
 [data-testid="stSidebarHeader"], [data-testid="stSidebarCollapseButton"], [data-testid="stSidebarNav"] {{ display:none !important; }}
 [data-testid="stSidebarContent"] {{ padding: 0 !important; }}
@@ -91,44 +92,44 @@ html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiase
 [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {{ gap: 4px; }}
 .marca {{ display:flex; align-items:center; gap: 12px; padding: 0 4px; min-height: 44px; }}
 .marca .logo {{ width: 38px; height: 38px; border-radius: 11px; display:flex; flex: 0 0 38px;
-  box-shadow: 0 6px 16px rgba(14,154,167,.28), 0 1px 2px rgba(0,0,0,.3); }}
+  box-shadow: 0 6px 16px rgba(79,184,230,.30), 0 1px 2px rgba(16,34,47,.10); }}
 .marca .logo svg {{ display:block; width: 38px; height: 38px; }}
 .marca > div:last-child {{ min-width: 0; }}
 .marca b {{ display:block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 18px; font-weight: 650;
-  letter-spacing: -.02em; color: #fff; line-height: 1.15; }}
+  letter-spacing: -.02em; color: var(--ink); line-height: 1.15; }}
 .marca span {{ display:block; white-space: nowrap; font-size: 12.5px; color: var(--sb-muted); line-height: 1.35; margin-top: 2px; }}
 .st-key-sb_cab {{ flex-direction: row !important; align-items: center; justify-content: space-between; margin-bottom: {E['lg']}px;
-  padding-bottom: {E['lg']}px; border-bottom: 1px solid rgba(255,255,255,.10); }}
+  padding-bottom: {E['lg']}px; border-bottom: 1px solid rgba(11,114,162,.12); }}
 .st-key-sb_cab button[data-testid="stBaseButton-tertiary"] {{ color: var(--sb-muted) !important; }}
-.st-key-sb_cab button[data-testid="stBaseButton-tertiary"]:hover {{ background: rgba(255,255,255,.08) !important; color: #fff !important; }}
+.st-key-sb_cab button[data-testid="stBaseButton-tertiary"]:hover {{ background: rgba(11,114,162,.08) !important; color: var(--ink) !important; }}
 .st-key-sb_cab > div:first-child {{ flex: 1; min-width: 0; }}
 .st-key-sb_cab > div:last-child {{ flex: 0 0 auto; width: auto !important; }}
 .sb-grupo {{ font-size: 12.5px; font-weight: 600; color: var(--sb-muted); padding: {E['xs']}px 12px {E['xs']}px 12px; }}
-.sb-sep {{ height: 1px; background: rgba(255,255,255,.10); margin: {E['md']}px 4px; }}
+.sb-sep {{ height: 1px; background: rgba(11,114,162,.12); margin: {E['md']}px 4px; }}
 [data-testid="stPageLink"] a {{ display:flex; align-items:center; gap: 12px; padding: 0 12px !important; min-height: 40px;
   border-radius: var(--r-ctl); color: var(--sb-txt); text-decoration: none; transition: background-color .12s ease; }}
 [data-testid="stPageLink"] a::before {{ content:""; flex: 0 0 18px; width:18px; height:18px; background-color: var(--sb-muted);
   -webkit-mask: var(--ico) center / 18px 18px no-repeat; mask: var(--ico) center / 18px 18px no-repeat; }}
 {iconos_nav}
 [data-testid="stPageLink"] a span, [data-testid="stPageLink"] a p {{ font-size: 14px !important; font-weight: 500; color: var(--sb-txt); }}
-[data-testid="stPageLink"] a:hover {{ background: rgba(255,255,255,.06); }}
+[data-testid="stPageLink"] a:hover {{ background: rgba(255,255,255,.65); }}
 [data-testid="stPageLink"] a:hover::before {{ background-color: var(--sb-txt); }}
-[data-testid="stPageLink"] a:active {{ background: rgba(255,255,255,.12); }}
-[data-testid="stPageLink"] a:focus-visible {{ outline: 2px solid #7FD6DD; outline-offset: 1px; }}
-[data-testid="stPageLink"] a[aria-current="page"], [data-testid="stPageLink"] a.activo {{ background: rgba(255,255,255,.10); }}
-[data-testid="stPageLink"] a[aria-current="page"]::before {{ background-color: #7FD6DD; }}
-[data-testid="stPageLink"] a[aria-current="page"] span, [data-testid="stPageLink"] a[aria-current="page"] p {{ color: #fff; font-weight: 600; }}
+[data-testid="stPageLink"] a:active {{ background: #fff; }}
+[data-testid="stPageLink"] a:focus-visible {{ outline: 2px solid var(--pri); outline-offset: 1px; }}
+[data-testid="stPageLink"] a[aria-current="page"], [data-testid="stPageLink"] a.activo {{ background: var(--surface); }}
+[data-testid="stPageLink"] a[aria-current="page"]::before {{ background-color: var(--pri); }}
+[data-testid="stPageLink"] a[aria-current="page"] span, [data-testid="stPageLink"] a[aria-current="page"] p {{ color: var(--ink); font-weight: 600; }}
 [data-testid="stPageLink"] [data-testid="stIconMaterial"] {{ display:none; }}
 /* tarjeta de la fuente, abajo de la navegación */
-.st-key-sb_fuente {{ margin-top: {E['lg']}px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10);
+.st-key-sb_fuente {{ margin-top: {E['lg']}px; background: rgba(255,255,255,.75); border: 1px solid rgba(11,114,162,.12);
   border-radius: var(--r-card); padding: {E['md']}px; gap: {E['sm']}px !important; }}
-.sb-tit {{ display:flex; align-items:center; gap: 8px; font-size: 13px; font-weight: 600; color: #fff; }}
-.sb-tit svg {{ color: #7FD6DD; }}
+.sb-tit {{ display:flex; align-items:center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }}
+.sb-tit svg {{ color: var(--pri); }}
 .sb-estado {{ display:flex; flex-direction:column; gap: 10px; font-size: 12.5px; color: var(--sb-muted); line-height: 1.4;
-  padding: {E['sm']}px 2px 0 2px; border-top: 1px solid rgba(255,255,255,.10); margin-top: {E['sm']}px; }}
+  padding: {E['sm']}px 2px 0 2px; border-top: 1px solid var(--line); margin-top: {E['sm']}px; }}
 .sb-estado-linea {{ display:flex; align-items:center; gap: 8px; font-size: 13px; color: var(--sb-txt); }}
 .sb-estado-linea i {{ width: 8px; height: 8px; border-radius: 50%; display:inline-block; flex: 0 0 8px;
-  box-shadow: 0 0 0 3px rgba(255,255,255,.08); }}
+  box-shadow: 0 0 0 3px rgba(16,34,47,.06); }}
 .sb-estado-linea b {{ font-weight: 600; }}
 .sb-fila {{ display:flex; gap: 8px; align-items:flex-start; }}
 .sb-fila svg {{ flex: 0 0 14px; margin-top: 1px; color: var(--sb-muted); }}
@@ -182,20 +183,20 @@ div[class*="st-key-filtros"] [data-testid="stHorizontalBlock"] {{ gap: {E['md']}
 [data-baseweb="select"] > div {{ min-height: var(--h-ctl); border-radius: var(--r-ctl) !important; border-color: var(--line-strong) !important;
   background: var(--surface) !important; font-size: 14px; }}
 [data-baseweb="select"] > div:hover {{ border-color: var(--pri-suave) !important; }}
-[data-baseweb="select"] > div:focus-within {{ border-color: var(--pri) !important; box-shadow: 0 0 0 3px rgba(31,86,196,.16); }}
-/* control segmentado (enfermedad, capas): pista azul pálida y selección en cobalto */
+[data-baseweb="select"] > div:focus-within {{ border-color: var(--celeste) !important; box-shadow: 0 0 0 3px rgba(79,184,230,.22); }}
+/* control segmentado (enfermedad, capas): pista celeste pálida y selección blanca con texto celeste profundo */
 [data-testid="stButtonGroup"] > div {{ background: var(--pri-bg); border-radius: 12px; padding: 3px; gap: 2px; display: inline-flex; flex-wrap: nowrap; }}
 [data-testid="stButtonGroup"] button {{ border: none !important; background: transparent !important; border-radius: 9px !important;
   min-height: {T.ALTO_CONTROL - 6}px; padding: 0 14px !important; color: var(--ink-2) !important; box-shadow: none !important; }}
 [data-testid="stButtonGroup"] button p {{ font-size: 13.5px; font-weight: 500; white-space: nowrap; }}
 [data-testid="stButtonGroup"] button:hover {{ background: rgba(255,255,255,.7) !important; color: var(--pri-osc) !important; }}
-[data-testid="stButtonGroup"] button[aria-checked="true"] {{ background: var(--pri) !important; color: #fff !important;
-  box-shadow: 0 2px 6px rgba(31,86,196,.30) !important; }}
-[data-testid="stButtonGroup"] button[aria-checked="true"] p {{ color: #fff !important; }}
+[data-testid="stButtonGroup"] button[aria-checked="true"] {{ background: var(--surface) !important; color: var(--pri-osc) !important;
+  box-shadow: 0 1px 2px rgba(16,34,47,.08), 0 2px 8px rgba(79,184,230,.25) !important; }}
+[data-testid="stButtonGroup"] button[aria-checked="true"] p {{ color: var(--pri-osc) !important; }}
 [data-testid="stButtonGroup"] button[aria-checked="true"] p {{ font-weight: 600; }}
 [data-testid="stButtonGroup"] button:focus-visible {{ outline: 2px solid var(--foco) !important; outline-offset: 1px; }}
 /* deslizador */
-[data-testid="stSlider"] [role="slider"] {{ background: var(--surface) !important; border: 2px solid var(--pri);
+[data-testid="stSlider"] [role="slider"] {{ background: var(--surface) !important; border: 2px solid var(--celeste);
   box-shadow: 0 1px 3px rgba(0,0,0,.15); width: 18px; height: 18px; }}
 [data-testid="stSliderThumbValue"], [data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] {{ color: var(--ink-2) !important;
   font-family: var(--ui) !important; font-size: 12.5px !important; }}
@@ -228,10 +229,12 @@ div[class*="st-key-filtros"] [data-testid="stHorizontalBlock"] {{ gap: {E['md']}
 .stButton button, .stDownloadButton button {{ border-radius: var(--r-ctl) !important; min-height: 40px; padding: 0 18px !important;
   transition: background-color .12s ease, border-color .12s ease, transform .06s ease; box-shadow: none; }}
 .stButton button p, .stDownloadButton button p {{ font-size: 13.5px !important; font-weight: 500 !important; }}
-button[data-testid="stBaseButton-primary"] {{ background: linear-gradient(135deg, var(--pri) 0%, #2A6BD9 100%) !important;
-  border: 1px solid var(--pri) !important; color: #fff !important; box-shadow: 0 2px 8px rgba(31,86,196,.28) !important; }}
-button[data-testid="stBaseButton-primary"]:hover {{ background: var(--pri-osc) !important; border-color: var(--pri-osc) !important; }}
-button[data-testid="stBaseButton-primary"]:active {{ background: var(--pri-osc) !important; transform: scale(.98); }}
+button[data-testid="stBaseButton-primary"] {{ background: var(--pri-fill) !important; border: 1px solid var(--pri-suave) !important;
+  color: var(--pri-osc) !important; box-shadow: 0 2px 8px rgba(79,184,230,.18) !important; }}
+button[data-testid="stBaseButton-primary"] p, button[data-testid="stBaseButton-primary"] [data-testid="stIconMaterial"] {{
+  color: var(--pri-osc) !important; font-weight: 600 !important; }}
+button[data-testid="stBaseButton-primary"]:hover {{ background: var(--pri-suave) !important; border-color: var(--celeste) !important; }}
+button[data-testid="stBaseButton-primary"]:active {{ background: var(--pri-suave) !important; transform: scale(.98); }}
 button[data-testid="stBaseButton-secondary"] {{ background: var(--surface) !important; border: 1px solid var(--line-strong) !important; color: var(--ink) !important; }}
 button[data-testid="stBaseButton-secondary"]:hover {{ background: var(--pri-bg) !important; border-color: var(--pri-suave) !important; color: var(--pri-osc) !important; }}
 button[data-testid="stBaseButton-secondary"]:active {{ background: var(--pri-suave) !important; transform: scale(.98); }}
@@ -419,9 +422,9 @@ svg.rejilla {{ display:block; }}
 [data-testid="stElementContainer"]:has(.splash) {{ position: absolute !important; height: 0 !important; }}
 .splash {{ position: fixed; inset: 0; z-index: 1000000; display:flex; align-items:center; justify-content:center;
   background:
-    radial-gradient(600px 480px at 12% 18%, rgba(14,154,167,.20), transparent 70%),
+    radial-gradient(600px 480px at 12% 18%, rgba(26,166,175,.14), transparent 70%),
     radial-gradient(640px 520px at 88% 80%, rgba(242,176,120,.22), transparent 70%),
-    radial-gradient(700px 520px at 80% 10%, rgba(31,86,196,.16), transparent 70%),
+    radial-gradient(700px 520px at 80% 10%, rgba(79,184,230,.22), transparent 70%),
     linear-gradient(180deg, #F7F9FD 0%, #F3F6FB 100%);
   animation: splash-fuera .55s ease 2.3s forwards; }}
 .splash-centro {{ display:flex; flex-direction:column; align-items:center; text-align:center; padding: 24px; }}
@@ -429,7 +432,7 @@ svg.rejilla {{ display:block; }}
   animation: splash-entra .6s cubic-bezier(.2,.8,.2,1) both; }}
 .splash-anillo {{ position:absolute; inset: 0; width: 128px; height: 128px; animation: splash-gira 1.1s linear infinite; }}
 .splash-logo {{ position:absolute; left: 50%; top: 50%; width: 72px; height: 72px; transform: translate(-50%,-50%);
-  filter: drop-shadow(0 10px 22px rgba(31,86,196,.32)); }}
+  filter: drop-shadow(0 10px 22px rgba(79,184,230,.38)); }}
 .splash-titulo {{ font-size: 40px; font-weight: 650; letter-spacing: -.03em; color: var(--ink); line-height: 1.1;
   animation: splash-sube .6s cubic-bezier(.2,.8,.2,1) .12s both; }}
 .splash-eslogan {{ font-size: 16px; color: var(--ink-2); margin-top: 10px; animation: splash-sube .6s cubic-bezier(.2,.8,.2,1) .22s both; }}
@@ -587,9 +590,9 @@ codeFont = "Geist Mono:{T.URL_MONO}"
 
 [theme.sidebar]
 backgroundColor = "{T.SIDEBAR}"
-secondaryBackgroundColor = "#16355E"
+secondaryBackgroundColor = "#FFFFFF"
 textColor = "{T.SIDEBAR_TXT}"
-borderColor = "#2A4A75"
+borderColor = "{T.LINE_STRONG}"
 
 [server]
 headless = true
