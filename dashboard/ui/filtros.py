@@ -83,4 +83,5 @@ def periodo(col, anios: list[int]) -> tuple[int, int]:
     if tuple(ss.get("v_periodo", ())) and not set(ss["v_periodo"]) <= set(anios):
         ss["v_periodo"] = inicial
     cb = persistente("w_periodo", "v_periodo", inicial)
-    return tuple(col.select_slider(":material/date_range: Periodo", options=anios, key="w_periodo", on_change=cb))
+    # value= indica que es un rango: sin él, al mover el control Streamlit devuelve un solo año.
+    return tuple(col.select_slider(":material/date_range: Periodo", options=anios, value=inicial, key="w_periodo", on_change=cb))
