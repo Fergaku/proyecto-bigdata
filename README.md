@@ -1,6 +1,84 @@
 # proyecto-bigdata
 
-Proyecto final de Procesamiento Masivo de Datos: alerta temprana de dengue.
+Proyecto final de Procesamiento Masivo de Datos: **Vigía**, alerta temprana de brotes de dengue y leptospirosis en las 24 provincias de Ecuador (2 a 4 semanas de anticipación).
+
+## Dashboard
+
+El tablero (Streamlit + Plotly) lee las alertas del tópico Kafka `alertas-riesgo`, que publica
+`spark/streaming_alertas.py`. Es una **reproducción histórica vía Kafka**: predicciones reales del
+modelo sobre semanas de 2025–2026 reenviadas como si llegaran hoy, no vigilancia en vivo.
+
+```bash
+docker compose up -d --build          # el servicio dashboard arranca dashboard/inicio.py en :8501
+# o, en local:  cd dashboard && streamlit run inicio.py
+```
+
+Para ver predicciones, el clúster debe haber corrido antes `scripts/cargar_hdfs.sh`,
+`spark/batch_integracion.py`, `spark/entrenar_modelos.py` y `spark/streaming_alertas.py --desde-inicio`
+(ver `docs/FLUJO_STREAMING.md`).
+
+### Capturas
+
+Tomadas el 14-dic-2026 con los mensajes reales del tópico `alertas-riesgo` (1.440 mensajes, modelos
+v3 del canal endémico), semana consultada 2025-SE40. Incluyen los paneles que solo aparecen al hacer clic.
+
+**Pantalla de carga** (solo al abrir la aplicación)
+
+![Pantalla de carga](docs/capturas/00_pantalla_de_carga.png)
+
+**Panorama nacional**: indicadores, mapa de riesgo bajo/medio/alto y prioridad de intervención
+
+![Panorama nacional, dengue](docs/capturas/01_panorama_dengue.png)
+
+<details><summary>Más capturas del Panorama (leptospirosis, «Acerca de Vigía», selector de semana, barra plegada)</summary>
+
+![Panorama nacional, leptospirosis](docs/capturas/04_panorama_leptospirosis.png)
+![Panel Acerca de Vigía](docs/capturas/02_acerca_de_vigia.png)
+![Selector de semana](docs/capturas/03_selector_de_semana.png)
+![Barra lateral plegada](docs/capturas/05_barra_lateral_plegada.png)
+
+</details>
+
+**Explorar por provincia** (botón «Explorar provincia» o clic en el mapa)
+
+![Ficha de provincia, resumen](docs/capturas/06_provincia_resumen.png)
+
+<details><summary>Pestañas de la ficha y capas del mapa</summary>
+
+![Ficha: pronóstico de riesgo](docs/capturas/07_provincia_pronostico.png)
+![Ficha: historial de casos](docs/capturas/08_provincia_historial.png)
+![Ficha: condiciones ambientales](docs/capturas/09_provincia_ambiente.png)
+![Capa de lluvia](docs/capturas/10_provincia_capa_lluvia.png)
+![Capa de agua superficial Sentinel-1](docs/capturas/11_provincia_capa_agua.png)
+
+</details>
+
+**Historial epidemiológico**: casos frente a lluvia, estacionalidad y calendario semanal
+
+![Casos y lluvia](docs/capturas/12_historial_casos_lluvia.png)
+
+<details><summary>Estacionalidad y calendario semanal</summary>
+
+![Estacionalidad](docs/capturas/13_historial_estacionalidad.png)
+![Calendario semanal](docs/capturas/14_historial_calendario.png)
+
+</details>
+
+**Pronóstico de riesgo**: por provincia, confiabilidad y detalles técnicos
+
+![Pronóstico por provincia](docs/capturas/15_pronostico_por_provincia.png)
+
+<details><summary>Confiabilidad y detalles técnicos</summary>
+
+![Confiabilidad](docs/capturas/16_pronostico_confiabilidad.png)
+![Detalles técnicos](docs/capturas/17_pronostico_detalles_tecnicos.png)
+
+</details>
+
+**Fuentes y metodología**
+
+![Fuentes y metodología](docs/capturas/18_fuentes_y_metodologia.png)
+
 
 ## Extracción de gacetas del MSP
 
