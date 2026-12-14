@@ -1,0 +1,1494 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/14 03:04:01 INFO SparkContext: Running Spark version 4.0.2
+26/12/14 03:04:01 INFO SparkContext: OS info Linux, 6.12.76-linuxkit, aarch64
+26/12/14 03:04:01 INFO SparkContext: Java version 17.0.17
+26/12/14 03:04:01 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/14 03:04:01 INFO ResourceUtils: ==============================================================
+26/12/14 03:04:01 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/14 03:04:01 INFO ResourceUtils: ==============================================================
+26/12/14 03:04:01 INFO SparkContext: Submitted application: entrenar_modelos_riesgo
+26/12/14 03:04:01 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/14 03:04:01 INFO ResourceProfile: Limiting resource is cpu
+26/12/14 03:04:01 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/14 03:04:01 INFO SecurityManager: Changing view acls to: spark,root
+26/12/14 03:04:01 INFO SecurityManager: Changing modify acls to: spark,root
+26/12/14 03:04:01 INFO SecurityManager: Changing view acls groups to: spark,root
+26/12/14 03:04:01 INFO SecurityManager: Changing modify acls groups to: spark,root
+26/12/14 03:04:01 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark, root groups with view permissions: EMPTY; users with modify permissions: spark, root; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/14 03:04:01 INFO Utils: Successfully started service 'sparkDriver' on port 40241.
+26/12/14 03:04:01 INFO SparkEnv: Registering MapOutputTracker
+26/12/14 03:04:01 INFO SparkEnv: Registering BlockManagerMaster
+26/12/14 03:04:01 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/14 03:04:01 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/14 03:04:01 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/14 03:04:01 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-1bd34940-e47b-4958-9f82-d0713eca4c97
+26/12/14 03:04:01 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/14 03:04:01 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/14 03:04:01 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/14 03:04:01 INFO SecurityManager: Changing view acls to: spark,root
+26/12/14 03:04:01 INFO SecurityManager: Changing modify acls to: spark,root
+26/12/14 03:04:01 INFO SecurityManager: Changing view acls groups to: spark,root
+26/12/14 03:04:01 INFO SecurityManager: Changing modify acls groups to: spark,root
+26/12/14 03:04:01 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark, root groups with view permissions: EMPTY; users with modify permissions: spark, root; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/14 03:04:01 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/14 03:04:01 INFO TransportClientFactory: Successfully created connection to spark-master/172.26.0.2:7077 after 10 ms (0 ms spent in bootstraps)
+26/12/14 03:04:01 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261214030401-0009
+26/12/14 03:04:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261214030401-0009/0 on worker-20261214025817-172.26.0.6-45361 (172.26.0.6:45361) with 2 core(s)
+26/12/14 03:04:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261214030401-0009/0 on hostPort 172.26.0.6:45361 with 2 core(s), 1024.0 MiB RAM
+26/12/14 03:04:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261214030401-0009/1 on worker-20261214025817-172.26.0.5-34289 (172.26.0.5:34289) with 2 core(s)
+26/12/14 03:04:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261214030401-0009/1 on hostPort 172.26.0.5:34289 with 2 core(s), 1024.0 MiB RAM
+26/12/14 03:04:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40967.
+26/12/14 03:04:01 INFO NettyBlockTransferService: Server created on spark-master:40967
+26/12/14 03:04:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/14 03:04:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 40967, None)
+26/12/14 03:04:01 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:40967 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 40967, None)
+26/12/14 03:04:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 40967, None)
+26/12/14 03:04:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 40967, None)
+26/12/14 03:04:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261214030401-0009/0 is now RUNNING
+26/12/14 03:04:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261214030401-0009/1 is now RUNNING
+26/12/14 03:04:01 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/14 03:04:03 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.26.0.6:42552) with ID 0, ResourceProfileId 0
+26/12/14 03:04:03 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.26.0.5:34612) with ID 1, ResourceProfileId 0
+26/12/14 03:04:03 INFO BlockManagerMasterEndpoint: Registering block manager 172.26.0.6:43367 with 434.4 MiB RAM, BlockManagerId(0, 172.26.0.6, 43367, None)
+26/12/14 03:04:03 INFO BlockManagerMasterEndpoint: Registering block manager 172.26.0.5:33653 with 434.4 MiB RAM, BlockManagerId(1, 172.26.0.5, 33653, None)
+26/12/14 03:04:09 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+Filas: total=8784 ajuste_val=4920 validacion_2024=1152 entrenamiento=6168 prueba=2520
+26/12/14 03:04:29 WARN DAGScheduler: Broadcasting large task binary with size 1044.6 KiB
+26/12/14 03:04:32 WARN DAGScheduler: Broadcasting large task binary with size 1044.6 KiB
+26/12/14 03:04:32 WARN DAGScheduler: Broadcasting large task binary with size 1881.0 KiB
+26/12/14 03:04:33 WARN DAGScheduler: Broadcasting large task binary with size 3.3 MiB
+26/12/14 03:04:34 WARN DAGScheduler: Broadcasting large task binary with size 5.8 MiB
+26/12/14 03:04:35 WARN DAGScheduler: Broadcasting large task binary with size 1248.5 KiB
+26/12/14 03:04:38 WARN DAGScheduler: Broadcasting large task binary with size 1047.0 KiB
+26/12/14 03:04:41 WARN DAGScheduler: Broadcasting large task binary with size 1047.1 KiB
+26/12/14 03:04:41 WARN DAGScheduler: Broadcasting large task binary with size 1865.9 KiB
+26/12/14 03:04:41 WARN DAGScheduler: Broadcasting large task binary with size 3.2 MiB
+26/12/14 03:04:42 WARN DAGScheduler: Broadcasting large task binary with size 5.5 MiB
+26/12/14 03:04:43 WARN DAGScheduler: Broadcasting large task binary with size 1133.2 KiB
+26/12/14 03:04:46 WARN DAGScheduler: Broadcasting large task binary with size 1045.4 KiB
+26/12/14 03:05:16 WARN BlockManagerMaster: Failed to remove broadcast 1880 with removeFromMaster = true - Block broadcast_1880 does not exist
+org.apache.spark.SparkException: Block broadcast_1880 does not exist
+	at org.apache.spark.errors.SparkCoreErrors$.blockDoesNotExistError(SparkCoreErrors.scala:322)
+	at org.apache.spark.storage.BlockInfoManager.blockInfo(BlockInfoManager.scala:269)
+	at org.apache.spark.storage.BlockInfoManager.removeBlock(BlockInfoManager.scala:547)
+	at org.apache.spark.storage.BlockManager.removeBlockInternal(BlockManager.scala:2137)
+	at org.apache.spark.storage.BlockManager.removeBlock(BlockManager.scala:2100)
+	at org.apache.spark.storage.BlockManager.$anonfun$removeBroadcast$3(BlockManager.scala:2071)
+	at org.apache.spark.storage.BlockManager.$anonfun$removeBroadcast$3$adapted(BlockManager.scala:2071)
+	at scala.collection.IterableOnceOps.foreach(IterableOnce.scala:619)
+	at scala.collection.IterableOnceOps.foreach$(IterableOnce.scala:617)
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1306)
+	at org.apache.spark.storage.BlockManager.removeBroadcast(BlockManager.scala:2071)
+	at org.apache.spark.storage.BlockManagerStorageEndpoint$$anonfun$receiveAndReply$1.$anonfun$applyOrElse$5(BlockManagerStorageEndpoint.scala:77)
+	at scala.runtime.java8.JFunction0$mcI$sp.apply(JFunction0$mcI$sp.scala:17)
+	at org.apache.spark.storage.BlockManagerStorageEndpoint.$anonfun$doAsync$1(BlockManagerStorageEndpoint.scala:111)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/12/14 03:05:48 WARN DAGScheduler: Broadcasting large task binary with size 1692.9 KiB
+26/12/14 03:05:49 WARN DAGScheduler: Broadcasting large task binary with size 1701.7 KiB
+26/12/14 03:05:49 WARN DAGScheduler: Broadcasting large task binary with size 1701.7 KiB
+26/12/14 03:05:49 WARN DAGScheduler: Broadcasting large task binary with size 1707.0 KiB
+26/12/14 03:05:49 WARN DAGScheduler: Broadcasting large task binary with size 1692.9 KiB
+26/12/14 03:05:49 WARN DAGScheduler: Broadcasting large task binary with size 1701.7 KiB
+26/12/14 03:05:50 WARN DAGScheduler: Broadcasting large task binary with size 1701.7 KiB
+26/12/14 03:05:50 WARN DAGScheduler: Broadcasting large task binary with size 1707.0 KiB
+26/12/14 03:05:50 WARN DAGScheduler: Broadcasting large task binary with size 1702.6 KiB
+26/12/14 03:05:50 WARN DAGScheduler: Broadcasting large task binary with size 1702.6 KiB
+26/12/14 03:05:50 WARN DAGScheduler: Broadcasting large task binary with size 1707.7 KiB
+26/12/14 03:05:51 WARN DAGScheduler: Broadcasting large task binary with size 1702.6 KiB
+26/12/14 03:05:51 WARN DAGScheduler: Broadcasting large task binary with size 1702.6 KiB
+26/12/14 03:05:51 WARN DAGScheduler: Broadcasting large task binary with size 1707.7 KiB
+26/12/14 03:05:52 WARN DAGScheduler: Broadcasting large task binary with size 1115.0 KiB
+26/12/14 03:05:52 WARN DAGScheduler: Broadcasting large task binary with size 1506.3 KiB
+26/12/14 03:05:52 WARN DAGScheduler: Broadcasting large task binary with size 1923.8 KiB
+26/12/14 03:05:54 WARN DAGScheduler: Broadcasting large task binary with size 1313.9 KiB
+26/12/14 03:05:54 WARN DAGScheduler: Broadcasting large task binary with size 1954.2 KiB
+26/12/14 03:05:55 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB
+26/12/14 03:05:56 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:05:56 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:05:57 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:05:57 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:05:57 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:09 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:11 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:11 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:12 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:12 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:13 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:13 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:13 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:14 WARN DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+26/12/14 03:06:59 WARN DAGScheduler: Broadcasting large task binary with size 1081.2 KiB
+26/12/14 03:06:59 WARN DAGScheduler: Broadcasting large task binary with size 1090.0 KiB
+26/12/14 03:06:59 WARN DAGScheduler: Broadcasting large task binary with size 1090.0 KiB
+26/12/14 03:06:59 WARN DAGScheduler: Broadcasting large task binary with size 1095.3 KiB
+26/12/14 03:07:00 WARN DAGScheduler: Broadcasting large task binary with size 1081.3 KiB
+26/12/14 03:07:00 WARN DAGScheduler: Broadcasting large task binary with size 1090.0 KiB
+26/12/14 03:07:00 WARN DAGScheduler: Broadcasting large task binary with size 1090.0 KiB
+26/12/14 03:07:00 WARN DAGScheduler: Broadcasting large task binary with size 1095.3 KiB
+26/12/14 03:07:00 WARN DAGScheduler: Broadcasting large task binary with size 1090.9 KiB
+26/12/14 03:07:00 WARN DAGScheduler: Broadcasting large task binary with size 1090.9 KiB
+26/12/14 03:07:01 WARN DAGScheduler: Broadcasting large task binary with size 1096.1 KiB
+26/12/14 03:07:01 WARN DAGScheduler: Broadcasting large task binary with size 1090.9 KiB
+26/12/14 03:07:01 WARN DAGScheduler: Broadcasting large task binary with size 1090.9 KiB
+26/12/14 03:07:01 WARN DAGScheduler: Broadcasting large task binary with size 1096.1 KiB
+26/12/14 03:07:14 WARN DAGScheduler: Broadcasting large task binary with size 1649.7 KiB
+26/12/14 03:07:14 WARN DAGScheduler: Broadcasting large task binary with size 1658.4 KiB
+26/12/14 03:07:15 WARN DAGScheduler: Broadcasting large task binary with size 1658.4 KiB
+26/12/14 03:07:15 WARN DAGScheduler: Broadcasting large task binary with size 1663.7 KiB
+26/12/14 03:07:15 WARN DAGScheduler: Broadcasting large task binary with size 1649.7 KiB
+26/12/14 03:07:15 WARN DAGScheduler: Broadcasting large task binary with size 1658.4 KiB
+26/12/14 03:07:15 WARN DAGScheduler: Broadcasting large task binary with size 1658.4 KiB
+26/12/14 03:07:15 WARN DAGScheduler: Broadcasting large task binary with size 1663.7 KiB
+26/12/14 03:07:16 WARN DAGScheduler: Broadcasting large task binary with size 1659.3 KiB
+26/12/14 03:07:16 WARN DAGScheduler: Broadcasting large task binary with size 1659.3 KiB
+26/12/14 03:07:16 WARN DAGScheduler: Broadcasting large task binary with size 1664.5 KiB
+26/12/14 03:07:16 WARN DAGScheduler: Broadcasting large task binary with size 1659.3 KiB
+26/12/14 03:07:16 WARN DAGScheduler: Broadcasting large task binary with size 1659.3 KiB
+26/12/14 03:07:17 WARN DAGScheduler: Broadcasting large task binary with size 1664.5 KiB
+26/12/14 03:07:17 WARN DAGScheduler: Broadcasting large task binary with size 1172.9 KiB
+26/12/14 03:07:18 WARN DAGScheduler: Broadcasting large task binary with size 1668.5 KiB
+26/12/14 03:07:18 WARN DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+26/12/14 03:07:19 WARN DAGScheduler: Broadcasting large task binary with size 1066.7 KiB
+26/12/14 03:07:20 WARN DAGScheduler: Broadcasting large task binary with size 1501.9 KiB
+26/12/14 03:07:20 WARN DAGScheduler: Broadcasting large task binary with size 2040.6 KiB
+26/12/14 03:07:21 WARN DAGScheduler: Broadcasting large task binary with size 3.3 MiB
+26/12/14 03:07:21 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:26 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:26 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:27 WARN DAGScheduler: Broadcasting large task binary with size 3.3 MiB
+26/12/14 03:07:27 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:28 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:28 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:28 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:28 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:29 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:29 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:30 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:30 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/14 03:07:54 WARN BlockManagerMaster: Failed to remove broadcast 9652 with removeFromMaster = true - Block broadcast_9652 does not exist
+org.apache.spark.SparkException: Block broadcast_9652 does not exist
+	at org.apache.spark.errors.SparkCoreErrors$.blockDoesNotExistError(SparkCoreErrors.scala:322)
+	at org.apache.spark.storage.BlockInfoManager.blockInfo(BlockInfoManager.scala:269)
+	at org.apache.spark.storage.BlockInfoManager.removeBlock(BlockInfoManager.scala:547)
+	at org.apache.spark.storage.BlockManager.removeBlockInternal(BlockManager.scala:2137)
+	at org.apache.spark.storage.BlockManager.removeBlock(BlockManager.scala:2100)
+	at org.apache.spark.storage.BlockManager.$anonfun$removeBroadcast$3(BlockManager.scala:2071)
+	at org.apache.spark.storage.BlockManager.$anonfun$removeBroadcast$3$adapted(BlockManager.scala:2071)
+	at scala.collection.IterableOnceOps.foreach(IterableOnce.scala:619)
+	at scala.collection.IterableOnceOps.foreach$(IterableOnce.scala:617)
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1306)
+	at org.apache.spark.storage.BlockManager.removeBroadcast(BlockManager.scala:2071)
+	at org.apache.spark.storage.BlockManagerStorageEndpoint$$anonfun$receiveAndReply$1.$anonfun$applyOrElse$5(BlockManagerStorageEndpoint.scala:77)
+	at scala.runtime.java8.JFunction0$mcI$sp.apply(JFunction0$mcI$sp.scala:17)
+	at org.apache.spark.storage.BlockManagerStorageEndpoint.$anonfun$doAsync$1(BlockManagerStorageEndpoint.scala:111)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/12/14 03:11:29 WARN TransportChannelHandler: Exception in connection from /172.26.0.6:42552
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:394)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:426)
+	at io.netty.buffer.PooledByteBuf.setBytes(PooledByteBuf.java:255)
+	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1132)
+	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:356)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:151)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:796)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:732)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:658)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/12/14 03:11:29 ERROR TaskSchedulerImpl: Lost executor 0 on 172.26.0.6: Command exited with code 137
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19116_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_12708_15!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14413_10!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_18964_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_17340_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_7245_8!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_12708_8!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14413_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_18964_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_12708_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14830_15!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19138_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19116_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_9755_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_17340_14!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_21_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19138_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_21_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_7245_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19094_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19094_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14413_8!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_21_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_18964_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_9755_8!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14413_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_6828_15!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19138_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_21_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_17340_8!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_12708_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_7245_15!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_7245_14!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19116_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14413_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19094_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_6828_8!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_6828_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14830_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_12708_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_6828_14!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14830_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14413_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_6828_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_9755_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_17340_10!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_9755_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14830_10!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_7245_10!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_17340_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_9755_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19094_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_12708_14!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19141_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_12708_10!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_17340_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19141_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_9755_15!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19141_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_9755_14!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14830_8!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19141_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19116_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_9755_10!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_6828_10!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_7245_7!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_19138_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_12708_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_18964_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14830_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14413_15!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_7245_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_17340_15!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_6828_6!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_6828_0!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_7245_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14830_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14830_14!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_17340_2!
+26/12/14 03:11:29 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_14413_14!
+26/12/14 03:11:29 WARN TaskSetManager: Lost task 0.1 in stage 7974.0 (TID 58832) (172.26.0.5 executor 1): FetchFailed(BlockManagerId(0, 172.26.0.6, 43367, None), shuffleId=3464, mapIndex=0, mapId=58817, reduceId=0, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.errors.SparkCoreErrors$.fetchFailedError(SparkCoreErrors.scala:439)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1253)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:983)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.next(ShuffleBlockFetcherIterator.scala:87)
+	at org.apache.spark.util.CompletionIterator.next(CompletionIterator.scala:29)
+	at scala.collection.Iterator$$anon$10.nextCur(Iterator.scala:594)
+	at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:608)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:583)
+	at org.apache.spark.util.CompletionIterator.hasNext(CompletionIterator.scala:31)
+	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+	at org.apache.spark.util.collection.ExternalAppendOnlyMap.insertAll(ExternalAppendOnlyMap.scala:156)
+	at org.apache.spark.Aggregator.combineCombinersByKey(Aggregator.scala:50)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:139)
+	at org.apache.spark.rdd.ShuffledRDD.compute(ShuffledRDD.scala:106)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:374)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:338)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:374)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:338)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:171)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$5(Executor.scala:647)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:80)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:77)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:99)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:650)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 0), which maintains the block data to fetch is dead. SQLSTATE: XX000
+	at org.apache.spark.network.netty.NettyBlockTransferService$$anon$2.createAndStart(NettyBlockTransferService.scala:146)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.transferAllOutstanding(RetryingBlockTransferor.java:181)
+	at org.apache.spark.network.shuffle.RetryingBlockTransferor.start(RetryingBlockTransferor.java:160)
+	at org.apache.spark.network.netty.NettyBlockTransferService.fetchBlocks(NettyBlockTransferService.scala:157)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.sendRequest(ShuffleBlockFetcherIterator.scala:376)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.send$1(ShuffleBlockFetcherIterator.scala:1223)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.fetchUpToMaxBytes(ShuffleBlockFetcherIterator.scala:1215)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.initialize(ShuffleBlockFetcherIterator.scala:721)
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.<init>(ShuffleBlockFetcherIterator.scala:195)
+	at org.apache.spark.shuffle.BlockStoreShuffleReader.read(BlockStoreShuffleReader.scala:73)
+	... 17 more
+
+)
+26/12/14 03:11:58 WARN DAGScheduler: Broadcasting large task binary with size 1047.5 KiB
+26/12/14 03:11:59 WARN DAGScheduler: Broadcasting large task binary with size 1056.2 KiB
+26/12/14 03:11:59 WARN DAGScheduler: Broadcasting large task binary with size 1056.2 KiB
+26/12/14 03:11:59 WARN DAGScheduler: Broadcasting large task binary with size 1061.5 KiB
+26/12/14 03:12:00 WARN DAGScheduler: Broadcasting large task binary with size 1047.5 KiB
+26/12/14 03:12:00 WARN DAGScheduler: Broadcasting large task binary with size 1056.2 KiB
+26/12/14 03:12:00 WARN DAGScheduler: Broadcasting large task binary with size 1056.2 KiB
+26/12/14 03:12:00 WARN DAGScheduler: Broadcasting large task binary with size 1061.5 KiB
+26/12/14 03:12:00 WARN DAGScheduler: Broadcasting large task binary with size 1057.1 KiB
+26/12/14 03:12:01 WARN DAGScheduler: Broadcasting large task binary with size 1057.1 KiB
+26/12/14 03:12:01 WARN DAGScheduler: Broadcasting large task binary with size 1062.3 KiB
+26/12/14 03:12:01 WARN DAGScheduler: Broadcasting large task binary with size 1057.1 KiB
+26/12/14 03:12:01 WARN DAGScheduler: Broadcasting large task binary with size 1057.1 KiB
+26/12/14 03:12:01 WARN DAGScheduler: Broadcasting large task binary with size 1062.3 KiB
+26/12/14 03:12:13 WARN DAGScheduler: Broadcasting large task binary with size 1200.5 KiB
+26/12/14 03:12:13 WARN DAGScheduler: Broadcasting large task binary with size 1138.2 KiB
+26/12/14 03:12:14 WARN DAGScheduler: Broadcasting large task binary with size 2.4 MiB
+{
+  "semilla": 2026,
+  "top_k": 5,
+  "dengue_regresion": {
+    "objetivo": "objetivo_dengue_tasa_t2_t4",
+    "transformacion": "log1p",
+    "variables": [
+      "dengue_tasa_semana",
+      "dengue_tasa_lag1",
+      "dengue_tasa_lag2",
+      "dengue_tasa_lag3",
+      "dengue_tasa_lag4",
+      "lluvia_mm",
+      "lluvia_lag1",
+      "lluvia_lag2",
+      "lluvia_lag3",
+      "lluvia_lag4",
+      "lluvia_4sem_mm",
+      "temperatura_media_c",
+      "temperatura_lag1",
+      "temperatura_lag2",
+      "humedad_relativa_media_pct",
+      "humedad_lag1",
+      "humedad_lag2",
+      "s1_agua_nueva_pct",
+      "s1_agua_lag1",
+      "s1_agua_lag2",
+      "densidad_hab_km2"
+    ],
+    "linea_base_validacion": {
+      "mae": 14.113,
+      "rmse": 25.944,
+      "n": 1084,
+      "spearman_semanal": 0.921,
+      "precision_top5": 0.761,
+      "semanas_rankeadas": 46
+    },
+    "linea_base_prueba": {
+      "mae": 9.95,
+      "rmse": 31.694,
+      "n": 1847,
+      "spearman_semanal": 0.905,
+      "precision_top5": 0.785,
+      "semanas_rankeadas": 79
+    },
+    "rf": {
+      "modo_elegido": "cambio",
+      "profundidad_elegida": 5,
+      "validacion_2024": {
+        "modo": "cambio",
+        "profundidad": 5,
+        "mae": 12.667,
+        "rmse": 26.168,
+        "n": 1084,
+        "spearman_semanal": 0.927,
+        "precision_top5": 0.817,
+        "semanas_rankeadas": 46
+      },
+      "validacion_todas": [
+        {
+          "modo": "directo",
+          "profundidad": 5,
+          "mae": 23.378,
+          "rmse": 56.423,
+          "n": 1084,
+          "spearman_semanal": 0.915,
+          "precision_top5": 0.722,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "directo",
+          "profundidad": 8,
+          "mae": 22.395,
+          "rmse": 54.941,
+          "n": 1084,
+          "spearman_semanal": 0.904,
+          "precision_top5": 0.7,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "cambio",
+          "profundidad": 5,
+          "mae": 12.667,
+          "rmse": 26.168,
+          "n": 1084,
+          "spearman_semanal": 0.927,
+          "precision_top5": 0.817,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "cambio",
+          "profundidad": 8,
+          "mae": 13.07,
+          "rmse": 27.414,
+          "n": 1084,
+          "spearman_semanal": 0.927,
+          "precision_top5": 0.817,
+          "semanas_rankeadas": 46
+        }
+      ],
+      "prueba_2025_2026": {
+        "mae": 10.001,
+        "rmse": 33.235,
+        "n": 1896,
+        "spearman_semanal": 0.907,
+        "precision_top5": 0.812,
+        "semanas_rankeadas": 81
+      },
+      "importancia_top10": [
+        [
+          "falta_dengue_t",
+          0.127
+        ],
+        [
+          "semana_cos",
+          0.11
+        ],
+        [
+          "dengue_tasa_lag3",
+          0.107
+        ],
+        [
+          "dengue_tasa_lag2",
+          0.098
+        ],
+        [
+          "dengue_tasa_lag4",
+          0.089
+        ],
+        [
+          "lluvia_4sem_mm",
+          0.061
+        ],
+        [
+          "temperatura_lag2",
+          0.042
+        ],
+        [
+          "temperatura_media_c",
+          0.04
+        ],
+        [
+          "densidad_hab_km2",
+          0.038
+        ],
+        [
+          "dengue_tasa_lag1",
+          0.038
+        ]
+      ]
+    },
+    "gbt": {
+      "modo_elegido": "cambio",
+      "profundidad_elegida": 3,
+      "validacion_2024": {
+        "modo": "cambio",
+        "profundidad": 3,
+        "mae": 14.51,
+        "rmse": 31.243,
+        "n": 1084,
+        "spearman_semanal": 0.918,
+        "precision_top5": 0.8,
+        "semanas_rankeadas": 46
+      },
+      "validacion_todas": [
+        {
+          "modo": "directo",
+          "profundidad": 3,
+          "mae": 21.284,
+          "rmse": 52.507,
+          "n": 1084,
+          "spearman_semanal": 0.897,
+          "precision_top5": 0.713,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "directo",
+          "profundidad": 5,
+          "mae": 22.723,
+          "rmse": 54.234,
+          "n": 1084,
+          "spearman_semanal": 0.88,
+          "precision_top5": 0.678,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "cambio",
+          "profundidad": 3,
+          "mae": 14.51,
+          "rmse": 31.243,
+          "n": 1084,
+          "spearman_semanal": 0.918,
+          "precision_top5": 0.8,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "cambio",
+          "profundidad": 5,
+          "mae": 15.293,
+          "rmse": 31.792,
+          "n": 1084,
+          "spearman_semanal": 0.91,
+          "precision_top5": 0.8,
+          "semanas_rankeadas": 46
+        }
+      ],
+      "prueba_2025_2026": {
+        "mae": 10.649,
+        "rmse": 35.566,
+        "n": 1896,
+        "spearman_semanal": 0.904,
+        "precision_top5": 0.793,
+        "semanas_rankeadas": 81
+      },
+      "importancia_top10": [
+        [
+          "dengue_tasa_lag1",
+          0.094
+        ],
+        [
+          "dengue_tasa_lag2",
+          0.092
+        ],
+        [
+          "semana_cos",
+          0.073
+        ],
+        [
+          "dengue_tasa_lag3",
+          0.063
+        ],
+        [
+          "semana_sin",
+          0.06
+        ],
+        [
+          "provincia",
+          0.056
+        ],
+        [
+          "dengue_tasa_semana",
+          0.054
+        ],
+        [
+          "lluvia_4sem_mm",
+          0.053
+        ],
+        [
+          "falta_dengue_t",
+          0.049
+        ],
+        [
+          "densidad_hab_km2",
+          0.048
+        ]
+      ]
+    }
+  },
+  "dengue_brote": {
+    "objetivo": "objetivo_dengue_brote_t2_t4",
+    "variables": [
+      "dengue_tasa_semana",
+      "dengue_tasa_lag1",
+      "dengue_tasa_lag2",
+      "dengue_tasa_lag3",
+      "dengue_tasa_lag4",
+      "dengue_exceso_canal",
+      "lluvia_mm",
+      "lluvia_lag1",
+      "lluvia_lag2",
+      "lluvia_lag3",
+      "lluvia_lag4",
+      "lluvia_4sem_mm",
+      "temperatura_media_c",
+      "temperatura_lag1",
+      "temperatura_lag2",
+      "humedad_relativa_media_pct",
+      "humedad_lag1",
+      "humedad_lag2",
+      "s1_agua_nueva_pct",
+      "s1_agua_lag1",
+      "s1_agua_lag2",
+      "densidad_hab_km2"
+    ],
+    "linea_base_validacion": {
+      "umbral": 0.5,
+      "f2": 0.478,
+      "auc_roc": 0.596,
+      "auc_pr": 0.402,
+      "precision": 0.432,
+      "recall": 0.491,
+      "f1": 0.46,
+      "prevalencia": 0.316,
+      "n": 1064
+    },
+    "validacion": "móvil: ajuste <=2022 -> 2023 y ajuste <=2023 -> 2024 (predicciones juntas)",
+    "linea_base_prueba": {
+      "umbral": 0.5,
+      "f2": 0.711,
+      "auc_roc": 0.797,
+      "auc_pr": 0.681,
+      "precision": 0.746,
+      "recall": 0.702,
+      "f1": 0.723,
+      "prevalencia": 0.311,
+      "n": 1943
+    },
+    "rf": {
+      "profundidad_elegida": 5,
+      "validacion_2024": {
+        "umbral": 0.02,
+        "f2": 0.662,
+        "auc_roc": 0.558,
+        "auc_pr": 0.302,
+        "precision": 0.284,
+        "recall": 0.994,
+        "f1": 0.441,
+        "prevalencia": 0.275,
+        "n": 1873,
+        "umbral_f1": 0.04,
+        "f1_umbral_0_5": 0.0,
+        "por_anio": {
+          "2023": {
+            "umbral": 0.02,
+            "f2": 0.604,
+            "auc_roc": 0.544,
+            "auc_pr": 0.225,
+            "precision": 0.238,
+            "recall": 0.983,
+            "f1": 0.383,
+            "prevalencia": 0.222,
+            "n": 809
+          },
+          "2024": {
+            "umbral": 0.02,
+            "f2": 0.698,
+            "auc_roc": 0.531,
+            "auc_pr": 0.334,
+            "precision": 0.316,
+            "recall": 1.0,
+            "f1": 0.48,
+            "prevalencia": 0.316,
+            "n": 1064
+          }
+        }
+      },
+      "validacion_todas": [
+        {
+          "umbral": 0.02,
+          "f2": 0.662,
+          "auc_roc": 0.558,
+          "auc_pr": 0.302,
+          "precision": 0.284,
+          "recall": 0.994,
+          "f1": 0.441,
+          "prevalencia": 0.275,
+          "n": 1873,
+          "umbral_f1": 0.04,
+          "f1_umbral_0_5": 0.0,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.02,
+              "f2": 0.604,
+              "auc_roc": 0.544,
+              "auc_pr": 0.225,
+              "precision": 0.238,
+              "recall": 0.983,
+              "f1": 0.383,
+              "prevalencia": 0.222,
+              "n": 809
+            },
+            "2024": {
+              "umbral": 0.02,
+              "f2": 0.698,
+              "auc_roc": 0.531,
+              "auc_pr": 0.334,
+              "precision": 0.316,
+              "recall": 1.0,
+              "f1": 0.48,
+              "prevalencia": 0.316,
+              "n": 1064
+            }
+          }
+        },
+        {
+          "umbral": 0.01,
+          "f2": 0.659,
+          "auc_roc": 0.534,
+          "auc_pr": 0.285,
+          "precision": 0.281,
+          "recall": 0.994,
+          "f1": 0.438,
+          "prevalencia": 0.275,
+          "n": 1873,
+          "umbral_f1": 0.01,
+          "f1_umbral_0_5": 0.0,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.597,
+              "auc_roc": 0.496,
+              "auc_pr": 0.205,
+              "precision": 0.232,
+              "recall": 0.983,
+              "f1": 0.375,
+              "prevalencia": 0.222,
+              "n": 809
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.698,
+              "auc_roc": 0.507,
+              "auc_pr": 0.31,
+              "precision": 0.316,
+              "recall": 1.0,
+              "f1": 0.48,
+              "prevalencia": 0.316,
+              "n": 1064
+            }
+          }
+        }
+      ],
+      "umbral_elegido_en_2024_f2": 0.02,
+      "umbral_alto_2024_f1": 0.04,
+      "umbral_medio_f2": 0.02,
+      "umbral_alto_f1": 0.04,
+      "prueba_2025_2026": {
+        "umbral": 0.02,
+        "f2": 0.693,
+        "auc_roc": 0.853,
+        "auc_pr": 0.761,
+        "precision": 0.311,
+        "recall": 1.0,
+        "f1": 0.475,
+        "prevalencia": 0.311,
+        "n": 1943
+      },
+      "prueba_2025_2026_nivel_alto": {
+        "umbral": 0.04,
+        "f2": 0.693,
+        "auc_roc": 0.853,
+        "auc_pr": 0.761,
+        "precision": 0.311,
+        "recall": 1.0,
+        "f1": 0.475,
+        "prevalencia": 0.311,
+        "n": 1943
+      },
+      "prueba_2025_2026_umbral_0_5": {
+        "umbral": 0.5,
+        "f2": 0.002,
+        "auc_roc": 0.853,
+        "auc_pr": 0.761,
+        "precision": 1.0,
+        "recall": 0.002,
+        "f1": 0.003,
+        "prevalencia": 0.311,
+        "n": 1943
+      },
+      "importancia_top10": [
+        [
+          "dengue_exceso_canal",
+          0.218
+        ],
+        [
+          "dengue_tasa_semana",
+          0.08
+        ],
+        [
+          "dengue_tasa_lag1",
+          0.069
+        ],
+        [
+          "provincia",
+          0.068
+        ],
+        [
+          "dengue_tasa_lag4",
+          0.044
+        ],
+        [
+          "semana_sin",
+          0.043
+        ],
+        [
+          "dengue_tasa_lag2",
+          0.041
+        ],
+        [
+          "dengue_tasa_lag3",
+          0.038
+        ],
+        [
+          "temperatura_media_c",
+          0.033
+        ],
+        [
+          "humedad_lag1",
+          0.033
+        ]
+      ]
+    },
+    "gbt": {
+      "profundidad_elegida": 3,
+      "validacion_2024": {
+        "umbral": 0.01,
+        "f2": 0.655,
+        "auc_roc": 0.579,
+        "auc_pr": 0.325,
+        "precision": 0.275,
+        "recall": 1.0,
+        "f1": 0.432,
+        "prevalencia": 0.275,
+        "n": 1873,
+        "umbral_f1": 0.05,
+        "f1_umbral_0_5": 0.152,
+        "por_anio": {
+          "2023": {
+            "umbral": 0.01,
+            "f2": 0.589,
+            "auc_roc": 0.577,
+            "auc_pr": 0.27,
+            "precision": 0.222,
+            "recall": 1.0,
+            "f1": 0.364,
+            "prevalencia": 0.222,
+            "n": 809
+          },
+          "2024": {
+            "umbral": 0.01,
+            "f2": 0.698,
+            "auc_roc": 0.549,
+            "auc_pr": 0.346,
+            "precision": 0.316,
+            "recall": 1.0,
+            "f1": 0.48,
+            "prevalencia": 0.316,
+            "n": 1064
+          }
+        }
+      },
+      "validacion_todas": [
+        {
+          "umbral": 0.01,
+          "f2": 0.655,
+          "auc_roc": 0.579,
+          "auc_pr": 0.325,
+          "precision": 0.275,
+          "recall": 1.0,
+          "f1": 0.432,
+          "prevalencia": 0.275,
+          "n": 1873,
+          "umbral_f1": 0.05,
+          "f1_umbral_0_5": 0.152,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.589,
+              "auc_roc": 0.577,
+              "auc_pr": 0.27,
+              "precision": 0.222,
+              "recall": 1.0,
+              "f1": 0.364,
+              "prevalencia": 0.222,
+              "n": 809
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.698,
+              "auc_roc": 0.549,
+              "auc_pr": 0.346,
+              "precision": 0.316,
+              "recall": 1.0,
+              "f1": 0.48,
+              "prevalencia": 0.316,
+              "n": 1064
+            }
+          }
+        },
+        {
+          "umbral": 0.01,
+          "f2": 0.655,
+          "auc_roc": 0.568,
+          "auc_pr": 0.318,
+          "precision": 0.276,
+          "recall": 1.0,
+          "f1": 0.432,
+          "prevalencia": 0.275,
+          "n": 1873,
+          "umbral_f1": 0.02,
+          "f1_umbral_0_5": 0.189,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.589,
+              "auc_roc": 0.524,
+              "auc_pr": 0.231,
+              "precision": 0.222,
+              "recall": 1.0,
+              "f1": 0.364,
+              "prevalencia": 0.222,
+              "n": 809
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.698,
+              "auc_roc": 0.565,
+              "auc_pr": 0.351,
+              "precision": 0.316,
+              "recall": 1.0,
+              "f1": 0.48,
+              "prevalencia": 0.316,
+              "n": 1064
+            }
+          }
+        }
+      ],
+      "umbral_elegido_en_2024_f2": 0.01,
+      "umbral_alto_2024_f1": 0.05,
+      "umbral_medio_f2": 0.01,
+      "umbral_alto_f1": 0.05,
+      "prueba_2025_2026": {
+        "umbral": 0.01,
+        "f2": 0.693,
+        "auc_roc": 0.848,
+        "auc_pr": 0.723,
+        "precision": 0.311,
+        "recall": 1.0,
+        "f1": 0.475,
+        "prevalencia": 0.311,
+        "n": 1943
+      },
+      "prueba_2025_2026_nivel_alto": {
+        "umbral": 0.05,
+        "f2": 0.758,
+        "auc_roc": 0.848,
+        "auc_pr": 0.723,
+        "precision": 0.388,
+        "recall": 0.997,
+        "f1": 0.558,
+        "prevalencia": 0.311,
+        "n": 1943
+      },
+      "prueba_2025_2026_umbral_0_5": {
+        "umbral": 0.5,
+        "f2": 0.47,
+        "auc_roc": 0.848,
+        "auc_pr": 0.723,
+        "precision": 0.816,
+        "recall": 0.425,
+        "f1": 0.559,
+        "prevalencia": 0.311,
+        "n": 1943
+      },
+      "importancia_top10": [
+        [
+          "dengue_exceso_canal",
+          0.148
+        ],
+        [
+          "dengue_tasa_lag1",
+          0.128
+        ],
+        [
+          "provincia",
+          0.099
+        ],
+        [
+          "semana_cos",
+          0.068
+        ],
+        [
+          "humedad_relativa_media_pct",
+          0.06
+        ],
+        [
+          "densidad_hab_km2",
+          0.059
+        ],
+        [
+          "dengue_tasa_lag4",
+          0.05
+        ],
+        [
+          "semana_sin",
+          0.05
+        ],
+        [
+          "dengue_tasa_semana",
+          0.049
+        ],
+        [
+          "lluvia_4sem_mm",
+          0.034
+        ]
+      ]
+    },
+    "algoritmo_elegido": "gbt"
+  },
+  "lepto_brote": {
+    "objetivo": "objetivo_lepto_brote_t2_t4",
+    "variables": [
+      "lepto_casos_semana",
+      "lepto_casos_lag1",
+      "lepto_casos_lag2",
+      "lepto_casos_lag3",
+      "lepto_casos_lag4",
+      "lepto_exceso_canal",
+      "lluvia_mm",
+      "lluvia_lag1",
+      "lluvia_lag2",
+      "lluvia_lag3",
+      "lluvia_lag4",
+      "lluvia_4sem_mm",
+      "temperatura_media_c",
+      "temperatura_lag1",
+      "temperatura_lag2",
+      "humedad_relativa_media_pct",
+      "humedad_lag1",
+      "humedad_lag2",
+      "s1_agua_nueva_pct",
+      "s1_agua_lag1",
+      "s1_agua_lag2",
+      "densidad_hab_km2"
+    ],
+    "linea_base_validacion": {
+      "umbral": 0.5,
+      "f2": 0.321,
+      "auc_roc": 0.56,
+      "auc_pr": 0.27,
+      "precision": 0.299,
+      "recall": 0.327,
+      "f1": 0.312,
+      "prevalencia": 0.213,
+      "n": 746
+    },
+    "validacion": "móvil: ajuste <=2022 -> 2023 y ajuste <=2023 -> 2024 (predicciones juntas)",
+    "linea_base_prueba": {
+      "umbral": 0.5,
+      "f2": 0.605,
+      "auc_roc": 0.649,
+      "auc_pr": 0.593,
+      "precision": 0.627,
+      "recall": 0.599,
+      "f1": 0.613,
+      "prevalencia": 0.458,
+      "n": 1884
+    },
+    "rf": {
+      "profundidad_elegida": 5,
+      "validacion_2024": {
+        "umbral": 0.08,
+        "f2": 0.585,
+        "auc_roc": 0.602,
+        "auc_pr": 0.241,
+        "precision": 0.23,
+        "recall": 0.953,
+        "f1": 0.37,
+        "prevalencia": 0.197,
+        "n": 1526,
+        "umbral_f1": 0.08,
+        "f1_umbral_0_5": 0.0,
+        "por_anio": {
+          "2023": {
+            "umbral": 0.08,
+            "f2": 0.556,
+            "auc_roc": 0.549,
+            "auc_pr": 0.179,
+            "precision": 0.216,
+            "recall": 0.915,
+            "f1": 0.35,
+            "prevalencia": 0.181,
+            "n": 780
+          },
+          "2024": {
+            "umbral": 0.08,
+            "f2": 0.611,
+            "auc_roc": 0.665,
+            "auc_pr": 0.303,
+            "precision": 0.242,
+            "recall": 0.987,
+            "f1": 0.389,
+            "prevalencia": 0.213,
+            "n": 746
+          }
+        }
+      },
+      "validacion_todas": [
+        {
+          "umbral": 0.08,
+          "f2": 0.585,
+          "auc_roc": 0.602,
+          "auc_pr": 0.241,
+          "precision": 0.23,
+          "recall": 0.953,
+          "f1": 0.37,
+          "prevalencia": 0.197,
+          "n": 1526,
+          "umbral_f1": 0.08,
+          "f1_umbral_0_5": 0.0,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.08,
+              "f2": 0.556,
+              "auc_roc": 0.549,
+              "auc_pr": 0.179,
+              "precision": 0.216,
+              "recall": 0.915,
+              "f1": 0.35,
+              "prevalencia": 0.181,
+              "n": 780
+            },
+            "2024": {
+              "umbral": 0.08,
+              "f2": 0.611,
+              "auc_roc": 0.665,
+              "auc_pr": 0.303,
+              "precision": 0.242,
+              "recall": 0.987,
+              "f1": 0.389,
+              "prevalencia": 0.213,
+              "n": 746
+            }
+          }
+        },
+        {
+          "umbral": 0.06,
+          "f2": 0.59,
+          "auc_roc": 0.608,
+          "auc_pr": 0.236,
+          "precision": 0.23,
+          "recall": 0.97,
+          "f1": 0.372,
+          "prevalencia": 0.197,
+          "n": 1526,
+          "umbral_f1": 0.08,
+          "f1_umbral_0_5": 0.0,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.06,
+              "f2": 0.563,
+              "auc_roc": 0.556,
+              "auc_pr": 0.183,
+              "precision": 0.214,
+              "recall": 0.95,
+              "f1": 0.349,
+              "prevalencia": 0.181,
+              "n": 780
+            },
+            "2024": {
+              "umbral": 0.06,
+              "f2": 0.616,
+              "auc_roc": 0.659,
+              "auc_pr": 0.288,
+              "precision": 0.246,
+              "recall": 0.987,
+              "f1": 0.393,
+              "prevalencia": 0.213,
+              "n": 746
+            }
+          }
+        }
+      ],
+      "umbral_elegido_en_2024_f2": 0.08,
+      "umbral_alto_2024_f1": 0.08,
+      "umbral_medio_f2": 0.08,
+      "umbral_alto_f1": 0.08,
+      "prueba_2025_2026": {
+        "umbral": 0.08,
+        "f2": 0.821,
+        "auc_roc": 0.738,
+        "auc_pr": 0.645,
+        "precision": 0.49,
+        "recall": 0.987,
+        "f1": 0.655,
+        "prevalencia": 0.458,
+        "n": 1884
+      },
+      "prueba_2025_2026_nivel_alto": {
+        "umbral": 0.08,
+        "f2": 0.821,
+        "auc_roc": 0.738,
+        "auc_pr": 0.645,
+        "precision": 0.49,
+        "recall": 0.987,
+        "f1": 0.655,
+        "prevalencia": 0.458,
+        "n": 1884
+      },
+      "prueba_2025_2026_umbral_0_5": {
+        "umbral": 0.5,
+        "f2": 0.0,
+        "auc_roc": 0.738,
+        "auc_pr": 0.645,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "prevalencia": 0.458,
+        "n": 1884
+      },
+      "importancia_top10": [
+        [
+          "lepto_casos_semana",
+          0.096
+        ],
+        [
+          "lepto_casos_lag1",
+          0.076
+        ],
+        [
+          "provincia",
+          0.066
+        ],
+        [
+          "lepto_casos_lag3",
+          0.057
+        ],
+        [
+          "temperatura_media_c",
+          0.056
+        ],
+        [
+          "temperatura_lag2",
+          0.049
+        ],
+        [
+          "semana_cos",
+          0.045
+        ],
+        [
+          "temperatura_lag1",
+          0.045
+        ],
+        [
+          "lepto_exceso_canal",
+          0.044
+        ],
+        [
+          "humedad_lag1",
+          0.042
+        ]
+      ]
+    },
+    "gbt": {
+      "profundidad_elegida": 3,
+      "validacion_2024": {
+        "umbral": 0.04,
+        "f2": 0.58,
+        "auc_roc": 0.592,
+        "auc_pr": 0.223,
+        "precision": 0.227,
+        "recall": 0.947,
+        "f1": 0.366,
+        "prevalencia": 0.197,
+        "n": 1526,
+        "umbral_f1": 0.04,
+        "f1_umbral_0_5": 0.069,
+        "por_anio": {
+          "2023": {
+            "umbral": 0.04,
+            "f2": 0.549,
+            "auc_roc": 0.537,
+            "auc_pr": 0.178,
+            "precision": 0.213,
+            "recall": 0.908,
+            "f1": 0.345,
+            "prevalencia": 0.181,
+            "n": 780
+          },
+          "2024": {
+            "umbral": 0.04,
+            "f2": 0.607,
+            "auc_roc": 0.652,
+            "auc_pr": 0.273,
+            "precision": 0.241,
+            "recall": 0.981,
+            "f1": 0.387,
+            "prevalencia": 0.213,
+            "n": 746
+          }
+        }
+      },
+      "validacion_todas": [
+        {
+          "umbral": 0.04,
+          "f2": 0.58,
+          "auc_roc": 0.592,
+          "auc_pr": 0.223,
+          "precision": 0.227,
+          "recall": 0.947,
+          "f1": 0.366,
+          "prevalencia": 0.197,
+          "n": 1526,
+          "umbral_f1": 0.04,
+          "f1_umbral_0_5": 0.069,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.04,
+              "f2": 0.549,
+              "auc_roc": 0.537,
+              "auc_pr": 0.178,
+              "precision": 0.213,
+              "recall": 0.908,
+              "f1": 0.345,
+              "prevalencia": 0.181,
+              "n": 780
+            },
+            "2024": {
+              "umbral": 0.04,
+              "f2": 0.607,
+              "auc_roc": 0.652,
+              "auc_pr": 0.273,
+              "precision": 0.241,
+              "recall": 0.981,
+              "f1": 0.387,
+              "prevalencia": 0.213,
+              "n": 746
+            }
+          }
+        },
+        {
+          "umbral": 0.03,
+          "f2": 0.558,
+          "auc_roc": 0.589,
+          "auc_pr": 0.223,
+          "precision": 0.222,
+          "recall": 0.897,
+          "f1": 0.356,
+          "prevalencia": 0.197,
+          "n": 1526,
+          "umbral_f1": 0.04,
+          "f1_umbral_0_5": 0.127,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.03,
+              "f2": 0.497,
+              "auc_roc": 0.527,
+              "auc_pr": 0.179,
+              "precision": 0.197,
+              "recall": 0.801,
+              "f1": 0.317,
+              "prevalencia": 0.181,
+              "n": 780
+            },
+            "2024": {
+              "umbral": 0.03,
+              "f2": 0.612,
+              "auc_roc": 0.643,
+              "auc_pr": 0.27,
+              "precision": 0.244,
+              "recall": 0.981,
+              "f1": 0.391,
+              "prevalencia": 0.213,
+              "n": 746
+            }
+          }
+        }
+      ],
+      "umbral_elegido_en_2024_f2": 0.04,
+      "umbral_alto_2024_f1": 0.04,
+      "umbral_medio_f2": 0.04,
+      "umbral_alto_f1": 0.04,
+      "prueba_2025_2026": {
+        "umbral": 0.04,
+        "f2": 0.825,
+        "auc_roc": 0.723,
+        "auc_pr": 0.628,
+        "precision": 0.5,
+        "recall": 0.985,
+        "f1": 0.663,
+        "prevalencia": 0.458,
+        "n": 1884
+      },
+      "prueba_2025_2026_nivel_alto": {
+        "umbral": 0.04,
+        "f2": 0.825,
+        "auc_roc": 0.723,
+        "auc_pr": 0.628,
+        "precision": 0.5,
+        "recall": 0.985,
+        "f1": 0.663,
+        "prevalencia": 0.458,
+        "n": 1884
+      },
+      "prueba_2025_2026_umbral_0_5": {
+        "umbral": 0.5,
+        "f2": 0.113,
+        "auc_roc": 0.723,
+        "auc_pr": 0.628,
+        "precision": 0.638,
+        "recall": 0.094,
+        "f1": 0.164,
+        "prevalencia": 0.458,
+        "n": 1884
+      },
+      "importancia_top10": [
+        [
+          "provincia",
+          0.087
+        ],
+        [
+          "lluvia_4sem_mm",
+          0.081
+        ],
+        [
+          "densidad_hab_km2",
+          0.081
+        ],
+        [
+          "temperatura_lag2",
+          0.08
+        ],
+        [
+          "temperatura_media_c",
+          0.076
+        ],
+        [
+          "semana_cos",
+          0.065
+        ],
+        [
+          "lepto_casos_lag1",
+          0.049
+        ],
+        [
+          "lepto_exceso_canal",
+          0.041
+        ],
+        [
+          "s1_agua_lag2",
+          0.04
+        ],
+        [
+          "humedad_relativa_media_pct",
+          0.038
+        ]
+      ]
+    },
+    "algoritmo_elegido": "rf"
+  }
+}

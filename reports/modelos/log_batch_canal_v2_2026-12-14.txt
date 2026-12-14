@@ -1,0 +1,246 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/14 03:15:30 INFO SparkContext: Running Spark version 4.0.2
+26/12/14 03:15:30 INFO SparkContext: OS info Linux, 6.12.76-linuxkit, aarch64
+26/12/14 03:15:30 INFO SparkContext: Java version 17.0.17
+26/12/14 03:15:30 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/14 03:15:30 INFO ResourceUtils: ==============================================================
+26/12/14 03:15:30 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/14 03:15:30 INFO ResourceUtils: ==============================================================
+26/12/14 03:15:30 INFO SparkContext: Submitted application: batch_integracion_provincia_semana
+26/12/14 03:15:30 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/14 03:15:30 INFO ResourceProfile: Limiting resource is cpu
+26/12/14 03:15:30 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/14 03:15:30 INFO SecurityManager: Changing view acls to: spark,root
+26/12/14 03:15:30 INFO SecurityManager: Changing modify acls to: spark,root
+26/12/14 03:15:30 INFO SecurityManager: Changing view acls groups to: spark,root
+26/12/14 03:15:30 INFO SecurityManager: Changing modify acls groups to: spark,root
+26/12/14 03:15:30 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark, root groups with view permissions: EMPTY; users with modify permissions: spark, root; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/14 03:15:30 INFO Utils: Successfully started service 'sparkDriver' on port 33127.
+26/12/14 03:15:30 INFO SparkEnv: Registering MapOutputTracker
+26/12/14 03:15:30 INFO SparkEnv: Registering BlockManagerMaster
+26/12/14 03:15:30 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/14 03:15:30 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/14 03:15:30 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/14 03:15:30 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-95485ac8-b183-4673-abe0-9b82b4faafe1
+26/12/14 03:15:31 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/14 03:15:31 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/14 03:15:31 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/14 03:15:31 INFO SecurityManager: Changing view acls to: spark,root
+26/12/14 03:15:31 INFO SecurityManager: Changing modify acls to: spark,root
+26/12/14 03:15:31 INFO SecurityManager: Changing view acls groups to: spark,root
+26/12/14 03:15:31 INFO SecurityManager: Changing modify acls groups to: spark,root
+26/12/14 03:15:31 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark, root groups with view permissions: EMPTY; users with modify permissions: spark, root; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/14 03:15:31 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/14 03:15:31 INFO TransportClientFactory: Successfully created connection to spark-master/172.26.0.2:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/14 03:15:31 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261214031531-0011
+26/12/14 03:15:31 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261214031531-0011/0 on worker-20261214025817-172.26.0.6-45361 (172.26.0.6:45361) with 2 core(s)
+26/12/14 03:15:31 INFO StandaloneSchedulerBackend: Granted executor ID app-20261214031531-0011/0 on hostPort 172.26.0.6:45361 with 2 core(s), 1024.0 MiB RAM
+26/12/14 03:15:31 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261214031531-0011/1 on worker-20261214025817-172.26.0.5-34289 (172.26.0.5:34289) with 2 core(s)
+26/12/14 03:15:31 INFO StandaloneSchedulerBackend: Granted executor ID app-20261214031531-0011/1 on hostPort 172.26.0.5:34289 with 2 core(s), 1024.0 MiB RAM
+26/12/14 03:15:31 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37459.
+26/12/14 03:15:31 INFO NettyBlockTransferService: Server created on spark-master:37459
+26/12/14 03:15:31 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/14 03:15:31 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, spark-master, 37459, None)
+26/12/14 03:15:31 INFO BlockManagerMasterEndpoint: Registering block manager spark-master:37459 with 434.4 MiB RAM, BlockManagerId(driver, spark-master, 37459, None)
+26/12/14 03:15:31 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, spark-master, 37459, None)
+26/12/14 03:15:31 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, spark-master, 37459, None)
+26/12/14 03:15:31 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261214031531-0011/0 is now RUNNING
+26/12/14 03:15:31 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261214031531-0011/1 is now RUNNING
+26/12/14 03:15:31 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/14 03:15:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.26.0.6:37946) with ID 0, ResourceProfileId 0
+26/12/14 03:15:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.26.0.5:57334) with ID 1, ResourceProfileId 0
+26/12/14 03:15:36 WARN FileStreamSink: Assume no metadata directory. Error while looking for metadata directory in the path: hdfs://namenode:9000/raw/sentinel1/sentinel1_cambio_v2_inec_*.csv.
+java.io.FileNotFoundException: File does not exist: hdfs://namenode:9000/raw/sentinel1/sentinel1_cambio_v2_inec_*.csv
+	at org.apache.hadoop.hdfs.DistributedFileSystem$29.doCall(DistributedFileSystem.java:1832)
+	at org.apache.hadoop.hdfs.DistributedFileSystem$29.doCall(DistributedFileSystem.java:1825)
+	at org.apache.hadoop.fs.FileSystemLinkResolver.resolve(FileSystemLinkResolver.java:81)
+	at org.apache.hadoop.hdfs.DistributedFileSystem.getFileStatus(DistributedFileSystem.java:1840)
+	at org.apache.spark.sql.execution.streaming.FileStreamSink$.hasMetadata(FileStreamSink.scala:56)
+	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:381)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.org$apache$spark$sql$catalyst$analysis$ResolveDataSource$$loadV1BatchSource(ResolveDataSource.scala:143)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.$anonfun$applyOrElse$2(ResolveDataSource.scala:61)
+	at scala.Option.getOrElse(Option.scala:201)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.applyOrElse(ResolveDataSource.scala:61)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource$$anonfun$apply$1.applyOrElse(ResolveDataSource.scala:45)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsUpWithPruning$3(AnalysisHelper.scala:139)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:86)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsUpWithPruning$1(AnalysisHelper.scala:139)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUpWithPruning(AnalysisHelper.scala:135)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUpWithPruning$(AnalysisHelper.scala:131)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsUpWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUp(AnalysisHelper.scala:112)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsUp$(AnalysisHelper.scala:111)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsUp(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.apply(ResolveDataSource.scala:45)
+	at org.apache.spark.sql.catalyst.analysis.ResolveDataSource.apply(ResolveDataSource.scala:43)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:242)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:239)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:231)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:231)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:340)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:336)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:234)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:336)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:299)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:201)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:201)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:190)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:76)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:111)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:71)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:330)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:110)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:278)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:278)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:277)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:110)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:121)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:80)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$1(Dataset.scala:115)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:113)
+	at org.apache.spark.sql.classic.DataFrameReader.load(DataFrameReader.scala:109)
+	at org.apache.spark.sql.classic.DataFrameReader.load(DataFrameReader.scala:58)
+	at org.apache.spark.sql.DataFrameReader.csv(DataFrameReader.scala:392)
+	at org.apache.spark.sql.classic.DataFrameReader.csv(DataFrameReader.scala:259)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:40 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/14 03:15:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/14 03:15:51 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+Filas: 8784 | provincias: 24
++-------------+-----+-------------------+------------------+-------------------+-------------------+
+|    particion|filas|con_objetivo_dengue|con_objetivo_lepto|  prev_brote_dengue|   prev_brote_lepto|
++-------------+-----+-------------------+------------------+-------------------+-------------------+
+|       prueba| 2520|               1896|              1933|0.26644736842105265|  0.422184493491794|
+|     frontera|   96|                  0|                96|               NULL|0.20833333333333334|
+|entrenamiento| 6168|               4594|              3701| 0.1329019412643106|0.12163072776280323|
++-------------+-----+-------------------+------------------+-------------------+-------------------+
+
+Brotes por año con canal 2020-2024 (sufijo '')
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+|anio_epi|etiquetadas_dengue|positivas_dengue|etiquetadas_lepto|positivas_lepto|min_n_canal_dengue|min_n_canal_lepto|
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+|    2020|               636|              26|              773|             73|                 5|                4|
+|    2021|               665|              34|              474|             21|                 5|                4|
+|    2022|               903|              17|              240|             12|                 5|                4|
+|    2023|               776|             147|              737|             98|                 5|                4|
+|    2024|              1038|             310|              840|            177|                 5|                4|
+|    2025|               874|             167|              811|            329|                 5|                4|
+|    2026|               950|             319|              956|            417|                 5|                4|
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+
+Brotes por año con canal 2020-2022 (sufijo '_c2022')
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+|anio_epi|etiquetadas_dengue|positivas_dengue|etiquetadas_lepto|positivas_lepto|min_n_canal_dengue|min_n_canal_lepto|
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+|    2020|               636|              59|              773|             73|                 1|                1|
+|    2021|               665|              79|              474|             10|                 1|                1|
+|    2022|               903|              44|              240|             18|                 1|                1|
+|    2023|               776|             407|              737|            207|                 1|                1|
+|    2024|              1038|             780|              840|            287|                 1|                1|
+|    2025|               874|             501|              811|            388|                 1|                1|
+|    2026|               950|             604|              956|            524|                 1|                1|
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+
+Brotes por año con canal 2020-2023 (sufijo '_c2023')
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+|anio_epi|etiquetadas_dengue|positivas_dengue|etiquetadas_lepto|positivas_lepto|min_n_canal_dengue|min_n_canal_lepto|
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+|    2020|               636|              39|              773|             73|                 4|                1|
+|    2021|               665|              64|              474|             14|                 4|                1|
+|    2022|               903|              45|              240|             12|                 4|                1|
+|    2023|               776|             223|              737|            133|                 4|                1|
+|    2024|              1038|             645|              840|            262|                 4|                1|
+|    2025|               874|             403|              811|            360|                 4|                1|
+|    2026|               950|             536|              956|            455|                 4|                1|
++--------+------------------+----------------+-----------------+---------------+------------------+-----------------+
+
+[OK] Parquet particionado por anio_epi/semana_epi en hdfs://namenode:9000/processed/provincia_semana

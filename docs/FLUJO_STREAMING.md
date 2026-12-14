@@ -32,17 +32,19 @@ $DC exec spark-master /opt/spark/bin/spark-submit --master spark://spark-master:
 - Para empezar de cero, borra el checkpoint: `hdfs dfs -rm -r /processed/streaming /processed/alertas`.
 - Los mensajes se pueden ver en kafka-ui: http://localhost:8085.
 
-## Contrato JSON de `alertas-riesgo`
+## Contrato JSON de `alertas-riesgo` (v2, 14-dic-2026: brote según el canal endémico)
 ```json
-{"codigo_provincia":"16","anio_epi":2025,"semana_epi":40,"provincia":"Pastaza",
- "horizonte":"t+2 a t+4","dengue_tasa_predicha_100k":12.93,"dengue_prob_alto":0.033,
- "dengue_nivel":"bajo","dengue_ranking":5,"lepto_prob":0.31,"lepto_alerta":true,
- "modelo":"gbt","generado_en":"2026-12-12T13:20:48Z"}
+{"codigo_provincia":"08","anio_epi":2025,"semana_epi":40,"provincia":"Esmeraldas","horizonte":"t+2 a t+4",
+ "evento":"brote = casos sobre el canal endémico (media + 2 DE, 2020-2024)",
+ "dengue_prob_brote":0.177,"dengue_nivel":"alto","dengue_ranking":4,"dengue_tasa_predicha_100k":16.11,
+ "lepto_prob_brote":0.225,"lepto_nivel":"alto","lepto_ranking":7,
+ "modelo_dengue":"gbt","modelo_lepto":"rf","generado_en":"2026-12-14T02:42:07Z"}
 ```
-- `dengue_ranking`: posición entre las 24 provincias por tasa predicha (riesgo absoluto, para priorizar).
-- `dengue_nivel`: riesgo respecto a la historia de la propia provincia.
-  - alto: probabilidad ≥ umbral elegido en 2024.
-  - medio: tasa predicha > p75 de la provincia.
-  - bajo: el resto.
-  Por eso una provincia puede estar 1.ª en el ranking con nivel "bajo": la Amazonía tiene tasas altas habituales.
-- `lepto_alerta`: probabilidad de al menos un caso en t+2..t+4 ≥ umbral (orientado a recall).
+- **Brote** (Instrucciones.pdf 4.5): casos de la semana sobre el canal endémico de la provincia = media + 2 DE de esa
+  semana epidemiológica (±1 semana) en 2020–2024, y al menos 1 caso. Dengue en tasa por 100 000 hab.; leptospirosis en casos.
+- `*_prob_brote`: probabilidad de que haya al menos una semana de brote entre t+2 y t+4.
+- `*_nivel`: alto = probabilidad ≥ umbral F1; medio = ≥ umbral F2 (prioriza recall); bajo = resto. Umbrales elegidos con
+  validación móvil (2023 y 2024), nunca con la prueba.
+- `*_ranking`: posición entre las 24 provincias por probabilidad de brote (para priorizar la intervención).
+- `dengue_tasa_predicha_100k`: tasa sumada t+2..t+4 predicha por la regresión (contexto, no define el nivel).
+- El dashboard (fuentes.py) sigue aceptando el contrato anterior (`dengue_prob_alto`, `lepto_alerta`).

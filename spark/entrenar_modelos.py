@@ -5,13 +5,22 @@ Entrada: tabla integrada provincia x semana (ingestion/build_modeling_table.py),
 
 Modelos (decisión de Pau, 12-dic-2026: "Ambos modelos"):
   1. Regresión de la tasa de dengue por 100 mil sumada en t+2..t+4  -> RandomForestRegressor y GBTRegressor
-  2. Alerta de dengue (riesgo alto: objetivo > p90 de la provincia) -> RandomForestClassifier y GBTClassifier
-  3. Leptospirosis: ¿habrá al menos un caso en t+2..t+4?            -> RandomForestClassifier y GBTClassifier
+  2. Brote de dengue en t+2..t+4 (canal endémico: media + 2 DE)     -> RandomForestClassifier y GBTClassifier
+  3. Brote de leptospirosis en t+2..t+4 (mismo canal)              -> RandomForestClassifier y GBTClassifier
+  (Decisión de Pau, 14-dic-2026: usar la definición de brote de Instrucciones.pdf en ambas enfermedades.
+   Antes: dengue = tasa t+2..t+4 > p90 provincial y leptospirosis = al menos un caso.)
+Niveles de riesgo, con umbrales elegidos SOLO en la validación móvil 2023-2024:
+  medio = probabilidad >= umbral que maximiza F2 (prioriza recall: no dejar pasar brotes)
+  alto  = probabilidad >= umbral que maximiza F1 (equilibrio entre recall y precisión)
+  bajo  = el resto. Alerta = medio o alto.
+El algoritmo (RF o GBT) de cada enfermedad se elige por AUC-PR en esa validación, no en la prueba.
 Cada modelo se compara con una línea base de persistencia ("lo que pasó en las últimas semanas se repite").
 
 Validación temporal (sin mezclar al azar):
-  - Selección de hiperparámetros: ajustar con 2020-2023 y evaluar en 2024.
-    Se quitan del ajuste las filas de 2023 cuya ventana objetivo cae en 2024.
+  - Regresión: ajustar con 2020-2023 y evaluar en 2024.
+  - Brotes: validación móvil (ajuste <=2022 -> 2023; ajuste <=2023 -> 2024), con el canal endémico de cada pliegue
+    calculado solo con los años de su ajuste.
+    En ambos casos se quitan del ajuste las filas cuya ventana objetivo cae en el año validado.
   - Modelo final: ajustar con toda la partición 'entrenamiento' (2020-2024) y evaluar una sola vez en
     'prueba' (2025-2026).
   - La imputación de faltantes (mediana) se ajusta dentro del Pipeline, es decir, solo con las filas de ajuste.
@@ -51,6 +60,7 @@ CLIMA = ["lluvia_mm", "lluvia_lag1", "lluvia_lag2", "lluvia_lag3", "lluvia_lag4"
          "s1_agua_nueva_pct", "s1_agua_lag1", "s1_agua_lag2"]
 DENGUE = ["dengue_tasa_semana", "dengue_tasa_lag1", "dengue_tasa_lag2", "dengue_tasa_lag3", "dengue_tasa_lag4"]
 LEPTO = ["lepto_casos_semana", "lepto_casos_lag1", "lepto_casos_lag2", "lepto_casos_lag3", "lepto_casos_lag4"]
+CANAL = {"dengue": ["dengue_exceso_canal"], "lepto": ["lepto_exceso_canal"]}  # tasa/casos de t menos el límite del canal
 CALENDARIO = ["semana_sin", "semana_cos"]
 POBLACION = ["densidad_hab_km2"]  # variable mínima del enunciado (población INEC / superficie geodésica)
 INDICADORES = ["falta_dengue_t", "falta_lepto_t", "falta_s1_t"]
@@ -76,7 +86,10 @@ def preparar(df: DataFrame) -> DataFrame:
           .withColumn("falta_s1_t", F.col("s1_agua_nueva_pct").isNull().cast("double")))
     if "densidad_hab_km2" not in df.columns:  # CSV de la versión pandas
         df = df.withColumn("densidad_hab_km2", F.lit(None).cast("double"))
-    for c in CLIMA + DENGUE + LEPTO + POBLACION:
+    for c in CANAL["dengue"] + CANAL["lepto"]:
+        if c not in df.columns:
+            df = df.withColumn(c, F.lit(None).cast("double"))
+    for c in CLIMA + DENGUE + LEPTO + POBLACION + CANAL["dengue"] + CANAL["lepto"]:
         df = df.withColumn(c, F.col(c).cast("double"))
     # Línea base de persistencia: promedio de las tasas observadas en t..t-3, por 3 semanas.
     obs = [F.col(c) for c in DENGUE[:4]]
@@ -86,6 +99,29 @@ def preparar(df: DataFrame) -> DataFrame:
     df = df.withColumn("base_lepto_hay_casos",
                        F.when(sum(F.coalesce(F.col(c), F.lit(0.0)) for c in LEPTO[:4]) > 0, 1.0).otherwise(0.0))
     return df
+
+
+def con_canal(df: DataFrame, sufijo: str) -> DataFrame:
+    """Sustituye las columnas que dependen del canal endémico (exceso, objetivo y persistencia) por su versión con
+    sufijo, calculada en batch_integracion.py solo con años previos al validado."""
+    for p in ("dengue", "lepto"):
+        for c in (f"{p}_exceso_canal", f"objetivo_{p}_brote_t2_t4", f"base_{p}_brote"):
+            df = df.withColumn(c, F.col(f"{c}{sufijo}"))
+    return df
+
+
+def pliegues(df: DataFrame) -> list[tuple[DataFrame, DataFrame]]:
+    """Validación móvil (decisión de Pau, 14-dic-2026): ajuste hasta el año A-1 -> valida el año A, para A = 2023 y 2024.
+    En cada pliegue se quitan del ajuste las filas cuya ventana t+2..t+4 entra en el año validado, y el canal endémico
+    se calcula solo hasta A-1 (_c2022 y _c2023): el año validado no participa en su propio límite."""
+    entrenamiento = df.filter(F.col("particion") == "entrenamiento")
+    salida = []
+    for anio in (2023, 2024):
+        inicio = entrenamiento.filter(F.col("anio_epi") == anio).agg(F.min("fecha_inicio")).first()[0]
+        datos = con_canal(entrenamiento, f"_c{anio - 1}")
+        ajuste = datos.filter((F.col("anio_epi") < anio) & (F.date_add("fecha_inicio", 28) < F.lit(inicio)))
+        salida.append((ajuste, datos.filter(F.col("anio_epi") == anio)))
+    return salida
 
 
 def particiones(df: DataFrame):
@@ -130,18 +166,19 @@ def metricas_ranking(pred: DataFrame, col_pred: str, col_real: str) -> dict:
             "precision_top5": round(a.p, 3) if a.p is not None else None, "semanas_rankeadas": a.k}
 
 
-def elegir_umbral(pred: DataFrame, col_prob: str, col_real: str) -> float:
+def elegir_umbral(pred: DataFrame, col_prob: str, col_real: str, beta: float = 2.0) -> float:
     """Umbral de decisión que maximiza F2 en la validación 2024 (pocas filas: se evalúa en el driver).
     F2 pesa el recall el doble que la precisión: en salud pública no detectar un brote (falso negativo)
     cuesta más que una falsa alarma (falso positivo)."""
     filas = pred.filter(F.col(col_real).isNotNull()).select(col_prob, col_real).collect()
     mejor, mejor_f1 = 0.5, -1.0
-    for k in range(1, 20):
-        u = k / 20
+    b2 = beta * beta
+    for k in range(1, 100):  # rejilla de 0,01: con brotes raros en el ajuste, las probabilidades útiles son bajas
+        u = k / 100
         vp = sum(1 for s, y in filas if s >= u and y == 1)
         fp = sum(1 for s, y in filas if s >= u and y == 0)
         fn = sum(1 for s, y in filas if s < u and y == 1)
-        f1 = 5 * vp / (5 * vp + 4 * fn + fp) if vp else 0.0  # F-beta con beta = 2
+        f1 = (1 + b2) * vp / ((1 + b2) * vp + b2 * fn + fp) if vp else 0.0  # F-beta (beta = 2 -> F2, beta = 1 -> F1)
         if f1 > mejor_f1:
             mejor, mejor_f1 = u, f1
     return mejor
@@ -208,28 +245,43 @@ def regresion(ajuste_val, validacion, entrenamiento, prueba, salida: str, result
 
 
 def clasificacion(objetivo: str, feats: list[str], base: str, clave: str, ajuste_val, validacion, entrenamiento,
-                  prueba, salida: str, resultados: dict) -> DataFrame:
+                  prueba, salida: str, resultados: dict, pliegues_=()) -> DataFrame:
     filtro = lambda d: d.filter(F.col(objetivo).isNotNull()).withColumn("y", F.col(objetivo).cast("double"))
-    av, va, en = map(filtro, (ajuste_val, validacion, entrenamiento))
+    en = filtro(entrenamiento)
     pr = prueba.withColumn("y", F.col(objetivo).cast("double"))
+    # Persistencia sobre las mismas filas y canales que validan los modelos (2023 y 2024 juntos).
+    va_base = None
+    for _, va_ in pliegues_:
+        q = filtro(va_).select(base, "y", "anio_epi")
+        va_base = q if va_base is None else va_base.unionByName(q)
     rejilla = {
         "rf": [RandomForestClassifier(labelCol="y", numTrees=150, maxDepth=d, seed=SEMILLA) for d in (5, 8)],
         "gbt": [GBTClassifier(labelCol="y", maxIter=60, maxDepth=d, stepSize=0.1, seed=SEMILLA) for d in (3, 5)],
     }
     res = {"objetivo": objetivo, "variables": feats,
-           "linea_base_validacion": metricas_clasificacion(va, base, "y"),
+           "linea_base_validacion": metricas_clasificacion(va_base, base, "y"),
+           "validacion": "móvil: ajuste <=2022 -> 2023 y ajuste <=2023 -> 2024 (predicciones juntas); "
+                         "canal endémico hasta el año anterior al validado",
            "linea_base_prueba": metricas_clasificacion(pr, base, "y")}
     for nombre, candidatos in rejilla.items():
         evaluados = []
         for modelo in candidatos:
-            m = Pipeline(stages=etapas(feats) + [modelo]).fit(av)
-            p = m.transform(va).withColumn("prob", vector_to_array("probability")[1])
+            # predicciones de los dos pliegues (2023 y 2024) juntas: umbral y profundidad se eligen sobre ellas
+            p = None
+            for aj, va_ in pliegues_:
+                m = Pipeline(stages=etapas(feats) + [modelo]).fit(filtro(aj))
+                q = m.transform(filtro(va_)).withColumn("prob", vector_to_array("probability")[1]).select("prob", "y", "anio_epi")
+                p = q if p is None else p.unionByName(q)
+            p = p.cache()
             u = elegir_umbral(p, "prob", "y")
             met = metricas_clasificacion(p, "prob", "y", u)
+            met["umbral_f1"] = max(u, elegir_umbral(p, "prob", "y", beta=1.0))
             met["f1_umbral_0_5"] = metricas_clasificacion(p, "prob", "y")["f1"]
+            met["por_anio"] = {a: metricas_clasificacion(p.filter(F.col("anio_epi") == a), "prob", "y", u)
+                               for a in (2023, 2024)}
             evaluados.append((met, modelo.getMaxDepth()))
         met_val, profundidad = max(evaluados, key=lambda x: x[0]["auc_pr"])
-        umbral = met_val["umbral"]
+        umbral, umbral_alto = met_val["umbral"], met_val["umbral_f1"]
         final = candidatos[[c.getMaxDepth() for c in candidatos].index(profundidad)].copy()
         modelo = Pipeline(stages=etapas(feats) + [final]).fit(en)
         modelo.write().overwrite().save(f"{salida}/models/{clave}_{nombre}")
@@ -237,12 +289,15 @@ def clasificacion(objetivo: str, feats: list[str], base: str, clave: str, ajuste
         p = modelo.transform(pr).withColumn(col, vector_to_array("probability")[1])
         res[nombre] = {"profundidad_elegida": profundidad, "validacion_2024": met_val,
                        "validacion_todas": [m for m, _ in evaluados],
-                       "umbral_elegido_en_2024_f2": umbral,
+                       "umbral_elegido_en_2024_f2": umbral, "umbral_alto_2024_f1": umbral_alto,
+                       "umbral_medio_f2": umbral, "umbral_alto_f1": umbral_alto,
                        "prueba_2025_2026": metricas_clasificacion(p, col, "y", umbral),
+                       "prueba_2025_2026_nivel_alto": metricas_clasificacion(p, col, "y", umbral_alto),
                        "prueba_2025_2026_umbral_0_5": metricas_clasificacion(p, col, "y"),
                        "importancia_top10": importancias(modelo, feats)}
         p = p.withColumn(f"alerta_{clave}_{nombre}", (F.col(col) >= umbral).cast("int"))
         pr = p.select(*[c for c in pr.columns], col, f"alerta_{clave}_{nombre}")
+    res["algoritmo_elegido"] = max(("rf", "gbt"), key=lambda n: res[n]["validacion_2024"]["auc_pr"])
     resultados[clave] = res
     return pr
 
@@ -274,20 +329,20 @@ def main() -> None:
     resultados: dict = {"semilla": SEMILLA, "top_k": TOP_K}
 
     reg = regresion(ajuste_val, validacion, entrenamiento, prueba, args.salida, resultados)
-    ale = clasificacion("objetivo_dengue_alerta", DENGUE + CLIMA + POBLACION, "base_alerta", "dengue_alerta",
-                        *[d.withColumn("base_alerta", F.when(F.col("base_dengue_tasa") > F.col("umbral_dengue_alto"), 1.0)
-                                       .otherwise(0.0)) for d in (ajuste_val, validacion, entrenamiento, prueba)],
-                        args.salida, resultados)
-    lep = clasificacion("objetivo_lepto_hay_casos_t2_t4", LEPTO + CLIMA + POBLACION, "base_lepto_hay_casos", "lepto",
-                        ajuste_val, validacion, entrenamiento, prueba, args.salida, resultados)
+    den = clasificacion("objetivo_dengue_brote_t2_t4", DENGUE + CANAL["dengue"] + CLIMA + POBLACION, "base_dengue_brote",
+                        "dengue_brote", ajuste_val, validacion, entrenamiento, prueba, args.salida, resultados,
+                        pliegues(df))
+    lep = clasificacion("objetivo_lepto_brote_t2_t4", LEPTO + CANAL["lepto"] + CLIMA + POBLACION, "base_lepto_brote",
+                        "lepto_brote", ajuste_val, validacion, entrenamiento, prueba, args.salida, resultados,
+                        pliegues(df))
 
     llave = ["codigo_provincia", "anio_epi", "semana_epi"]
     w = Window.partitionBy("anio_epi", "semana_epi").orderBy(F.desc("pred_tasa_rf"))
-    pred = (prueba.select(*llave, "provincia", "fecha_inicio", "objetivo_dengue_tasa_t2_t4", "objetivo_dengue_alerta",
-                          "objetivo_lepto_hay_casos_t2_t4")
+    pred = (prueba.select(*llave, "provincia", "fecha_inicio", "objetivo_dengue_tasa_t2_t4", "objetivo_dengue_brote_t2_t4",
+                          "objetivo_lepto_brote_t2_t4")
             .join(reg.select(*llave, "pred_tasa_rf", "pred_tasa_gbt"), llave, "left")
-            .join(ale.select(*llave, "prob_dengue_alerta_rf", "prob_dengue_alerta_gbt"), llave, "left")
-            .join(lep.select(*llave, "prob_lepto_rf", "prob_lepto_gbt"), llave, "left"))
+            .join(den.select(*llave, "prob_dengue_brote_rf", "prob_dengue_brote_gbt"), llave, "left")
+            .join(lep.select(*llave, "prob_lepto_brote_rf", "prob_lepto_brote_gbt"), llave, "left"))
     # El ranking se calcula para todas las semanas de prueba, también las que aún no tienen objetivo.
     pred = pred.withColumn("ranking_dengue", F.when(F.col("pred_tasa_rf").isNotNull(), F.rank().over(w)))
     pred.write.mode("overwrite").parquet(f"{args.salida}/processed/predicciones/riesgo_provincia_semana")

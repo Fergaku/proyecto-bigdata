@@ -1,0 +1,1141 @@
+{
+  "semilla": 2026,
+  "top_k": 5,
+  "dengue_regresion": {
+    "objetivo": "objetivo_dengue_tasa_t2_t4",
+    "transformacion": "log1p",
+    "variables": [
+      "dengue_tasa_semana",
+      "dengue_tasa_lag1",
+      "dengue_tasa_lag2",
+      "dengue_tasa_lag3",
+      "dengue_tasa_lag4",
+      "lluvia_mm",
+      "lluvia_lag1",
+      "lluvia_lag2",
+      "lluvia_lag3",
+      "lluvia_lag4",
+      "lluvia_4sem_mm",
+      "temperatura_media_c",
+      "temperatura_lag1",
+      "temperatura_lag2",
+      "humedad_relativa_media_pct",
+      "humedad_lag1",
+      "humedad_lag2",
+      "s1_agua_nueva_pct",
+      "s1_agua_lag1",
+      "s1_agua_lag2",
+      "densidad_hab_km2"
+    ],
+    "linea_base_validacion": {
+      "mae": 14.113,
+      "rmse": 25.944,
+      "n": 1084,
+      "spearman_semanal": 0.921,
+      "precision_top5": 0.761,
+      "semanas_rankeadas": 46
+    },
+    "linea_base_prueba": {
+      "mae": 9.95,
+      "rmse": 31.694,
+      "n": 1847,
+      "spearman_semanal": 0.905,
+      "precision_top5": 0.785,
+      "semanas_rankeadas": 79
+    },
+    "rf": {
+      "modo_elegido": "cambio",
+      "profundidad_elegida": 5,
+      "validacion_2024": {
+        "modo": "cambio",
+        "profundidad": 5,
+        "mae": 12.742,
+        "rmse": 26.548,
+        "n": 1084,
+        "spearman_semanal": 0.928,
+        "precision_top5": 0.809,
+        "semanas_rankeadas": 46
+      },
+      "validacion_todas": [
+        {
+          "modo": "directo",
+          "profundidad": 5,
+          "mae": 23.229,
+          "rmse": 56.223,
+          "n": 1084,
+          "spearman_semanal": 0.914,
+          "precision_top5": 0.722,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "directo",
+          "profundidad": 8,
+          "mae": 22.151,
+          "rmse": 54.765,
+          "n": 1084,
+          "spearman_semanal": 0.905,
+          "precision_top5": 0.687,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "cambio",
+          "profundidad": 5,
+          "mae": 12.742,
+          "rmse": 26.548,
+          "n": 1084,
+          "spearman_semanal": 0.928,
+          "precision_top5": 0.809,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "cambio",
+          "profundidad": 8,
+          "mae": 13.125,
+          "rmse": 27.312,
+          "n": 1084,
+          "spearman_semanal": 0.927,
+          "precision_top5": 0.813,
+          "semanas_rankeadas": 46
+        }
+      ],
+      "prueba_2025_2026": {
+        "mae": 10.048,
+        "rmse": 33.247,
+        "n": 1896,
+        "spearman_semanal": 0.906,
+        "precision_top5": 0.802,
+        "semanas_rankeadas": 81
+      },
+      "importancia_top10": [
+        [
+          "falta_dengue_t",
+          0.127
+        ],
+        [
+          "semana_cos",
+          0.119
+        ],
+        [
+          "dengue_tasa_lag3",
+          0.104
+        ],
+        [
+          "dengue_tasa_lag2",
+          0.099
+        ],
+        [
+          "dengue_tasa_lag4",
+          0.075
+        ],
+        [
+          "lluvia_4sem_mm",
+          0.069
+        ],
+        [
+          "temperatura_media_c",
+          0.045
+        ],
+        [
+          "dengue_tasa_lag1",
+          0.042
+        ],
+        [
+          "temperatura_lag1",
+          0.036
+        ],
+        [
+          "temperatura_lag2",
+          0.035
+        ]
+      ]
+    },
+    "gbt": {
+      "modo_elegido": "cambio",
+      "profundidad_elegida": 3,
+      "validacion_2024": {
+        "modo": "cambio",
+        "profundidad": 3,
+        "mae": 14.41,
+        "rmse": 30.714,
+        "n": 1084,
+        "spearman_semanal": 0.918,
+        "precision_top5": 0.8,
+        "semanas_rankeadas": 46
+      },
+      "validacion_todas": [
+        {
+          "modo": "directo",
+          "profundidad": 3,
+          "mae": 21.277,
+          "rmse": 52.532,
+          "n": 1084,
+          "spearman_semanal": 0.896,
+          "precision_top5": 0.717,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "directo",
+          "profundidad": 5,
+          "mae": 25.532,
+          "rmse": 57.792,
+          "n": 1084,
+          "spearman_semanal": 0.865,
+          "precision_top5": 0.622,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "cambio",
+          "profundidad": 3,
+          "mae": 14.41,
+          "rmse": 30.714,
+          "n": 1084,
+          "spearman_semanal": 0.918,
+          "precision_top5": 0.8,
+          "semanas_rankeadas": 46
+        },
+        {
+          "modo": "cambio",
+          "profundidad": 5,
+          "mae": 15.171,
+          "rmse": 31.164,
+          "n": 1084,
+          "spearman_semanal": 0.914,
+          "precision_top5": 0.8,
+          "semanas_rankeadas": 46
+        }
+      ],
+      "prueba_2025_2026": {
+        "mae": 10.574,
+        "rmse": 34.634,
+        "n": 1896,
+        "spearman_semanal": 0.905,
+        "precision_top5": 0.798,
+        "semanas_rankeadas": 81
+      },
+      "importancia_top10": [
+        [
+          "dengue_tasa_lag1",
+          0.092
+        ],
+        [
+          "dengue_tasa_lag2",
+          0.09
+        ],
+        [
+          "semana_cos",
+          0.075
+        ],
+        [
+          "dengue_tasa_lag3",
+          0.062
+        ],
+        [
+          "semana_sin",
+          0.058
+        ],
+        [
+          "dengue_tasa_semana",
+          0.056
+        ],
+        [
+          "densidad_hab_km2",
+          0.055
+        ],
+        [
+          "provincia",
+          0.052
+        ],
+        [
+          "lluvia_4sem_mm",
+          0.05
+        ],
+        [
+          "falta_dengue_t",
+          0.048
+        ]
+      ]
+    }
+  },
+  "dengue_brote": {
+    "objetivo": "objetivo_dengue_brote_t2_t4",
+    "variables": [
+      "dengue_tasa_semana",
+      "dengue_tasa_lag1",
+      "dengue_tasa_lag2",
+      "dengue_tasa_lag3",
+      "dengue_tasa_lag4",
+      "dengue_exceso_canal",
+      "lluvia_mm",
+      "lluvia_lag1",
+      "lluvia_lag2",
+      "lluvia_lag3",
+      "lluvia_lag4",
+      "lluvia_4sem_mm",
+      "temperatura_media_c",
+      "temperatura_lag1",
+      "temperatura_lag2",
+      "humedad_relativa_media_pct",
+      "humedad_lag1",
+      "humedad_lag2",
+      "s1_agua_nueva_pct",
+      "s1_agua_lag1",
+      "s1_agua_lag2",
+      "densidad_hab_km2"
+    ],
+    "linea_base_validacion": {
+      "umbral": 0.5,
+      "f2": 0.79,
+      "auc_roc": 0.735,
+      "auc_pr": 0.752,
+      "precision": 0.771,
+      "recall": 0.795,
+      "f1": 0.783,
+      "prevalencia": 0.58,
+      "n": 1814
+    },
+    "validacion": "móvil: ajuste <=2022 -> 2023 y ajuste <=2023 -> 2024 (predicciones juntas); canal endémico hasta el año anterior al validado",
+    "linea_base_prueba": {
+      "umbral": 0.5,
+      "f2": 0.671,
+      "auc_roc": 0.779,
+      "auc_pr": 0.62,
+      "precision": 0.691,
+      "recall": 0.667,
+      "f1": 0.679,
+      "prevalencia": 0.266,
+      "n": 1824
+    },
+    "rf": {
+      "profundidad_elegida": 8,
+      "validacion_2024": {
+        "umbral": 0.01,
+        "f2": 0.862,
+        "auc_roc": 0.701,
+        "auc_pr": 0.744,
+        "precision": 0.589,
+        "recall": 0.974,
+        "f1": 0.734,
+        "prevalencia": 0.58,
+        "n": 1814,
+        "umbral_f1": 0.03,
+        "f1_umbral_0_5": 0.008,
+        "por_anio": {
+          "2023": {
+            "umbral": 0.01,
+            "f2": 0.815,
+            "auc_roc": 0.674,
+            "auc_pr": 0.69,
+            "precision": 0.541,
+            "recall": 0.934,
+            "f1": 0.685,
+            "prevalencia": 0.524,
+            "n": 776
+          },
+          "2024": {
+            "umbral": 0.01,
+            "f2": 0.891,
+            "auc_roc": 0.723,
+            "auc_pr": 0.774,
+            "precision": 0.621,
+            "recall": 1.0,
+            "f1": 0.766,
+            "prevalencia": 0.621,
+            "n": 1038
+          }
+        }
+      },
+      "validacion_todas": [
+        {
+          "umbral": 0.01,
+          "f2": 0.873,
+          "auc_roc": 0.692,
+          "auc_pr": 0.739,
+          "precision": 0.58,
+          "recall": 1.0,
+          "f1": 0.734,
+          "prevalencia": 0.58,
+          "n": 1814,
+          "umbral_f1": 0.04,
+          "f1_umbral_0_5": 0.0,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.847,
+              "auc_roc": 0.67,
+              "auc_pr": 0.684,
+              "precision": 0.524,
+              "recall": 1.0,
+              "f1": 0.688,
+              "prevalencia": 0.524,
+              "n": 776
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.891,
+              "auc_roc": 0.723,
+              "auc_pr": 0.773,
+              "precision": 0.621,
+              "recall": 1.0,
+              "f1": 0.766,
+              "prevalencia": 0.621,
+              "n": 1038
+            }
+          }
+        },
+        {
+          "umbral": 0.01,
+          "f2": 0.862,
+          "auc_roc": 0.701,
+          "auc_pr": 0.744,
+          "precision": 0.589,
+          "recall": 0.974,
+          "f1": 0.734,
+          "prevalencia": 0.58,
+          "n": 1814,
+          "umbral_f1": 0.03,
+          "f1_umbral_0_5": 0.008,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.815,
+              "auc_roc": 0.674,
+              "auc_pr": 0.69,
+              "precision": 0.541,
+              "recall": 0.934,
+              "f1": 0.685,
+              "prevalencia": 0.524,
+              "n": 776
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.891,
+              "auc_roc": 0.723,
+              "auc_pr": 0.774,
+              "precision": 0.621,
+              "recall": 1.0,
+              "f1": 0.766,
+              "prevalencia": 0.621,
+              "n": 1038
+            }
+          }
+        }
+      ],
+      "umbral_elegido_en_2024_f2": 0.01,
+      "umbral_alto_2024_f1": 0.03,
+      "umbral_medio_f2": 0.01,
+      "umbral_alto_f1": 0.03,
+      "prueba_2025_2026": {
+        "umbral": 0.01,
+        "f2": 0.645,
+        "auc_roc": 0.846,
+        "auc_pr": 0.701,
+        "precision": 0.266,
+        "recall": 1.0,
+        "f1": 0.421,
+        "prevalencia": 0.266,
+        "n": 1824
+      },
+      "prueba_2025_2026_nivel_alto": {
+        "umbral": 0.03,
+        "f2": 0.646,
+        "auc_roc": 0.846,
+        "auc_pr": 0.701,
+        "precision": 0.268,
+        "recall": 1.0,
+        "f1": 0.422,
+        "prevalencia": 0.266,
+        "n": 1824
+      },
+      "prueba_2025_2026_umbral_0_5": {
+        "umbral": 0.5,
+        "f2": 0.14,
+        "auc_roc": 0.846,
+        "auc_pr": 0.701,
+        "precision": 0.966,
+        "recall": 0.115,
+        "f1": 0.206,
+        "prevalencia": 0.266,
+        "n": 1824
+      },
+      "importancia_top10": [
+        [
+          "dengue_exceso_canal",
+          0.147
+        ],
+        [
+          "provincia",
+          0.063
+        ],
+        [
+          "dengue_tasa_semana",
+          0.058
+        ],
+        [
+          "dengue_tasa_lag1",
+          0.051
+        ],
+        [
+          "densidad_hab_km2",
+          0.047
+        ],
+        [
+          "dengue_tasa_lag4",
+          0.042
+        ],
+        [
+          "dengue_tasa_lag2",
+          0.038
+        ],
+        [
+          "semana_sin",
+          0.038
+        ],
+        [
+          "humedad_lag1",
+          0.037
+        ],
+        [
+          "dengue_tasa_lag3",
+          0.037
+        ]
+      ]
+    },
+    "gbt": {
+      "profundidad_elegida": 3,
+      "validacion_2024": {
+        "umbral": 0.01,
+        "f2": 0.873,
+        "auc_roc": 0.696,
+        "auc_pr": 0.733,
+        "precision": 0.58,
+        "recall": 1.0,
+        "f1": 0.734,
+        "prevalencia": 0.58,
+        "n": 1814,
+        "umbral_f1": 0.03,
+        "f1_umbral_0_5": 0.084,
+        "por_anio": {
+          "2023": {
+            "umbral": 0.01,
+            "f2": 0.847,
+            "auc_roc": 0.681,
+            "auc_pr": 0.694,
+            "precision": 0.524,
+            "recall": 1.0,
+            "f1": 0.688,
+            "prevalencia": 0.524,
+            "n": 776
+          },
+          "2024": {
+            "umbral": 0.01,
+            "f2": 0.891,
+            "auc_roc": 0.7,
+            "auc_pr": 0.755,
+            "precision": 0.621,
+            "recall": 1.0,
+            "f1": 0.766,
+            "prevalencia": 0.621,
+            "n": 1038
+          }
+        }
+      },
+      "validacion_todas": [
+        {
+          "umbral": 0.01,
+          "f2": 0.873,
+          "auc_roc": 0.696,
+          "auc_pr": 0.733,
+          "precision": 0.58,
+          "recall": 1.0,
+          "f1": 0.734,
+          "prevalencia": 0.58,
+          "n": 1814,
+          "umbral_f1": 0.03,
+          "f1_umbral_0_5": 0.084,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.847,
+              "auc_roc": 0.681,
+              "auc_pr": 0.694,
+              "precision": 0.524,
+              "recall": 1.0,
+              "f1": 0.688,
+              "prevalencia": 0.524,
+              "n": 776
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.891,
+              "auc_roc": 0.7,
+              "auc_pr": 0.755,
+              "precision": 0.621,
+              "recall": 1.0,
+              "f1": 0.766,
+              "prevalencia": 0.621,
+              "n": 1038
+            }
+          }
+        },
+        {
+          "umbral": 0.01,
+          "f2": 0.874,
+          "auc_roc": 0.689,
+          "auc_pr": 0.728,
+          "precision": 0.581,
+          "recall": 1.0,
+          "f1": 0.735,
+          "prevalencia": 0.58,
+          "n": 1814,
+          "umbral_f1": 0.01,
+          "f1_umbral_0_5": 0.267,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.847,
+              "auc_roc": 0.672,
+              "auc_pr": 0.704,
+              "precision": 0.526,
+              "recall": 1.0,
+              "f1": 0.689,
+              "prevalencia": 0.524,
+              "n": 776
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.891,
+              "auc_roc": 0.679,
+              "auc_pr": 0.739,
+              "precision": 0.621,
+              "recall": 1.0,
+              "f1": 0.766,
+              "prevalencia": 0.621,
+              "n": 1038
+            }
+          }
+        }
+      ],
+      "umbral_elegido_en_2024_f2": 0.01,
+      "umbral_alto_2024_f1": 0.03,
+      "umbral_medio_f2": 0.01,
+      "umbral_alto_f1": 0.03,
+      "prueba_2025_2026": {
+        "umbral": 0.01,
+        "f2": 0.645,
+        "auc_roc": 0.847,
+        "auc_pr": 0.682,
+        "precision": 0.266,
+        "recall": 1.0,
+        "f1": 0.421,
+        "prevalencia": 0.266,
+        "n": 1824
+      },
+      "prueba_2025_2026_nivel_alto": {
+        "umbral": 0.03,
+        "f2": 0.688,
+        "auc_roc": 0.847,
+        "auc_pr": 0.682,
+        "precision": 0.306,
+        "recall": 1.0,
+        "f1": 0.469,
+        "prevalencia": 0.266,
+        "n": 1824
+      },
+      "prueba_2025_2026_umbral_0_5": {
+        "umbral": 0.5,
+        "f2": 0.397,
+        "auc_roc": 0.847,
+        "auc_pr": 0.682,
+        "precision": 0.807,
+        "recall": 0.352,
+        "f1": 0.49,
+        "prevalencia": 0.266,
+        "n": 1824
+      },
+      "importancia_top10": [
+        [
+          "dengue_exceso_canal",
+          0.177
+        ],
+        [
+          "provincia",
+          0.135
+        ],
+        [
+          "dengue_tasa_lag1",
+          0.093
+        ],
+        [
+          "dengue_tasa_lag4",
+          0.083
+        ],
+        [
+          "densidad_hab_km2",
+          0.068
+        ],
+        [
+          "semana_cos",
+          0.066
+        ],
+        [
+          "dengue_tasa_lag3",
+          0.056
+        ],
+        [
+          "humedad_relativa_media_pct",
+          0.045
+        ],
+        [
+          "dengue_tasa_semana",
+          0.04
+        ],
+        [
+          "s1_agua_nueva_pct",
+          0.028
+        ]
+      ]
+    },
+    "algoritmo_elegido": "rf"
+  },
+  "lepto_brote": {
+    "objetivo": "objetivo_lepto_brote_t2_t4",
+    "variables": [
+      "lepto_casos_semana",
+      "lepto_casos_lag1",
+      "lepto_casos_lag2",
+      "lepto_casos_lag3",
+      "lepto_casos_lag4",
+      "lepto_exceso_canal",
+      "lluvia_mm",
+      "lluvia_lag1",
+      "lluvia_lag2",
+      "lluvia_lag3",
+      "lluvia_lag4",
+      "lluvia_4sem_mm",
+      "temperatura_media_c",
+      "temperatura_lag1",
+      "temperatura_lag2",
+      "humedad_relativa_media_pct",
+      "humedad_lag1",
+      "humedad_lag2",
+      "s1_agua_nueva_pct",
+      "s1_agua_lag1",
+      "s1_agua_lag2",
+      "densidad_hab_km2"
+    ],
+    "linea_base_validacion": {
+      "umbral": 0.5,
+      "f2": 0.566,
+      "auc_roc": 0.685,
+      "auc_pr": 0.491,
+      "precision": 0.544,
+      "recall": 0.572,
+      "f1": 0.558,
+      "prevalencia": 0.296,
+      "n": 1481
+    },
+    "validacion": "móvil: ajuste <=2022 -> 2023 y ajuste <=2023 -> 2024 (predicciones juntas); canal endémico hasta el año anterior al validado",
+    "linea_base_prueba": {
+      "umbral": 0.5,
+      "f2": 0.588,
+      "auc_roc": 0.644,
+      "auc_pr": 0.554,
+      "precision": 0.588,
+      "recall": 0.588,
+      "f1": 0.588,
+      "prevalencia": 0.422,
+      "n": 1767
+    },
+    "rf": {
+      "profundidad_elegida": 5,
+      "validacion_2024": {
+        "umbral": 0.01,
+        "f2": 0.678,
+        "auc_roc": 0.697,
+        "auc_pr": 0.527,
+        "precision": 0.296,
+        "recall": 1.0,
+        "f1": 0.457,
+        "prevalencia": 0.296,
+        "n": 1481,
+        "umbral_f1": 0.11,
+        "f1_umbral_0_5": 0.0,
+        "por_anio": {
+          "2023": {
+            "umbral": 0.01,
+            "f2": 0.661,
+            "auc_roc": 0.639,
+            "auc_pr": 0.473,
+            "precision": 0.281,
+            "recall": 1.0,
+            "f1": 0.439,
+            "prevalencia": 0.281,
+            "n": 737
+          },
+          "2024": {
+            "umbral": 0.01,
+            "f2": 0.694,
+            "auc_roc": 0.792,
+            "auc_pr": 0.587,
+            "precision": 0.312,
+            "recall": 1.0,
+            "f1": 0.475,
+            "prevalencia": 0.312,
+            "n": 744
+          }
+        }
+      },
+      "validacion_todas": [
+        {
+          "umbral": 0.01,
+          "f2": 0.678,
+          "auc_roc": 0.697,
+          "auc_pr": 0.527,
+          "precision": 0.296,
+          "recall": 1.0,
+          "f1": 0.457,
+          "prevalencia": 0.296,
+          "n": 1481,
+          "umbral_f1": 0.11,
+          "f1_umbral_0_5": 0.0,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.661,
+              "auc_roc": 0.639,
+              "auc_pr": 0.473,
+              "precision": 0.281,
+              "recall": 1.0,
+              "f1": 0.439,
+              "prevalencia": 0.281,
+              "n": 737
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.694,
+              "auc_roc": 0.792,
+              "auc_pr": 0.587,
+              "precision": 0.312,
+              "recall": 1.0,
+              "f1": 0.475,
+              "prevalencia": 0.312,
+              "n": 744
+            }
+          }
+        },
+        {
+          "umbral": 0.01,
+          "f2": 0.677,
+          "auc_roc": 0.708,
+          "auc_pr": 0.523,
+          "precision": 0.296,
+          "recall": 0.998,
+          "f1": 0.457,
+          "prevalencia": 0.296,
+          "n": 1481,
+          "umbral_f1": 0.08,
+          "f1_umbral_0_5": 0.018,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.01,
+              "f2": 0.659,
+              "auc_roc": 0.651,
+              "auc_pr": 0.46,
+              "precision": 0.281,
+              "recall": 0.995,
+              "f1": 0.438,
+              "prevalencia": 0.281,
+              "n": 737
+            },
+            "2024": {
+              "umbral": 0.01,
+              "f2": 0.694,
+              "auc_roc": 0.783,
+              "auc_pr": 0.579,
+              "precision": 0.312,
+              "recall": 1.0,
+              "f1": 0.475,
+              "prevalencia": 0.312,
+              "n": 744
+            }
+          }
+        }
+      ],
+      "umbral_elegido_en_2024_f2": 0.01,
+      "umbral_alto_2024_f1": 0.11,
+      "umbral_medio_f2": 0.01,
+      "umbral_alto_f1": 0.11,
+      "prueba_2025_2026": {
+        "umbral": 0.01,
+        "f2": 0.785,
+        "auc_roc": 0.724,
+        "auc_pr": 0.59,
+        "precision": 0.422,
+        "recall": 1.0,
+        "f1": 0.594,
+        "prevalencia": 0.422,
+        "n": 1767
+      },
+      "prueba_2025_2026_nivel_alto": {
+        "umbral": 0.11,
+        "f2": 0.726,
+        "auc_roc": 0.724,
+        "auc_pr": 0.59,
+        "precision": 0.558,
+        "recall": 0.786,
+        "f1": 0.653,
+        "prevalencia": 0.422,
+        "n": 1767
+      },
+      "prueba_2025_2026_umbral_0_5": {
+        "umbral": 0.5,
+        "f2": 0.0,
+        "auc_roc": 0.724,
+        "auc_pr": 0.59,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "prevalencia": 0.422,
+        "n": 1767
+      },
+      "importancia_top10": [
+        [
+          "lepto_casos_lag1",
+          0.088
+        ],
+        [
+          "lepto_casos_semana",
+          0.088
+        ],
+        [
+          "provincia",
+          0.062
+        ],
+        [
+          "lepto_casos_lag3",
+          0.058
+        ],
+        [
+          "lepto_casos_lag2",
+          0.056
+        ],
+        [
+          "humedad_lag1",
+          0.046
+        ],
+        [
+          "lepto_exceso_canal",
+          0.042
+        ],
+        [
+          "temperatura_media_c",
+          0.041
+        ],
+        [
+          "semana_cos",
+          0.041
+        ],
+        [
+          "humedad_lag2",
+          0.039
+        ]
+      ]
+    },
+    "gbt": {
+      "profundidad_elegida": 3,
+      "validacion_2024": {
+        "umbral": 0.02,
+        "f2": 0.683,
+        "auc_roc": 0.683,
+        "auc_pr": 0.487,
+        "precision": 0.302,
+        "recall": 0.998,
+        "f1": 0.463,
+        "prevalencia": 0.296,
+        "n": 1481,
+        "umbral_f1": 0.06,
+        "f1_umbral_0_5": 0.258,
+        "por_anio": {
+          "2023": {
+            "umbral": 0.02,
+            "f2": 0.671,
+            "auc_roc": 0.639,
+            "auc_pr": 0.426,
+            "precision": 0.291,
+            "recall": 0.995,
+            "f1": 0.45,
+            "prevalencia": 0.281,
+            "n": 737
+          },
+          "2024": {
+            "umbral": 0.02,
+            "f2": 0.694,
+            "auc_roc": 0.768,
+            "auc_pr": 0.553,
+            "precision": 0.312,
+            "recall": 1.0,
+            "f1": 0.475,
+            "prevalencia": 0.312,
+            "n": 744
+          }
+        }
+      },
+      "validacion_todas": [
+        {
+          "umbral": 0.02,
+          "f2": 0.683,
+          "auc_roc": 0.683,
+          "auc_pr": 0.487,
+          "precision": 0.302,
+          "recall": 0.998,
+          "f1": 0.463,
+          "prevalencia": 0.296,
+          "n": 1481,
+          "umbral_f1": 0.06,
+          "f1_umbral_0_5": 0.258,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.02,
+              "f2": 0.671,
+              "auc_roc": 0.639,
+              "auc_pr": 0.426,
+              "precision": 0.291,
+              "recall": 0.995,
+              "f1": 0.45,
+              "prevalencia": 0.281,
+              "n": 737
+            },
+            "2024": {
+              "umbral": 0.02,
+              "f2": 0.694,
+              "auc_roc": 0.768,
+              "auc_pr": 0.553,
+              "precision": 0.312,
+              "recall": 1.0,
+              "f1": 0.475,
+              "prevalencia": 0.312,
+              "n": 744
+            }
+          }
+        },
+        {
+          "umbral": 0.02,
+          "f2": 0.69,
+          "auc_roc": 0.691,
+          "auc_pr": 0.482,
+          "precision": 0.331,
+          "recall": 0.945,
+          "f1": 0.491,
+          "prevalencia": 0.296,
+          "n": 1481,
+          "umbral_f1": 0.05,
+          "f1_umbral_0_5": 0.367,
+          "por_anio": {
+            "2023": {
+              "umbral": 0.02,
+              "f2": 0.666,
+              "auc_roc": 0.655,
+              "auc_pr": 0.421,
+              "precision": 0.336,
+              "recall": 0.884,
+              "f1": 0.487,
+              "prevalencia": 0.281,
+              "n": 737
+            },
+            "2024": {
+              "umbral": 0.02,
+              "f2": 0.709,
+              "auc_roc": 0.753,
+              "auc_pr": 0.547,
+              "precision": 0.328,
+              "recall": 1.0,
+              "f1": 0.494,
+              "prevalencia": 0.312,
+              "n": 744
+            }
+          }
+        }
+      ],
+      "umbral_elegido_en_2024_f2": 0.02,
+      "umbral_alto_2024_f1": 0.06,
+      "umbral_medio_f2": 0.02,
+      "umbral_alto_f1": 0.06,
+      "prueba_2025_2026": {
+        "umbral": 0.02,
+        "f2": 0.788,
+        "auc_roc": 0.685,
+        "auc_pr": 0.542,
+        "precision": 0.427,
+        "recall": 0.999,
+        "f1": 0.598,
+        "prevalencia": 0.422,
+        "n": 1767
+      },
+      "prueba_2025_2026_nivel_alto": {
+        "umbral": 0.06,
+        "f2": 0.776,
+        "auc_roc": 0.685,
+        "auc_pr": 0.542,
+        "precision": 0.495,
+        "recall": 0.905,
+        "f1": 0.64,
+        "prevalencia": 0.422,
+        "n": 1767
+      },
+      "prueba_2025_2026_umbral_0_5": {
+        "umbral": 0.5,
+        "f2": 0.054,
+        "auc_roc": 0.685,
+        "auc_pr": 0.542,
+        "precision": 0.458,
+        "recall": 0.044,
+        "f1": 0.081,
+        "prevalencia": 0.422,
+        "n": 1767
+      },
+      "importancia_top10": [
+        [
+          "provincia",
+          0.134
+        ],
+        [
+          "semana_cos",
+          0.098
+        ],
+        [
+          "lluvia_4sem_mm",
+          0.071
+        ],
+        [
+          "humedad_lag2",
+          0.062
+        ],
+        [
+          "densidad_hab_km2",
+          0.059
+        ],
+        [
+          "semana_sin",
+          0.057
+        ],
+        [
+          "temperatura_lag2",
+          0.052
+        ],
+        [
+          "temperatura_media_c",
+          0.051
+        ],
+        [
+          "lepto_exceso_canal",
+          0.039
+        ],
+        [
+          "s1_agua_lag1",
+          0.038
+        ]
+      ]
+    },
+    "algoritmo_elegido": "rf"
+  }
+}

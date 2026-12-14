@@ -4,9 +4,11 @@ Flujo de cada micro-lote:
   1. Lee los mensajes nuevos de 'casos-reportados' y 'clima' (JSON enviados por productor_kafka.py).
   2. Junta ambas mitades por provincia y semana. Una semana se procesa cuando llegaron las 24
      provincias; lo incompleto queda en espera (en memoria del driver) hasta el siguiente micro-lote.
-  3. Prepara las mismas variables que en el entrenamiento (entrenar_modelos.preparar) y aplica los
-     modelos guardados en /models con los umbrales elegidos en la validación 2024.
-  4. Calcula el nivel de riesgo de dengue (bajo/medio/alto) y el ranking semanal de provincias.
+  3. Prepara las mismas variables que en el entrenamiento (entrenar_modelos.preparar), añade la posición
+     de la semana en el canal endémico (límite de 2020-2024 del batch) y aplica los modelos de /models.
+  4. Probabilidad de BROTE en t+2..t+4 (canal endémico, media + 2 DE) para dengue y leptospirosis, y nivel:
+       alto  = prob >= umbral F1 · medio = prob >= umbral F2 · bajo = resto
+     (umbrales elegidos con validación móvil 2023-2024; ver entrenar_modelos.py). Ranking por probabilidad.
   5. Publica una alerta por provincia en 'alertas-riesgo' y guarda una copia en HDFS
      (/processed/alertas, Parquet particionado por año y semana) para el dashboard.
 
@@ -36,8 +38,8 @@ def main() -> None:
     ap.add_argument("--hdfs", default="hdfs://namenode:9000")
     ap.add_argument("--bootstrap", default="kafka:9092")
     ap.add_argument("--modelo-tasa", default="rf", help="rf o gbt (regresión: ranking)")
-    ap.add_argument("--modelo-alerta", default="gbt", help="rf o gbt (riesgo alto de dengue)")
-    ap.add_argument("--modelo-lepto", default="rf", help="rf o gbt (leptospirosis)")
+    ap.add_argument("--modelo-dengue", default=None, help="rf o gbt (brote de dengue); por defecto, el elegido en validación")
+    ap.add_argument("--modelo-lepto", default=None, help="rf o gbt (brote de leptospirosis); por defecto, el elegido")
     ap.add_argument("--desde-inicio", action="store_true", help="leer los tópicos desde el principio")
     ap.add_argument("--segundos", type=int, default=5, help="intervalo entre micro-lotes")
     args = ap.parse_args()
@@ -48,38 +50,46 @@ def main() -> None:
 
     # --- Artefactos del batch: modelos, umbrales de decisión y umbrales de nivel por provincia ---
     metricas = json.loads("\n".join(r.value for r in spark.read.text(f"{H}/models/metricas", wholetext=True).collect()))
-    u_alerta = metricas["dengue_alerta"][args.modelo_alerta]["umbral_elegido_en_2024_f2"]
-    u_lepto = metricas["lepto"][args.modelo_lepto]["umbral_elegido_en_2024_f2"]
+    alg = {"dengue": args.modelo_dengue or metricas["dengue_brote"]["algoritmo_elegido"],
+           "lepto": args.modelo_lepto or metricas["lepto_brote"]["algoritmo_elegido"]}
+    umbral = {e: (metricas[f"{e}_brote"][alg[e]]["umbral_medio_f2"], metricas[f"{e}_brote"][alg[e]]["umbral_alto_f1"])
+              for e in alg}
     modo_tasa = metricas["dengue_regresion"][args.modelo_tasa].get("modo_elegido", "directo")
     m_tasa = PipelineModel.load(f"{H}/models/dengue_regresion_{args.modelo_tasa}")
-    m_alerta = PipelineModel.load(f"{H}/models/dengue_alerta_{args.modelo_alerta}")
-    m_lepto = PipelineModel.load(f"{H}/models/lepto_{args.modelo_lepto}")
+    m_brote = {e: PipelineModel.load(f"{H}/models/{e}_brote_{alg[e]}") for e in alg}
     historico = spark.read.parquet(f"{H}/processed/provincia_semana")
-    umbrales = historico.select("codigo_provincia", "umbral_dengue_medio", "umbral_dengue_alto").distinct().cache()
-    n_provincias = umbrales.count()
+    canal = (historico.select("codigo_provincia", "semana_epi", "dengue_canal_limite", "lepto_canal_limite")
+             .distinct().cache())  # límites del canal endémico (2020-2024), por provincia y semana
+    n_provincias = historico.select("codigo_provincia").distinct().count()
     # El esquema de los mensajes es el de la tabla histórica (mismos nombres y tipos).
     esquema = historico.withColumn("fecha_inicio", F.col("fecha_inicio").cast("string")).schema
-    print(f"Modelos cargados. Umbral alerta dengue={u_alerta}, leptospirosis={u_lepto}, regresión modo={modo_tasa}")
+    print(f"Modelos cargados: {alg}; umbrales (medio, alto)={umbral}; regresión modo={modo_tasa}")
+
+    def nivel(prob: str, e: str):
+        medio, alto = umbral[e]
+        return F.when(F.col(prob).isNull(), None).when(F.col(prob) >= alto, "alto").when(F.col(prob) >= medio, "medio").otherwise("bajo")
 
     def puntuar(df: DataFrame) -> DataFrame:
+        df = (df.drop("dengue_canal_limite", "lepto_canal_limite").join(canal, ["codigo_provincia", "semana_epi"], "left")
+                .withColumn("dengue_exceso_canal", F.col("dengue_tasa_semana").cast("double") - F.col("dengue_canal_limite"))
+                .withColumn("lepto_exceso_canal", F.col("lepto_casos_semana").cast("double") - F.col("lepto_canal_limite")))
         base = preparar(df)
         tasa = m_tasa.transform(base.withColumn("log_base", F.log1p(F.coalesce("base_dengue_tasa", F.lit(0.0)))))
         tasa = tasa.select(*LLAVE, F.expm1(F.col("pred_log") + (F.col("log_base") if modo_tasa == "cambio" else F.lit(0.0)))
                            .alias("dengue_tasa_predicha_100k"))
-        alerta = m_alerta.transform(base).select(*LLAVE, vector_to_array("probability")[1].alias("dengue_prob_alto"))
-        lepto = m_lepto.transform(base).select(*LLAVE, vector_to_array("probability")[1].alias("lepto_prob"))
-        w = Window.partitionBy("anio_epi", "semana_epi").orderBy(F.desc("dengue_tasa_predicha_100k"))
-        return (base.select(*LLAVE, "provincia").join(tasa, LLAVE).join(alerta, LLAVE).join(lepto, LLAVE)
-                .join(umbrales, "codigo_provincia", "left")
-                .withColumn("dengue_nivel", F.when(F.col("dengue_prob_alto") >= u_alerta, "alto")
-                            .when(F.col("dengue_tasa_predicha_100k") > F.col("umbral_dengue_medio"), "medio").otherwise("bajo"))
-                .withColumn("dengue_ranking", F.rank().over(w))
-                .withColumn("lepto_alerta", F.col("lepto_prob") >= u_lepto)
+        prob = {e: m_brote[e].transform(base).select(*LLAVE, vector_to_array("probability")[1].alias(f"{e}_prob_brote"))
+                for e in alg}
+        rk = lambda e: F.rank().over(Window.partitionBy("anio_epi", "semana_epi").orderBy(F.desc(f"{e}_prob_brote")))
+        return (base.select(*LLAVE, "provincia").join(tasa, LLAVE).join(prob["dengue"], LLAVE).join(prob["lepto"], LLAVE)
+                .withColumn("dengue_nivel", nivel("dengue_prob_brote", "dengue"))
+                .withColumn("lepto_nivel", nivel("lepto_prob_brote", "lepto"))
+                .withColumn("dengue_ranking", rk("dengue")).withColumn("lepto_ranking", rk("lepto"))
                 .select(*LLAVE, "provincia", F.lit("t+2 a t+4").alias("horizonte"),
+                        F.lit("brote = casos sobre el canal endémico (media + 2 DE, 2020-2024)").alias("evento"),
+                        F.round("dengue_prob_brote", 3).alias("dengue_prob_brote"), "dengue_nivel", "dengue_ranking",
                         F.round("dengue_tasa_predicha_100k", 2).alias("dengue_tasa_predicha_100k"),
-                        F.round("dengue_prob_alto", 3).alias("dengue_prob_alto"), "dengue_nivel", "dengue_ranking",
-                        F.round("lepto_prob", 3).alias("lepto_prob"), "lepto_alerta",
-                        F.lit(args.modelo_alerta).alias("modelo"),
+                        F.round("lepto_prob_brote", 3).alias("lepto_prob_brote"), "lepto_nivel", "lepto_ranking",
+                        F.lit(alg["dengue"]).alias("modelo_dengue"), F.lit(alg["lepto"]).alias("modelo_lepto"),
                         F.date_format(F.current_timestamp(), "yyyy-MM-dd'T'HH:mm:ssXXX").alias("generado_en")))
 
     def procesar(lote: DataFrame, id_lote: int) -> None:
@@ -111,8 +121,8 @@ def main() -> None:
         semanas = sorted({(r.anio_epi, r.semana_epi) for r in alertas.select("anio_epi", "semana_epi").distinct().collect()})
         print(f"[lote {id_lote}] {n} provincia-semanas -> alertas-riesgo; semanas {semanas}", flush=True)
         alertas.filter(F.col("dengue_ranking") <= 5).orderBy("anio_epi", "semana_epi", "dengue_ranking") \
-            .select("anio_epi", "semana_epi", "dengue_ranking", "provincia", "dengue_tasa_predicha_100k", "dengue_nivel",
-                    "lepto_alerta").show(20, truncate=False)
+            .select("anio_epi", "semana_epi", "dengue_ranking", "provincia", "dengue_prob_brote", "dengue_nivel",
+                    "lepto_prob_brote", "lepto_nivel").show(20, truncate=False)
 
     flujo = (spark.readStream.format("kafka").option("kafka.bootstrap.servers", args.bootstrap)
              .option("subscribe", "casos-reportados,clima")

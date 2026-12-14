@@ -21,8 +21,18 @@ Reglas (iguales a la versión pandas):
   - Variables de la fila t: solo semanas <= t (rezagos con ventanas de Spark).
   - Objetivo de la fila t: suma de la tasa de dengue en t+2..t+4, solo si esas tres semanas quedan
     cubiertas exactamente por observaciones cuyo intervalo cae dentro de la ventana.
-  - Riesgo bajo/medio/alto con los percentiles 75 y 90 de la provincia en 2020-2023 (mínimo 1 por 100 mil);
-    alerta = nivel alto.
+  - BROTE (Instrucciones.pdf, 4.5; decisión de Pau 14-dic-2026): una semana es brote cuando los casos superan
+    el canal endémico de la provincia = media histórica + 2 desviaciones estándar de esa semana epidemiológica.
+    El canal se calcula SOLO con 2020-2024 (entrenamiento; la prueba 2025-2026 no se usa) y con una ventana de
+    ±1 semana para tener 15 valores por semana en vez de 5. Dengue en tasa semanal por 100 mil (desde 2025-SE21
+    el MSP solo publica tasas); leptospirosis en casos semanales. Además se exige al menos 1 caso (tasa > 0).
+    Objetivo de la fila t: solo se define si las TRES semanas t+2, t+3 y t+4 tienen dato; vale 1 si alguna es brote
+    y 0 si ninguna lo es. Si falta alguna queda nulo (antes una ventana incompleta podía ser 1 pero nunca 0, lo que
+    inflaba la prevalencia).
+  - Canales para la validación móvil: además del canal 2020-2024 (modelo final, prueba y streaming) se guardan
+    versiones con sufijo _c2022 (canal 2020-2022, para validar 2023) y _c2023 (canal 2020-2023, para validar 2024),
+    de modo que el año validado no influye en su propio límite.
+  - (Se conservan los percentiles 75/90 de la tasa t+2..t+4 de 2020-2023 como referencia de la versión anterior.)
   - Partición: entrenamiento (ventana dentro de 2020-2024), prueba (t en 2025-2026), frontera (descartada).
 
 Ejecutar dentro del clúster:
@@ -39,6 +49,42 @@ from pyspark.sql import functions as F
 LLAVE = ["codigo_provincia", "anio_epi", "semana_epi"]
 SEMANAS_VALIDAS = ["diferencia_acumulados", "acumulado_SE1", "diferencia_multisemana"]
 H_INI, H_FIN = 2, 4
+# Años de referencia del canal endémico por sufijo de columna. "" = modelo final, prueba y streaming.
+CANALES = {"": (2020, 2024), "_c2022": (2020, 2022), "_c2023": (2020, 2023)}
+
+
+def canal_endemico(t: DataFrame, observado: DataFrame, col: str, prefijo: str, anio_ini: int, anio_fin: int, sufijo: str = "") -> DataFrame:
+    """Media + 2 DE por provincia y semana epidemiológica con los años anio_ini..anio_fin, ventana ±1 semana
+    (52 semanas circulares; la SE53 usa la SE52, la 53 y la 01). Devuelve t con {prefijo}_canal_media, _canal_n,
+    _canal_limite, _brote y _exceso_canal, todas con el sufijo indicado. `observado` es la tabla base en caché con los
+    valores semanales: el canal se lee de ahí y no de t para que el plan de Spark no se duplique en cada llamada."""
+    media, n, limite = (f"{prefijo}_canal_{x}{sufijo}" for x in ("media", "n", "limite"))
+    ref = observado.filter(F.col("anio_epi").between(anio_ini, anio_fin) & F.col(col).isNotNull()).select("codigo_provincia", "semana_epi", col)
+    s = F.col("semana_epi")
+    vecinas = F.when(s == 53, F.array(F.lit(52), F.lit(53), F.lit(1))).otherwise(
+        F.array(F.when(s == 1, 52).otherwise(s - 1), s, F.when(s == 52, 1).otherwise(s + 1)))
+    extra53 = F.when(s.isin(52, 1), F.array(F.lit(53))).otherwise(F.array().cast("array<int>"))
+    ref = ref.withColumn("semana_destino", F.explode(F.array_union(vecinas, extra53)))
+    canal = (ref.groupBy("codigo_provincia", F.col("semana_destino").alias("semana_epi"))
+                .agg(F.avg(col).alias(media), F.stddev_samp(col).alias("_sd"), F.count(col).alias(n))
+                .withColumn(limite, F.col(media) + 2 * F.coalesce("_sd", F.lit(0.0))).drop("_sd"))
+    t = t.join(canal, ["codigo_provincia", "semana_epi"], "left")
+    v, lim = F.col(col), F.col(limite)
+    return (t.withColumn(f"{prefijo}_brote{sufijo}", F.when(v.isNotNull() & lim.isNotNull(), ((v > lim) & (v > 0)).cast("int")))
+             .withColumn(f"{prefijo}_exceso_canal{sufijo}", v - lim))
+
+
+def objetivo_brote(t: DataFrame, prefijo: str, sufijo: str = "") -> DataFrame:
+    """Objetivo definido solo con ventanas completas: si t+2, t+3 y t+4 tienen dato vale el máximo de los tres
+    (1 = alguna semana es brote, 0 = ninguna); si falta alguna queda nulo, aunque otra sí sea brote.
+    También la persistencia: hubo brote en t..t-3 (línea base)."""
+    w = Window.partitionBy("codigo_provincia").orderBy("orden")
+    brote = f"{prefijo}_brote{sufijo}"
+    fut = [F.lead(brote, k).over(w) for k in range(H_INI, H_FIN + 1)]
+    completos = sum(F.when(f.isNotNull(), 1).otherwise(0) for f in fut)
+    t = t.withColumn(f"objetivo_{prefijo}_brote_t2_t4{sufijo}", F.when(completos == len(fut), F.greatest(*fut)))
+    pas = F.max(F.col(brote)).over(w.rowsBetween(-3, 0))
+    return t.withColumn(f"base_{prefijo}_brote{sufijo}", F.coalesce(pas, F.lit(0)).cast("double"))
 
 
 def leer(spark: SparkSession, ruta: str) -> DataFrame:
@@ -169,6 +215,13 @@ def main() -> None:
           .withColumn("objetivo_dengue_nivel", F.when(obj.isNull(), None).when(obj > F.col("umbral_dengue_alto"), "alto")
                       .when(obj > F.col("umbral_dengue_medio"), "medio").otherwise("bajo"))
           .withColumn("objetivo_dengue_alerta", F.when(obj.isNotNull(), (obj > F.col("umbral_dengue_alto")).cast("int"))))
+    # Canal endémico y objetivo de brote (definición del enunciado)
+    t = t.cache()
+    observado = t.select(*LLAVE, "dengue_tasa_semana", "lepto_casos_semana")
+    for sufijo, (ini, fin) in CANALES.items():
+        for prefijo, col in (("dengue", "dengue_tasa_semana"), ("lepto", "lepto_casos_semana")):
+            t = canal_endemico(t, observado, col, prefijo, ini, fin, sufijo)
+            t = objetivo_brote(t, prefijo, sufijo)
     ultimo_2024 = t.filter(F.col("anio_epi") == 2024).agg(F.max("orden")).first()[0]
     t = t.withColumn("particion", F.when(F.col("anio_epi") >= 2025, "prueba")
                      .when(F.col("orden") + H_FIN <= ultimo_2024, "entrenamiento").otherwise("frontera")).drop("orden")
@@ -176,7 +229,15 @@ def main() -> None:
     t = t.cache()
     print(f"Filas: {t.count()} | provincias: {t.select('codigo_provincia').distinct().count()}")
     t.groupBy("particion").agg(F.count("*").alias("filas"), F.count("objetivo_dengue_tasa_t2_t4").alias("con_objetivo_dengue"),
-                               F.count("objetivo_lepto_hay_casos_t2_t4").alias("con_objetivo_lepto")).show()
+                               F.count("objetivo_lepto_hay_casos_t2_t4").alias("con_objetivo_lepto"),
+                               F.avg("objetivo_dengue_brote_t2_t4").alias("prev_brote_dengue"),
+                               F.avg("objetivo_lepto_brote_t2_t4").alias("prev_brote_lepto")).show()
+    for sufijo, (ini, fin) in CANALES.items():  # etiquetas y positivos por año y canal (sustento de la validación)
+        print(f"Brotes por año con canal {ini}-{fin} (sufijo '{sufijo}')")
+        t.groupBy("anio_epi").agg(*[f(f"objetivo_{p}_brote_t2_t4{sufijo}").alias(f"{n}_{p}") for p in ("dengue", "lepto")
+                                    for n, f in (("etiquetadas", F.count), ("positivas", F.sum))],
+                                  *[F.min(f"{p}_canal_n{sufijo}").alias(f"min_n_canal_{p}") for p in ("dengue", "lepto")]
+                                  ).orderBy("anio_epi").show()
     t.write.mode("overwrite").partitionBy("anio_epi", "semana_epi").parquet(args.salida)
     print(f"[OK] Parquet particionado por anio_epi/semana_epi en {args.salida}")
     if args.csv:
