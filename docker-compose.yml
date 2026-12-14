@@ -194,8 +194,10 @@ services:
       KAFKA_BOOTSTRAP: kafka:9092
       KAFKA_TOPIC: alertas-riesgo
       DASHBOARD_FUENTE: kafka
+      HISTORICO_PATH: /app/historico/provincia_semana.csv
     volumes:
       - ./dashboard/data:/app/data   # GeoJSON de provincias sin reconstruir la imagen
+      - ./data/processed/modelado:/app/historico:ro   # casos y lluvia observados (grafico casos vs lluvia)
     depends_on:
       kafka:
         condition: service_healthy

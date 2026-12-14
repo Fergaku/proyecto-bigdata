@@ -21,6 +21,11 @@ FUENTE_DEFECTO = os.getenv("DASHBOARD_FUENTE", "demo").lower()
 GEOJSON_PATH = Path(os.getenv("GEOJSON_PATH", "data/geo/ecuador_provincias.geojson"))
 MAP_STYLE = os.getenv("MAP_STYLE", "carto-positron")
 REFRESCO_SEG = int(os.getenv("REFRESCO_SEG", "3"))
+# Tabla historica provincia x semana (datos observados: gacetas MSP, CHIRPS). En Docker se monta
+# en /app/historico; en local se busca en el repositorio.
+HISTORICO_PATH = Path(os.getenv("HISTORICO_PATH", Path(__file__).resolve().parents[1]
+                                / "data/processed/modelado/provincia_semana.csv"))
+INICIO_A27 = "2023-01-01"  # desde 2023 la gaceta de lepto reporta A270-A279 (antes: confirmados)
 
 NIVELES = ["bajo", "medio", "alto", "sin datos"]
 ORDEN_NIVEL = {"bajo": 0, "medio": 1, "alto": 2}
@@ -47,6 +52,21 @@ def datos_demo():
 def cargar_geojson(ruta, mtime):
     with open(ruta, encoding="utf-8") as f:
         return json.load(f)
+
+
+@st.cache_data
+def cargar_historico(ruta, mtime):
+    cols = ["codigo_provincia", "anio_epi", "semana_epi", "fecha_inicio", "dengue_tasa_semana",
+            "lepto_casos_semana", "lepto_definicion", "lluvia_mm"]
+    h = pd.read_csv(ruta, usecols=cols, dtype={"codigo_provincia": str}, parse_dates=["fecha_inicio"])
+    h["codigo_provincia"] = h.codigo_provincia.str.zfill(2)
+    return h.sort_values(["codigo_provincia", "fecha_inicio"])
+
+
+def historico():
+    if not HISTORICO_PATH.exists():
+        return None
+    return cargar_historico(str(HISTORICO_PATH), HISTORICO_PATH.stat().st_mtime)
 
 
 def obtener(fuente):
@@ -111,6 +131,8 @@ def vista_mapa(res):
             color="nivel", color_discrete_map=COLORES, category_orders=orden,
             hover_name="provincia", hover_data=hover, map_style=MAP_STYLE,
             center={"lat": -1.7, "lon": -78.6}, zoom=5.2, opacity=0.8)
+        st.caption("Límites provinciales: INEC DPA 2020 (simplificados solo para dibujar). "
+                   "Galápagos queda fuera del encuadre inicial: aleja el mapa o consulta el ranking.")
     else:
         res["tamano"] = 12 + res.prob_brote.fillna(0) * 28
         fig = px.scatter_map(
@@ -156,6 +178,40 @@ def vista_evolucion(df, cod, enf_sel):
     else:
         st.caption("Los brotes suelen aparecer entre 2 y 6 semanas después de las lluvias intensas: "
                    "observa el desfase entre las barras (lluvia) y las líneas (casos).")
+
+
+def vista_historico(h, cod, enf_sel):
+    """Datos OBSERVADOS: tasa semanal de dengue (por 100 mil) y casos semanales de leptospirosis
+    (gacetas MSP, semana de reporte) frente a la lluvia semanal CHIRPS. Las semanas sin dato
+    quedan como huecos: no se rellenan con cero."""
+    d = h[h.codigo_provincia == cod]
+    enfs = {"Dengue": ["dengue"], "Leptospirosis": ["leptospirosis"], "Ambas": ["dengue", "leptospirosis"]}[enf_sel]
+    serie = {"dengue": ("dengue_tasa_semana", "Dengue: tasa semanal (x100 mil)", "#8e24aa"),
+             "leptospirosis": ("lepto_casos_semana", "Leptospirosis: casos semanales", "#ef6c00")}
+    anios = sorted(d.anio_epi.unique())
+    desde, hasta = st.select_slider("Años", options=anios, value=(anios[0], anios[-1]), key="rango_hist")
+    d = d[d.anio_epi.between(desde, hasta)]
+    fig = make_subplots(rows=len(enfs), cols=1, shared_xaxes=True, vertical_spacing=0.08,
+                        specs=[[{"secondary_y": True}]] * len(enfs), subplot_titles=[serie[e][1] for e in enfs])
+    for i, enf in enumerate(enfs, start=1):
+        col, nombre, color = serie[enf]
+        fig.add_trace(go.Bar(x=d.fecha_inicio, y=d.lluvia_mm, name="Lluvia semanal CHIRPS (mm)",
+                             marker_color="#7fb3e6", opacity=0.5, showlegend=i == 1), row=i, col=1, secondary_y=True)
+        fig.add_trace(go.Scatter(x=d.fecha_inicio, y=d[col], name=nombre, mode="lines+markers", connectgaps=False,
+                                 line=dict(color=color, width=2), marker=dict(size=3)), row=i, col=1, secondary_y=False)
+        fig.update_yaxes(title_text="Tasa x100 mil" if enf == "dengue" else "Casos", row=i, col=1, secondary_y=False, rangemode="tozero")
+        fig.update_yaxes(title_text="Lluvia (mm)", row=i, col=1, secondary_y=True, showgrid=False, rangemode="tozero")
+        if enf == "leptospirosis" and str(desde) <= INICIO_A27[:4] <= str(hasta):
+            fig.add_vline(x=pd.Timestamp(INICIO_A27).timestamp() * 1000, line_dash="dot", line_color="gray",
+                          row=i, col=1, annotation_text="cambio de definición", annotation_position="top left")
+    fig.update_layout(height=320 * len(enfs) + 80, hovermode="x unified", margin=dict(l=60, r=60, t=70, b=40),
+                      legend=dict(orientation="h", y=1.12), bargap=0)
+    st.plotly_chart(fig, width="stretch")
+    st.caption("Datos observados, no predicciones. Dengue: tasa semanal por 100 mil habitantes (casos MSP / población "
+               "INEC hasta 2025-SE20; tasa publicada por el MSP desde 2025-SE21). Leptospirosis: casos por semana de "
+               "reporte; hasta 2022 la gaceta informa confirmados y desde 2023 los códigos A270-A279, por lo que los "
+               "niveles no son comparables entre ambos periodos. Huecos = semanas sin gaceta o con datos que cubren "
+               "varias semanas. Lluvia: CHIRPS acumulada en la semana epidemiológica.")
 
 
 def vista_ranking(res, enf_sel):
@@ -232,7 +288,14 @@ def panel(fuente, enf_sel, sem_sel, prov_cod):
         vista_mapa(res)
     with t2:
         st.subheader(PROVINCIAS[prov_cod][0])
-        vista_evolucion(df, prov_cod, enf_sel)
+        h = historico()
+        if h is not None:
+            vista_historico(h, prov_cod, enf_sel)
+            with st.expander("Probabilidad de brote predicha en el tiempo (alertas recibidas)"):
+                vista_evolucion(df, prov_cod, enf_sel)
+        else:
+            st.caption(f"No se encontró la tabla histórica ({HISTORICO_PATH}); se muestran solo las alertas.")
+            vista_evolucion(df, prov_cod, enf_sel)
     with t3:
         vista_ranking(res, enf_sel)
 
