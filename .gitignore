@@ -7,7 +7,8 @@ __pycache__/
 .DS_Store
 
 # Datos originales descargados
-data/raw/
+data/raw/*
+# Excepción: series de Sentinel-1 exportadas de Earth Engine (2 MB); scripts/cargar_hdfs.sh las sube a HDFS
 
 # Credenciales y tokens locales (Google Drive / OAuth y otros servicios)
 .env

@@ -93,13 +93,19 @@ html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiase
 .marca > div:last-child {{ min-width: 0; }}
 .marca b {{ display:block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 18px; font-weight: 650;
   letter-spacing: -.02em; color: var(--ink); line-height: 1.15; }}
-.marca span {{ display:block; white-space: nowrap; font-size: 12.5px; color: var(--sb-muted); line-height: 1.35; margin-top: 2px; }}
+.marca span {{ display:block; white-space: normal; text-wrap: balance; font-size: 12.5px; color: var(--sb-muted); line-height: 1.35; margin-top: 2px; }}
 .st-key-sb_cab {{ flex-direction: row !important; align-items: center; justify-content: space-between; margin-bottom: {E['lg']}px;
   padding-bottom: {E['lg']}px; border-bottom: 1px solid rgba(91,74,155,.12); }}
 .st-key-sb_cab button[data-testid="stBaseButton-tertiary"] {{ color: var(--sb-muted) !important; }}
 .st-key-sb_cab button[data-testid="stBaseButton-tertiary"]:hover {{ background: rgba(91,74,155,.08) !important; color: var(--ink) !important; }}
 .st-key-sb_cab > div:first-child {{ flex: 1; min-width: 0; }}
 .st-key-sb_cab > div:last-child {{ flex: 0 0 auto; width: auto !important; }}
+.st-key-sb_cab {{ gap: 10px !important; }}
+.st-key-sb_cab > div:last-child {{ align-self: flex-start; margin-top: 4px; }}
+.st-key-ico_sb_toggle button {{ width: 34px; height: 34px; min-height: 34px; padding: 0 !important; border-radius: 10px !important;
+  justify-content: center !important; }}
+.st-key-ico_sb_toggle button span {{ width: auto !important; min-width: 0 !important; gap: 0 !important; justify-content: center; }}
+.st-key-ico_sb_toggle button [data-testid="stMarkdownContainer"] {{ display: none !important; }}
 .sb-grupo {{ font-size: 12.5px; font-weight: 600; color: var(--sb-muted); padding: {E['xs']}px 12px {E['xs']}px 12px; }}
 .sb-sep {{ height: 1px; background: rgba(91,74,155,.12); margin: {E['md']}px 4px; }}
 [data-testid="stPageLink"] a {{ display:flex; align-items:center; gap: 12px; padding: 0 12px !important; min-height: 40px;
@@ -773,6 +779,7 @@ div[class*="st-key-card_noticia"] .bc-val, div[class*="st-key-card_noticia"] .bc
 .st-key-sb_fuente {{ flex: 0 0 44px !important; max-width: 44px !important; min-height: 44px !important; }}
 .st-key-sb_cab {{ align-items: center !important; gap: 10px !important; }}
 .st-key-ico_sb_toggle {{ display: flex; justify-content: center; width: 100%; }}
+.st-key-sb_cab > div:last-child {{ align-self: center !important; margin-top: 0 !important; }}
 .st-key-ico_sb_toggle button {{ width: 44px !important; height: 44px !important; min-height: 44px !important; padding: 0 !important;
   border-radius: 12px !important; justify-content: center !important; }}
 .st-key-ico_sb_toggle button:hover {{ background: var(--bg) !important; }}

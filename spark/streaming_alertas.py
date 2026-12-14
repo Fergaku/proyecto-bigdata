@@ -27,7 +27,7 @@ from pyspark.ml.functions import vector_to_array
 from pyspark.sql import DataFrame, SparkSession, Window
 from pyspark.sql import functions as F
 
-from entrenar_modelos import preparar
+from entrenar_modelos import CLIMA, preparar
 
 LLAVE = ["codigo_provincia", "anio_epi", "semana_epi"]
 pendientes: dict[str, DataFrame | None] = {"casos-reportados": None, "clima": None}
@@ -102,8 +102,10 @@ def main() -> None:
             previos = pendientes[topico]
             partes[topico] = nuevos if previos is None else previos.unionByName(nuevos)
         casos, clima = partes["casos-reportados"], partes["clima"]
-        col_clima = [c for c in clima.columns if c not in casos.columns or c in LLAVE]
-        unidos = casos.join(clima.select(*col_clima), LLAVE)
+        # Ambos tópicos se leen con el esquema completo: en `casos` las columnas de clima existen, pero vacías.
+        # Se quitan de ahí para que el clima venga siempre de su propio tópico.
+        col_clima = [*CLIMA, "s1_estado"]
+        unidos = casos.drop(*col_clima).join(clima.select(*LLAVE, *col_clima), LLAVE)
         # Solo se puntúan semanas completas (las 24 provincias con sus dos mitades): el ranking
         # compara provincias de la misma semana y no puede calcularse con media semana.
         semanas_listas = (unidos.groupBy("anio_epi", "semana_epi").count()

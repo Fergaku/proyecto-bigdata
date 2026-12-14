@@ -17,6 +17,37 @@ Para ver predicciones, el clúster debe haber corrido antes `scripts/cargar_hdfs
 `spark/batch_integracion.py`, `spark/entrenar_modelos.py` y `spark/streaming_alertas.py --desde-inicio`
 (ver `docs/FLUJO_STREAMING.md`).
 
+### Arranque desde cero en otra computadora
+
+`git pull` trae el código, los datos procesados y las métricas, pero **no** el contenido de HDFS ni de Kafka:
+los modelos, la tabla Parquet y las alertas viven en los volúmenes de Docker de cada computadora. Para ver lo
+mismo que en las capturas hay que reconstruirlos una vez, en este orden (desde la carpeta del repo):
+
+```bash
+docker compose up -d --build                     # HDFS, Kafka, Spark y dashboard (la imagen de Spark incluye shap)
+bash scripts/cargar_hdfs.sh                      # 1. CSV del repo -> HDFS /raw
+SUBMIT="docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --total-executor-cores 2 --executor-memory 512m"
+PKG="--conf spark.jars.ivy=/tmp/.ivy2 --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.2"
+$SUBMIT /opt/app/batch_integracion.py            # 2. tabla provincia x semana -> HDFS /processed (Parquet)
+$SUBMIT /opt/app/entrenar_modelos.py             # 3. modelos MLlib + métricas -> HDFS /models (tarda varios minutos)
+$SUBMIT $PKG /opt/app/productor_kafka.py --desde 2025-21 --max-semanas 20 --segundos 2   # 4. semanas de prueba -> Kafka
+$SUBMIT $PKG /opt/app/streaming_alertas.py --desde-inicio   # 5. alertas -> tópico alertas-riesgo (Ctrl+C al terminar)
+$SUBMIT /opt/app/explicar_shap.py                # 6. explicaciones SHAP de esos mismos modelos
+cp spark/_salidas_shap/shap_* reports/modelos/ && docker compose restart dashboard
+```
+
+- El paso 4 puede correr mientras el 5 escucha (otra terminal) o antes; con `--desde-inicio` el streaming lee todo.
+- Si el streaming ya se había corrido antes, `--desde-inicio` no basta: Spark retoma desde su checkpoint y no
+  vuelve a publicar. Bórralo primero (no borra datos ni modelos):
+  `docker compose exec -T namenode hdfs dfs -rm -r /processed/streaming/_checkpoint`. Espera a ver las líneas
+  `[lote N] … -> alertas-riesgo` antes de detenerlo con Ctrl+C.
+- `explicar_shap.py` imprime `vs. streaming: coincide` cuando las explicaciones corresponden a las alertas
+  publicadas. Si dice `NO coincide`, el streaming se corrió con otros modelos: repetir los pasos 5 y 6.
+- El dashboard lee los umbrales de `reports/modelos/metricas_canal_endemico_v3_2026-12-14.json`. Si al
+  reentrenar cambian, exporta las métricas nuevas de HDFS `/models/metricas` a esa carpeta.
+- Spark Random Forest depende del reparto de los datos entre particiones, así que otra computadora puede obtener
+  probabilidades ligeramente distintas con la misma semilla.
+
 ### Capturas
 
 Tomadas el 14-dic-2026 con los mensajes reales del tópico `alertas-riesgo` (1.440 mensajes, modelos
