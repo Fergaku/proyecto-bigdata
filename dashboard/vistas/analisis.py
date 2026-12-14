@@ -38,7 +38,8 @@ with cab:
                f"Qué muestran las gacetas del MSP y la lluvia de CHIRPS entre {periodo[0]} y {periodo[1]}"
                f"{'' if region == 'todas' else ' en la ' + T.REGION_NOMBRE[region]}. Análisis descriptivo de datos observados.")
 
-t1, t2, t3 = st.tabs(["Estacionalidad", "Lluvia e incidencia", "Calendario semanal"])
+# «Casos y lluvia» va primero: es el gráfico que pide el enunciado (casos vs precipitación por provincia).
+t2, t1, t3 = st.tabs(["Casos y lluvia", "Estacionalidad", "Calendario semanal"])
 
 with t1:
     with C.tarjeta("an_est"):

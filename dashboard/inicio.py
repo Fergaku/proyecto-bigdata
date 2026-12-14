@@ -12,6 +12,7 @@ Las versiones anteriores (app.py de Diego y tablero.py) siguen disponibles sin c
 """
 from pathlib import Path
 
+import os
 import streamlit as st
 
 import carga
@@ -35,7 +36,7 @@ PAGINAS = {
 }
 AYUDA = {"general": "Situación de las 24 provincias en la semana elegida",
          "territorial": "Mapa por capas y ficha de cada provincia",
-         "analisis": "Casos y lluvia observados, 2020–2026",
+         "analisis": "Casos vs lluvia y estacionalidad observados, 2020–2026",
          "modelo": "Probabilidad por provincia y confiabilidad del modelo",
          "datos": "De dónde sale cada cifra y sus limitaciones"}
 ss["paginas"] = PAGINAS
@@ -69,7 +70,7 @@ with st.sidebar:
 
     tarjeta = st.container(key="sb_fuente")
 
-fuente = "kafka"  # única fuente de alertas
+fuente = "demo" if os.getenv("VIGIA_DEMO") == "1" else "kafka"  # Kafka; VIGIA_DEMO=1 solo para pruebas de interfaz
 alertas = carga.alertas(fuente)
 k = carga.consumidor()
 k.revisado.wait(timeout=5)  # solo espera la primera vez, para no anunciar "conectado" sin saberlo

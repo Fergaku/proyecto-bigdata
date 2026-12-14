@@ -1,4 +1,8 @@
-"""Monitoreo territorial: explorar el riesgo PREDICHO y la situación OBSERVADA de cada provincia en el mapa."""
+"""Explorar por provincia: el riesgo PREDICHO y la situación OBSERVADA de cada provincia, en el mapa y en su perfil.
+
+Perfil en pestañas: Resumen (condiciones analizadas en la semana de emisión) · Pronóstico de riesgo (lo que el modelo
+emitió) · Historial de casos (observado) · Condiciones ambientales (observado, incluye casos vs lluvia). Lo conocido al
+emitir el pronóstico se separa de lo observado después."""
 import pandas as pd
 import streamlit as st
 
@@ -20,29 +24,28 @@ cab = st.container()
 with C.barra_filtros("territorial"):
     f1, f2, fs, f3, f4 = st.columns([4, 3, 0.4, 3, 4], vertical_alignment="bottom")
     enfermedad = F.enfermedad(f1)
-    semana, semanas = F.semana(f2, alertas, enfermedad, ":material/calendar_month: Semana")
+    semana, semanas = F.semana(f2, alertas, enfermedad)
     C.separador_filtros(fs)
     region = F.region(f3)
     en_region = F.provincias_de(region)
     a = alertas[alertas.enfermedad == enfermedad]
     actual = a[a.semana_key == semana]
     DENGUE = enfermedad == "dengue"
-    actual = actual.assign(valor=actual.tasa_100k if DENGUE else actual.prob_brote).sort_values("valor", ascending=False)
+    actual = actual.assign(valor=actual.prob_brote).sort_values("valor", ascending=False)
     cand = [c for c in actual.provincia_cod if c in en_region]
     sel = F.provincia(f4, en_region, cand[0] if cand else en_region[0])
 with cab:
-    C.cabecera("map", "Monitoreo", "Explorar por provincia",
-               "Pronóstico de riesgo y datos observados de cada provincia, en el mapa y en el tiempo"
-               + (f' · <span class="num">{carga.etiqueta_semana(semana)}</span> ({carga.fechas_semana(h, semana)})' if semana else "")
-               + ".")
+    acc = C.cabecera("map", "Monitoreo", "Explorar por provincia",
+                     "¿Qué riesgo tiene cada provincia, qué condiciones analizó el modelo y qué se observó?", 3)
+    if acc.button("Volver al Panorama", icon=":material/arrow_back:", type="secondary", key="volver_panorama",
+                  help="Regresa al mapa nacional con la misma enfermedad y semana."):
+        st.switch_page(ss["paginas"]["general"])
 C.requiere_alertas(ctx, semana)
 fuera = set(PROVINCIAS) - set(en_region)
-etq_sem = carga.etiqueta_semana(semana)
-m, _ = carga.metricas()
-umbral = None
-if fuente == "kafka" and m:  # umbral real del modelo (solo tiene sentido con las alertas del modelo, no con la demo)
-    clave, alg = ("dengue_alerta", "gbt") if DENGUE else ("lepto", "rf")
-    umbral = m[clave][alg].get("umbral_elegido_en_2024_f2")
+etq_sem = carga.semana_legible(h, semana)
+NOMBRE_ENF = "dengue" if DENGUE else "leptospirosis"
+# Umbrales reales del modelo: solo tienen sentido con las alertas del modelo, no con la demo sintética
+umbral = carga.umbrales(enfermedad) if fuente == "kafka" else None
 
 
 def ley_incidencia(cortes, unidad):
@@ -74,17 +77,19 @@ def ley_casos(ref):
 C.aviso_fuente(fuente, ctx["error"])
 c_mapa, c_ficha = st.columns([7, 4], gap="medium")
 with c_mapa, C.tarjeta("mapa_terr", "apila"):
-    CAPAS = ["Riesgo predicho", "Incidencia observada", "Casos observados", "Animación semanal"]
-    capa = st.segmented_control("Capa del mapa", CAPAS, default="Riesgo predicho", key="terr_capa",
-                                label_visibility="collapsed") or "Riesgo predicho"
+    CAPAS = ["Riesgo", "Incidencia", "Casos", "Lluvia", "Agua (S1)", "Animación"]
+    capa = st.segmented_control("Capa del mapa", CAPAS, default="Riesgo", key="terr_capa",
+                                label_visibility="collapsed",
+                                help="Riesgo = pronóstico del modelo. Las demás capas son datos observados de la semana "
+                                     "consultada.") or "Riesgo"
     anclas = carga.anclas()
     rotular = [c for c in actual.provincia_cod if c in en_region][:3]
-    if capa == "Riesgo predicho":
+    if capa == "Riesgo":
         C.seccion(f"Riesgo predicho para {carga.horizonte(h, semana)}", "Toca una provincia para ver su ficha.",
                   C.origen_prediccion(fuente))
         fig = viz.mapa_riesgo(carga.geojson(), actual, enfermedad, seleccion=sel, alto=500, atenuar=fuera,
                               etiquetas=anclas, rotular=rotular)
-    elif capa == "Animación semanal":
+    elif capa == "Animación":
         C.seccion("Riesgo predicho, semana a semana", "Cada provincia es una rejilla de puntos del color de su nivel. "
                   "Reproducir recorre todas las semanas con alerta.", C.origen_prediccion(fuente))
         fig = None
@@ -95,7 +100,20 @@ with c_mapa, C.tarjeta("mapa_terr", "apila"):
         C.html('<div class="vacio">No se encontró la tabla histórica (HISTORICO_PATH).</div>')
     else:
         obs = h[h.semana_key == semana].set_index("codigo_provincia")
-        if capa == "Incidencia observada":
+        if capa in ("Lluvia", "Agua (S1)"):
+            col = "lluvia_mm" if capa == "Lluvia" else "s1_agua_nueva_pct"
+            unidad_c = "mm en la semana" if capa == "Lluvia" else "% del área con agua nueva"
+            marca = C.origen("observado", "CHIRPS" if capa == "Lluvia" else "Sentinel-1 (GEE)")
+            C.seccion(f"{'Lluvia registrada' if capa == 'Lluvia' else 'Agua superficial nueva'} · {etq_sem}",
+                      ("Precipitación acumulada en la semana, promedio de la provincia." if capa == "Lluvia" else
+                       "Porcentaje del área con agua nueva frente a la referencia seca 2018–2019 (radar Sentinel-1). "
+                       "En la Sierra el radar tiene más ruido; los picos de Los Ríos a fin de año pueden ser arrozales.")
+                      + " Clases fijas (quintiles 2020–2026), comparables entre semanas.", marca)
+            cortes = viz.cortes_incidencia(h, col)
+            fig = viz.mapa_incidencia(carga.geojson(), obs[col], cortes, unidad_c, etq_sem, seleccion=sel, alto=500,
+                                      atenuar=fuera, etiquetas=anclas,
+                                      rotular=[c for c in obs[col].dropna().sort_values(ascending=False).index if c in en_region][:3])
+        elif capa == "Incidencia":
             col = "dengue_tasa_semana" if DENGUE else "lepto_tasa_semana"
             marca = C.origen("observado", "gacetas MSP") if DENGUE else C.origen("derivado", "casos MSP / población INEC")
             C.seccion(f"Incidencia observada · {etq_sem}", "Casos por 100 000 hab. en la semana de reporte. "
@@ -126,72 +144,193 @@ with c_mapa, C.tarjeta("mapa_terr", "apila"):
         if pts and pts[0].get("location") and pts[0]["location"] != sel:
             ss["prov_sel"] = pts[0]["location"]
             st.rerun()
-    if capa in ("Riesgo predicho", "Animación semanal"):
-        C.leyenda_riesgo(None, ("bajo", "medio", "alto") if DENGUE else ("bajo", "alto"))
-    elif h is not None and capa == "Incidencia observada":
+    if capa in ("Riesgo", "Animación"):
+        C.leyenda_riesgo(None, ("bajo", "medio", "alto"))
+    elif h is not None and capa == "Incidencia":
         C.html(ley_incidencia(cortes, "por 100 000 hab."))
+    elif h is not None and capa in ("Lluvia", "Agua (S1)"):
+        C.html(ley_incidencia(cortes, "mm" if capa == "Lluvia" else "% del área"))
     elif h is not None:
         C.html(ley_casos(ref))
         if DENGUE:
             C.nota("Hasta 2025-SE20 son casos reportados por el MSP. Desde 2025-SE21 el MSP publica solo tasas: los casos "
                    "se estiman como tasa × población INEC / 100 000 y se dibujan como anillo.")
 
+nombre, _, _, reg = PROVINCIAS[sel]
 with c_ficha, C.tarjeta("ficha_terr", "apila"):
     fila = actual[actual.provincia_cod == sel]
-    nombre, _, _, reg = PROVINCIAS[sel]
-    C.html(f'<div class="prov-region">{T.REGION_NOMBRE[reg]} · {etq_sem}</div><div class="prov-nombre">{nombre}</div>')
+    C.html(f'<div class="prov-region">{T.REGION_NOMBRE[reg]} · {NOMBRE_ENF}</div><div class="prov-nombre">{nombre}</div>')
     if fila.empty:
-        C.html('<div class="vacio">Sin alerta para esta provincia en la semana elegida.</div>')
+        C.html('<div class="vacio">Sin pronóstico para esta provincia en la semana elegida.</div>')
     else:
         f = fila.iloc[0]
         nivel = f.nivel_riesgo if pd.notna(f.nivel_riesgo) else "sin dato"
         puesto = list(actual.provincia_cod).index(sel) + 1
         C.html(f'<div class="ficha-nivel"><span class="nivel-chip" style="color:{T.RIESGO_INK[nivel]};background:'
                f'{viz._rgba(T.RIESGO[nivel], .12)}">{T.RIESGO_FORMA[nivel]} Riesgo {nivel}</span>'
-               f'<span class="card-nota">Prioridad nacional <b class="num">{puesto}</b> de 24</span></div>')
+               f'<span class="card-nota">Puesto <b class="num">{puesto}</b> de 24 en probabilidad</span></div>')
         C.html(f'<div class="ficha-sub">{C.origen_prediccion(fuente)}</div>')
-        filas = []
-        if DENGUE:
-            filas.append((f"Tasa predicha, {carga.horizonte(h, semana)}", f'{carga.num(f.tasa_100k)} <span style="color:{T.INK_MUTED}">'
-                          f'por 100 000</span>' if pd.notna(f.tasa_100k) else "—"))
-            filas.append(("Probabilidad de riesgo alto", f"{f.prob_brote * 100:.0f} %" if pd.notna(f.prob_brote) else "—"))
-        else:
-            filas.append((f"Probabilidad de casos, {carga.horizonte(h, semana)}",
-                          f"{f.prob_brote * 100:.0f} %" if pd.notna(f.prob_brote) else "—"))
+        otra = "leptospirosis" if DENGUE else "dengue"
+        fo = alertas[(alertas.enfermedad == otra) & (alertas.semana_key == semana) & (alertas.provincia_cod == sel)]
+        filas = [("Semana consultada", etq_sem),
+                 ("Pronóstico para", carga.horizonte(h, semana)),
+                 ("Probabilidad de brote", f"{f.prob_brote * 100:.0f} %" if pd.notna(f.prob_brote) else "—")]
+        if DENGUE and pd.notna(f.tasa_100k):
+            filas.append(("Tasa estimada (regresión)", f'{carga.num(f.tasa_100k)} <span style="color:{T.INK_MUTED}">por 100 000</span>'))
+        if len(fo) and pd.notna(fo.iloc[0].nivel_riesgo):
+            filas.append((f"Nivel de {otra}", C.nivel_html(fo.iloc[0].nivel_riesgo)))
         C.ficha(filas)
-        if h is not None:
-            C.html(f'<div class="ficha-sub">{C.origen("observado", "MSP · CHIRPS")}</div>')
-            col, _ = viz.VALOR_HIST[enfermedad]
-            obs_p = h[(h.codigo_provincia == sel) & (h.semana_key <= semana)]
-            con = obs_p.dropna(subset=[col])
-            filas = []
-            if len(con):
-                o = con.iloc[-1]
-                filas.append((f"Último dato ({carga.etiqueta_semana(int(o.semana_key)).split(' ·')[0]})",
-                              f'{carga.num(o[col], 1 if DENGUE else 0)} <span style="color:{T.INK_MUTED}">'
-                              f'{"por 100 000" if DENGUE else "casos"}</span>'))
-            ll = obs_p.tail(4)
-            if ll.lluvia_mm.notna().any():
-                filas.append(("Lluvia, últimas 4 semanas", f"{carga.num(ll.lluvia_mm.sum(), 0)} mm"))
-            C.ficha(filas)
-        C.html(f'<div class="ficha-sub"><div class="card-titulo peq">Probabilidad predicha por semana</div>'
-               f'<div class="card-nota">{"Línea punteada: umbral de alerta del modelo (validación 2024)." if umbral else "Salida de cada alerta recibida para esta provincia."}</div></div>')
-        st.plotly_chart(viz.serie_probabilidad(a[a.provincia_cod == sel], semana, umbral, alto=170), width="stretch", config=CFG,
-                        key="terr_serie")
-        if st.button("Ver pronóstico detallado", icon=":material/arrow_forward:", icon_position="right", type="secondary",
-                     key="ir_pronostico"):
-            st.switch_page(ss["paginas"]["modelo"])
+        C.nota("«Brote» = superar el canal endémico de la provincia (media + 2 desviaciones estándar de esa semana "
+               "del año en 2020–2024). Es una probabilidad, no una medida de gravedad clínica.")
+
+# ------------------------------------------------------------------ perfil de la provincia (pestañas)
+C.seccion_pagina(f"Perfil de {nombre}", "Lo que el modelo sabía al emitir el pronóstico, lo que predijo y lo observado.",
+                 f"{T.REGION_NOMBRE[reg]} · {NOMBRE_ENF}")
+t_res, t_pro, t_his, t_amb = st.tabs(["Resumen", "Pronóstico de riesgo", "Historial de casos", "Condiciones ambientales"])
+hp = h[h.codigo_provincia == sel].sort_values("semana_key") if h is not None else None
+anios_h = sorted(h.anio_epi.unique().tolist()) if h is not None else []
+
+with t_res, C.tarjeta("perfil_resumen"):
+    C.card_cab("Condiciones analizadas en la semana de emisión",
+               f"Entradas que usó el modelo para {etq_sem}, comparadas con la misma semana del año en 2020–2024. "
+               "Solo datos disponibles hasta esa semana.", C.origen("observado", "MSP · CHIRPS · ERA5 · Sentinel-1 · INEC"))
+    if hp is None or semana not in set(hp.semana_key):
+        C.html('<div class="vacio">No hay datos observados de esta provincia para la semana consultada.</div>')
+    else:
+        hasta = hp[hp.semana_key <= semana]
+        ult12 = hasta.tail(12)
+        fila_t = hasta.iloc[-1]
+        misma = h[(h.codigo_provincia == sel) & (h.semana_epi == semana % 100) & h.anio_epi.between(2020, 2024)]
+        col_enf = "dengue_tasa_semana" if DENGUE else "lepto_casos_semana"
+        variables = [
+            ("Lluvia de la semana", "lluvia_mm", "mm", 0),
+            ("Lluvia de las últimas 4 semanas", "lluvia_4sem_mm", "mm", 0),
+            ("Agua superficial nueva (Sentinel-1)", "s1_agua_nueva_pct", "% del área", 1),
+            ("Temperatura media", "temperatura_media_c", "°C", 1),
+            ("Humedad relativa media", "humedad_relativa_media_pct", "%", 0),
+            ("Tasa de dengue de la semana" if DENGUE else "Casos de leptospirosis de la semana", col_enf,
+             "por 100 000" if DENGUE else "casos", 1 if DENGUE else 0),
+        ]
+        filas_html = []
+        for etq, col, uni, dec in variables:
+            v = fila_t.get(col)
+            ref = misma[col].mean() if col in misma else float("nan")
+            if pd.isna(v):
+                prev = hasta[col].dropna()
+                if len(prev):
+                    k_ult = int(hasta.loc[prev.index[-1], "semana_key"])
+                    val = f'{carga.num(prev.iloc[-1], dec)} <small>{uni}</small>'
+                    comp = f'<span class="muted">sin dato esa semana; último dato: {carga.semana_corta(h, k_ult)}</span>'
+                else:
+                    val, comp = "—", '<span class="muted">sin dato</span>'
+            else:
+                val = f'{carga.num(v, dec)} <small>{uni}</small>'
+                if pd.notna(ref) and ref != 0:
+                    dif = (v - ref) / abs(ref)
+                    comp = (f'{"+" if dif >= 0 else "−"}{abs(dif) * 100:.0f} % frente a su promedio '
+                            f'({carga.num(ref, dec)})') if abs(dif) >= 0.05 else f"similar a su promedio ({carga.num(ref, dec)})"
+                else:
+                    comp = '<span class="muted">sin referencia</span>'
+            sp = C.sparkline(ult12[col].tolist(), T.INK_2, f"{etq}, últimas 12 semanas", 110, 24)
+            filas_html.append(f'<div class="ctx-fila"><span class="ctx-etq">{etq}</span><span class="ctx-val num">{val}</span>'
+                              f'<span class="ctx-comp">{comp}</span><span class="ctx-sp">{sp}</span></div>')
+        dens = fila_t.get("densidad_hab_km2")
+        if pd.notna(dens):
+            rk = h[h.semana_key == semana].set_index("codigo_provincia").densidad_hab_km2.rank(ascending=False)
+            filas_html.append(f'<div class="ctx-fila"><span class="ctx-etq">Densidad poblacional (INEC)</span>'
+                              f'<span class="ctx-val num">{carga.num(dens, 0)} <small>hab./km²</small></span>'
+                              f'<span class="ctx-comp">puesto {int(rk.get(sel, 0))} de 24 provincias</span><span class="ctx-sp"></span></div>')
+        C.html('<div class="ctx"><div class="ctx-fila cab"><span>Variable</span><span>Valor</span>'
+               '<span>Comparación con la misma semana, 2020–2024</span><span>12 semanas hasta la consultada</span></div>'
+               + "".join(filas_html) + "</div>")
+        C.nota("Estas cifras describen las condiciones de la provincia; no explican por sí solas por qué el modelo dio "
+               "esta probabilidad ni implican causa. La importancia de variables de Pronóstico de riesgo es global (de "
+               "todo el modelo), no una explicación para esta provincia. Los casos son por semana de reporte.")
+
+with t_pro, C.tarjeta("perfil_pronostico"):
+    C.card_cab("Probabilidad de brote emitida cada semana",
+               f"Cada punto es un pronóstico emitido esa semana para las semanas 2 a 4 siguientes. "
+               + ("Líneas punteadas: umbrales medio y alto del modelo." if umbral else
+                  "Con la demostración no se dibujan umbrales (son del modelo real)."), C.origen_prediccion(fuente))
+    a_p = a[(a.provincia_cod == sel) & (a.semana_key <= semana)]
+    etqs = {k: carga.fechas_semana(h, k).split(" –")[0] or carga.etiqueta_semana(k) for k in a_p.semana_key}
+    st.plotly_chart(viz.serie_probabilidad(a_p, semana, umbral, alto=230, etiquetas=etqs), width="stretch", config=CFG,
+                    key="terr_serie")
+    if umbral:
+        C.nota(f"Modelo {umbral['algoritmo'].upper()} · umbral medio {umbral['medio'] * 100:.0f} % (mejor F2) · umbral alto "
+               f"{umbral['alto'] * 100:.0f} % (mejor F1), elegidos en la validación 2023–2024.")
+    k_h = carga.horizonte_claves(h, semana)
+    if hp is not None and k_h:
+        with st.expander("Ver lo que se observó después (retrospectivo, no disponible al emitir)", icon=":material/history:"):
+            col_enf = "dengue_tasa_semana" if DENGUE else "lepto_casos_semana"
+            obs_h = hp[hp.semana_key.between(*k_h)]
+            if obs_h[col_enf].notna().any():
+                txt = ", ".join(f"{carga.fechas_semana(h, int(r.semana_key))}: {carga.num(r[col_enf], 1 if DENGUE else 0)}"
+                                for _, r in obs_h.iterrows() if pd.notna(r[col_enf]))
+                C.html(f'<div class="texto">{"Tasa por 100 000" if DENGUE else "Casos"} reportados en el periodo del '
+                       f'pronóstico: {txt}.</div>')
+            else:
+                C.html('<div class="texto">Aún no hay datos observados para el periodo del pronóstico.</div>')
+    if st.button("Ver cómo funciona el modelo", icon=":material/arrow_forward:", type="tertiary", key="ir_pronostico"):
+        st.switch_page(ss["paginas"]["modelo"])
+
+with t_his, C.tarjeta("comp_terr"):
+    unidad = "tasa semanal por 100 000 hab." if DENGUE else "casos semanales"
+    C.card_cab("Casos observados, comparados con otras provincias",
+               f"Últimas 104 semanas hasta la consultada, misma escala en todas ({unidad}). Los cortes son semanas sin dato.",
+               C.origen("observado", "gacetas MSP"))
+    if h is None:
+        C.html('<div class="vacio">No se encontró la tabla histórica (HISTORICO_PATH).</div>')
+    else:
+        sugeridas = [sel] + [c for c in actual.provincia_cod if c != sel and c in en_region][:2]
+        elegidas = st.multiselect("Provincias a comparar (hasta 4)", sorted(PROVINCIAS, key=lambda c: PROVINCIAS[c][0]),
+                                  default=sugeridas, max_selections=4, format_func=lambda c: PROVINCIAS[c][0],
+                                  key=f"terr_comp_{sel}")
+        if elegidas:
+            st.plotly_chart(viz.multiples(h, elegidas, enfermedad, semana), width="stretch", config=CFG, key="terr_mult")
+            with st.expander("Cómo se calcula", icon=":material/info:"):
+                C.html('<div class="texto">' + (
+                    "Hasta 2025-SE20: casos semanales del MSP divididos para la población INEC (rev. 2024) × 100 000. "
+                    "Desde 2025-SE21 el MSP publica directamente la tasa y se usa esa cifra. Son semanas de reporte, no de "
+                    "inicio de síntomas." if DENGUE else
+                    "Casos semanales = diferencia entre acumulados de gacetas consecutivas (semana de reporte). Hasta 2022 la "
+                    "gaceta cuenta «confirmados»; desde 2023, los códigos A270–A279, por eso los niveles no son comparables "
+                    "entre ambos periodos.") + "</div>")
+
+with t_amb, C.tarjeta("perfil_ambiente"):
+    C.card_cab(f"Casos y lluvia en {nombre}", "Lluvia arriba y casos abajo, con el mismo eje de tiempo. Muestra si coinciden "
+               "en el tiempo; no demuestra causa.", C.origen("observado", "MSP · CHIRPS"))
+    if h is None:
+        C.html('<div class="vacio">No se encontró la tabla histórica (HISTORICO_PATH).</div>')
+    else:
+        ini = ss.get("v_periodo_amb", (max(anios_h[0], semana // 100 - 1), semana // 100))
+        per = st.select_slider("Periodo", options=anios_h, value=tuple(ini), key="w_periodo_amb",
+                               on_change=lambda: ss.__setitem__("v_periodo_amb", ss["w_periodo_amb"]))
+        f_sem = h.loc[h.semana_key == semana, "fecha_inicio"].min()
+
+        def marcar(fig):
+            if pd.notna(f_sem) and per[0] <= semana // 100 <= per[1]:
+                fig.add_vline(x=f_sem.timestamp() * 1000, line=dict(color=T.LAVENDER_INK, width=1.2, dash="dot"))
+            return fig
+        st.plotly_chart(marcar(viz.lluvia_incidencia(h, sel, enfermedad, per, alto=420)), width="stretch", config=CFG,
+                        key="terr_lluvia")
+        C.nota("Línea punteada morada: semana consultada. Lo que está a su derecha se observó después de emitir el pronóstico.")
+        C.card_cab("Otras condiciones ambientales", "Agua superficial nueva, temperatura y humedad en el mismo periodo.")
+        st.plotly_chart(marcar(viz.series_ambientales(h, sel, per, alto=460)), width="stretch", config=CFG, key="terr_amb")
+        C.nota("Temperatura y humedad: ERA5 (Open-Meteo) en un punto por provincia, que en la Sierra puede caer en "
+               "páramo. Sentinel-1: sin observaciones dic-2021 a feb-2022 (falla del satélite S1B).")
 
 # ------------------------------------------------------------------ provincias en riesgo alto por semana
 n_sem = a[a.nivel_riesgo == "alto"].groupby("semana_key").size()
 n_act = int(n_sem.get(semana, 0))
 previas = [k for k in semanas if k < semana]
-det = C.delta(n_act - int(n_sem.get(previas[-1], 0)), "respecto a la semana anterior") if previas else ""
+det = C.delta(n_act - int(n_sem.get(previas[-1], 0)), f"frente a {carga.semana_corta(h, previas[-1])}") if previas else ""
 caja_t = C.tarjeta("tiempo_terr")
 caja_t.__enter__()
-C.card_cab("Provincias en riesgo alto por semana", "Toca una barra para cambiar la semana en toda la aplicación.",
+C.card_cab("Provincias en riesgo alto por semana", "Toca una barra para cambiar la semana consultada en toda la aplicación.",
            C.origen_prediccion(fuente))
-C.html(f'<div class="cifra-cab"><span class="grande num">{n_act}</span><span class="peq">de 24 provincias en {etq_sem}</span>{det}</div>')
+C.html(f'<div class="cifra-cab"><span class="grande num">{n_act}</span><span class="peq">de 24 provincias, semana del '
+       f'{carga.fechas_semana(h, semana)}</span>{det}</div>')
 ev_t = st.plotly_chart(viz.linea_tiempo(a, semanas, semana), width="stretch", config=CFG, on_select="rerun",
                        selection_mode="points", key=f"terr_tiempo_{semana}_{enfermedad}")
 caja_t.__exit__(None, None, None)
@@ -201,27 +340,3 @@ if pts:
     if nueva and nueva != semana:
         ss["v_semana"] = nueva
         st.rerun()
-
-# ------------------------------------------------------------------ comparación territorial (observado)
-caja_c = C.tarjeta("comp_terr")
-caja_c.__enter__()
-unidad = "tasa semanal por 100 000 hab." if DENGUE else "casos semanales"
-C.seccion("Comparación territorial", f"Últimas 104 semanas, misma escala en todas las provincias ({unidad}). "
-          "Los cortes son semanas sin dato.", C.origen("observado", "gacetas MSP"))
-if h is None:
-    C.html('<div class="vacio">No se encontró la tabla histórica (HISTORICO_PATH).</div>')
-else:
-    sugeridas = [sel] + [c for c in actual.provincia_cod if c != sel and c in en_region][:2]
-    elegidas = st.multiselect("Provincias a comparar (hasta 4)", sorted(PROVINCIAS, key=lambda c: PROVINCIAS[c][0]),
-                              default=sugeridas, max_selections=4, format_func=lambda c: PROVINCIAS[c][0], key=f"terr_comp_{sel}")
-    if elegidas:
-        st.plotly_chart(viz.multiples(h, elegidas, enfermedad, semana), width="stretch", config=CFG, key="terr_mult")
-        with st.expander("Cómo se calcula", icon=":material/info:"):
-            C.html('<div class="texto">' + (
-                "Hasta 2025-SE20: casos semanales del MSP divididos para la población INEC (rev. 2024) × 100 000. "
-                "Desde 2025-SE21 el MSP publica directamente la tasa y se usa esa cifra. Son semanas de reporte, no de inicio "
-                "de síntomas." if DENGUE else
-                "Casos semanales = diferencia entre acumulados de gacetas consecutivas (semana de reporte). Hasta 2022 la gaceta "
-                "cuenta «confirmados»; desde 2023, los códigos A270–A279, por eso los niveles no son comparables entre ambos "
-                "periodos.") + "</div>")
-caja_c.__exit__(None, None, None)

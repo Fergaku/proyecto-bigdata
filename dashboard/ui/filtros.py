@@ -38,7 +38,7 @@ def semanas_disponibles(alertas, enf: str) -> list[int]:
     return sorted(alertas.loc[alertas.enfermedad == enf, "semana_key"].unique().tolist())
 
 
-def semana(col, alertas, enf: str, etiqueta: str = ":material/calendar_month: Semana de la alerta") -> tuple[int | None, list[int]]:
+def semana(col, alertas, enf: str, etiqueta: str = ":material/calendar_month: Semana consultada") -> tuple[int | None, list[int]]:
     semanas = semanas_disponibles(alertas, enf)
     if not semanas:
         col.selectbox(etiqueta, ["Sin alertas"], disabled=True, key="w_semana_vacia")
@@ -46,8 +46,10 @@ def semana(col, alertas, enf: str, etiqueta: str = ":material/calendar_month: Se
     if ss.get("v_semana") not in semanas:
         ss["v_semana"] = semanas[-1]
     cb = persistente("w_semana", "v_semana", semanas[-1])
-    v = col.selectbox(etiqueta, semanas[::-1], key="w_semana", format_func=carga.etiqueta_semana, on_change=cb,
-                      help="Semana epidemiológica en la que se emitió la alerta; la predicción es para t+2 a t+4.")
+    h = ss.get("ctx", {}).get("historico")
+    v = col.selectbox(etiqueta, semanas[::-1], key="w_semana", format_func=lambda k: carga.semana_legible(h, k), on_change=cb,
+                      help="Semana epidemiológica (domingo a sábado, calendario del MSP) en la que se emitió el pronóstico. "
+                           "El pronóstico cubre las semanas 2, 3 y 4 posteriores.")
     return v, semanas
 
 

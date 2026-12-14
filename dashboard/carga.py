@@ -47,7 +47,8 @@ def alertas(fuente: str) -> pd.DataFrame:
 @st.cache_data
 def _historico(ruta: str, mtime: float) -> pd.DataFrame:
     cols = ["codigo_provincia", "anio_epi", "semana_epi", "fecha_inicio", "fecha_fin", "poblacion_inec",
-            "dengue_tasa_semana", "dengue_casos", "lepto_casos_semana", "lluvia_mm", "dengue_fuente_tasa", "lepto_definicion"]
+            "dengue_tasa_semana", "dengue_casos", "lepto_casos_semana", "lluvia_mm", "dengue_fuente_tasa", "lepto_definicion",
+            "lluvia_4sem_mm", "temperatura_media_c", "humedad_relativa_media_pct", "s1_agua_nueva_pct", "s1_estado"]
     h = pd.read_csv(ruta, usecols=cols, dtype={"codigo_provincia": str}, parse_dates=["fecha_inicio", "fecha_fin"])
     h["codigo_provincia"] = h.codigo_provincia.str.zfill(2)
     h["region"] = h.codigo_provincia.map(lambda c: PROVINCIAS[c][3])
@@ -58,7 +59,30 @@ def _historico(ruta: str, mtime: float) -> pd.DataFrame:
     h["dengue_casos_mapa"] = h.dengue_casos.where(~publicada, h.dengue_tasa_semana * h.poblacion_inec / 1e5)
     h["dengue_casos_estimado"] = publicada & h.dengue_tasa_semana.notna()
     h["lepto_tasa_semana"] = h.lepto_casos_semana / h.poblacion_inec * 1e5  # derivada (casos / población INEC)
+    sup = superficies()
+    h["densidad_hab_km2"] = h.poblacion_inec / h.codigo_provincia.map(sup) if sup else float("nan")  # igual que el batch
     return h.sort_values(["codigo_provincia", "fecha_inicio"])
+
+
+@st.cache_data
+def superficies() -> dict[str, float]:
+    """Superficie geodésica (km²) por provincia, la misma que usa spark/batch_integracion.py para la densidad."""
+    ruta = REPO / "data/processed/dimensions/dim_provincia_inec_dpa_2020.csv"
+    if not ruta.exists():
+        return {}
+    d = pd.read_csv(ruta, dtype={"codigo_provincia": str}, usecols=["codigo_provincia", "superficie_geodesica_calculada_km2"])
+    return dict(zip(d.codigo_provincia.str.zfill(2), d.superficie_geodesica_calculada_km2))
+
+
+def umbrales(enfermedad: str) -> dict | None:
+    """Algoritmo elegido y umbrales medio/alto del modelo de brote vigente (métricas del canal endémico)."""
+    m, _ = metricas()
+    clave = "dengue_brote" if enfermedad == "dengue" else "lepto_brote"
+    if not m or clave not in m:
+        return None
+    alg = m[clave].get("algoritmo_elegido", "rf")
+    r = m[clave].get(alg, {})
+    return {"algoritmo": alg, "medio": r.get("umbral_medio_f2"), "alto": r.get("umbral_alto_f1")}
 
 
 def historico() -> pd.DataFrame | None:
@@ -98,7 +122,9 @@ def manifiesto() -> dict | None:
 
 @st.cache_data
 def metricas() -> tuple[dict | None, str]:
-    archivos = sorted(METRICAS_DIR.glob("metricas*.json")) if METRICAS_DIR.exists() else []
+    # Prioridad a las métricas del objetivo vigente (canal endémico); dentro de cada grupo, la más reciente por nombre.
+    archivos = sorted(METRICAS_DIR.glob("metricas*.json"), key=lambda p: ("canal_endemico" in p.name, p.name)) \
+        if METRICAS_DIR.exists() else []
     if not archivos:
         return None, ""
     return json.loads(archivos[-1].read_text(encoding="utf-8")), archivos[-1].name
@@ -138,17 +164,39 @@ def geojson() -> dict:
     return gj
 
 
-def fechas_semana(h: pd.DataFrame | None, key: int) -> str:
+def _fechas(h: pd.DataFrame | None, key: int):
     if h is not None:
         f = h.loc[h.semana_key == key, ["fecha_inicio", "fecha_fin"]].head(1)
         if len(f):
-            a, b = f.iloc[0]
-            return f"{a.day} {MESES[a.month - 1]} – {b.day} {MESES[b.month - 1]} {b.year}"
-    return ""
+            return tuple(f.iloc[0])
+    return None
+
+
+def rango(a, b) -> str:
+    """«28 sep – 4 oct 2025»; con el año en ambos extremos solo si cambia."""
+    ini = f"{a.day} {MESES[a.month - 1]}" + (f" {a.year}" if a.year != b.year else "")
+    return f"{ini} – {b.day} {MESES[b.month - 1]} {b.year}"
+
+
+def fechas_semana(h: pd.DataFrame | None, key: int) -> str:
+    f = _fechas(h, key)
+    return rango(*f) if f else ""
 
 
 def etiqueta_semana(key: int) -> str:
     return f"SE{key % 100:02d} · {key // 100}"
+
+
+def semana_legible(h: pd.DataFrame | None, key: int) -> str:
+    """Fechas primero y la SE como referencia técnica: «28 sep – 4 oct 2025 · SE40»."""
+    f = fechas_semana(h, key)
+    return f"{f} · SE{key % 100:02d}" if f else etiqueta_semana(key)
+
+
+def semana_corta(h: pd.DataFrame | None, key: int) -> str:
+    """«semana del 21 sep» (para comparaciones con la semana previa)."""
+    f = _fechas(h, key)
+    return f"la semana del {f[0].day} {MESES[f[0].month - 1]}" if f else etiqueta_semana(key)
 
 
 def num(x: float, dec: int = 1) -> str:
@@ -157,14 +205,22 @@ def num(x: float, dec: int = 1) -> str:
     return s.replace(",", "§").replace(".", ",").replace("§", ".")
 
 
-def horizonte(h: pd.DataFrame | None, key: int) -> str:
-    """Semanas que cubre la predicción emitida en `key` (t+2 a t+4), con el calendario real (incluye SE53)."""
+def horizonte_claves(h: pd.DataFrame | None, key: int) -> tuple[int, int] | None:
     if h is not None:
         claves = sorted(h.semana_key.unique())
         if key in claves:
             i = claves.index(key)
             if i + 4 < len(claves):
-                a, b = claves[i + 2], claves[i + 4]
-                return (f"SE{a % 100:02d} a SE{b % 100:02d} de {b // 100}" if a // 100 == b // 100
-                        else f"SE{a % 100:02d} de {a // 100} a SE{b % 100:02d} de {b // 100}")
-    return "las semanas t+2 a t+4"
+                return claves[i + 2], claves[i + 4]
+    return None
+
+
+def horizonte(h: pd.DataFrame | None, key: int, con_se: bool = False) -> str:
+    """Semanas que cubre la predicción emitida en `key` (t+2 a t+4), en fechas del calendario epidemiológico del
+    proyecto (año del miércoles, incluye SE53): «12 oct – 1 nov 2025»."""
+    k = horizonte_claves(h, key)
+    if k:
+        a, b = _fechas(h, k[0]), _fechas(h, k[1])
+        txt = rango(a[0], b[1])
+        return f"{txt} · SE{k[0] % 100:02d}–SE{k[1] % 100:02d}" if con_se else txt
+    return "las semanas 2 a 4 siguientes"

@@ -57,7 +57,8 @@ def _rotulos(fig: go.Figure, anclas: dict | None, cods) -> None:
     fig.add_trace(go.Scattergeo(lon=[anclas[c][0] for c in cods], lat=[anclas[c][1] + 0.16 for c in cods], mode="text",
                                 text=[PROVINCIAS[c][0].replace("Santo Domingo de los Tsáchilas", "Sto. Domingo") for c in cods],
                                 textposition="top center", hoverinfo="skip", showlegend=False,
-                                textfont=dict(size=11.5, color=T.INK, family=T.FUENTE_UI)))
+                                textfont=dict(size=12, color=T.INK, family=T.FUENTE_UI, weight=600,
+                                              shadow="0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff")))
 
 
 def _contorno(fig: go.Figure, gj: dict, cod: str | None):
@@ -92,13 +93,10 @@ def mapa_riesgo(gj: dict, res: pd.DataFrame, enfermedad: str, seleccion: str | N
 
     def tip(r):
         partes = [_cab(r.cod), f"<span style='color:{T.RIESGO_INK[r.nivel]}'>{T.RIESGO_FORMA[r.nivel]} Riesgo {r.nivel}</span>"]
-        if enfermedad == "dengue":
-            if pd.notna(r.tasa_100k):
-                partes.append(f"Tasa predicha t+2 a t+4: <b>{_coma(r.tasa_100k)}</b> por 100 000 hab.")
-            if pd.notna(r.prob_brote):
-                partes.append(f"Probabilidad de riesgo alto: <b>{r.prob_brote * 100:.0f} %</b>")
-        elif pd.notna(r.prob_brote):
-            partes.append(f"Probabilidad de casos t+2 a t+4: <b>{r.prob_brote * 100:.0f} %</b>")
+        if pd.notna(r.prob_brote):
+            partes.append(f"Probabilidad de brote en las semanas 2 a 4: <b>{r.prob_brote * 100:.0f} %</b>")
+        if enfermedad == "dengue" and pd.notna(r.tasa_100k):
+            partes.append(f"Tasa estimada (modelo de regresión): {_coma(r.tasa_100k)} por 100 000 hab.")
         return "<br>".join(partes)
 
     d["tip"] = d.apply(tip, axis=1)
@@ -318,25 +316,57 @@ def linea_tiempo(a: pd.DataFrame, semanas: list[int], semana: int, nivel: str = 
     return fig
 
 
-def serie_probabilidad(a_prov: pd.DataFrame, semana: int, umbral: float | None = None, alto: int = 190) -> go.Figure:
-    """Probabilidad predicha de una provincia por semana de alerta. Si hay umbral real del modelo, se dibuja."""
+def serie_probabilidad(a_prov: pd.DataFrame, semana: int, umbrales: dict | None = None, alto: int = 190,
+                       etiquetas: dict | None = None) -> go.Figure:
+    """Probabilidad predicha de brote de una provincia por semana de emisión, con los umbrales medio y alto del modelo.
+    Solo dibuja lo que el modelo emitió hasta cada semana (nada observado después)."""
     d = a_prov.sort_values("semana_key")
-    x = [_etq(k) for k in d.semana_key]
+    x = [(etiquetas or {}).get(k, _etq(k)) for k in d.semana_key]
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=x, y=d.prob_brote * 100, mode="lines+markers", line=dict(color=T.LAVENDER_INK, width=2),
-                             marker=dict(size=4, color=T.LAVENDER_INK), hovertemplate="%{x}<br><b>%{y:.0f} %</b><extra></extra>"))
-    if umbral is not None:
-        fig.add_hline(y=umbral * 100, line=dict(color=T.RIESGO["alto"], width=1, dash="dot"))
-        fig.add_annotation(x=0, xref="paper", xanchor="left", y=umbral * 100, yanchor="bottom", showarrow=False,
-                           text=f"umbral de alerta {umbral * 100:.0f} %", font=dict(size=10.5, color=T.RIESGO_INK["alto"]))
+                             marker=dict(size=4, color=T.LAVENDER_INK),
+                             hovertemplate="Emitido la semana del %{x}<br><b>%{y:.0f} %</b> de probabilidad de brote<extra></extra>"))
+    for nombre, color in (("medio", T.RIESGO_INK["medio"]), ("alto", T.RIESGO_INK["alto"])):
+        u = (umbrales or {}).get(nombre)
+        if u is not None:
+            fig.add_hline(y=u * 100, line=dict(color=color, width=1, dash="dot"))
+            fig.add_annotation(x=1, xref="paper", xanchor="right", y=u * 100, yanchor="bottom", showarrow=False,
+                               text=f"umbral {nombre} {u * 100:.0f} %", font=dict(size=10.5, color=color))
     if semana in set(d.semana_key):
         y = float(d.loc[d.semana_key == semana, "prob_brote"].iloc[0] * 100)
-        fig.add_trace(go.Scatter(x=[_etq(semana)], y=[y], mode="markers+text", hoverinfo="skip", text=[f"{y:.0f} %"],
+        xs = (etiquetas or {}).get(semana, _etq(semana))
+        fig.add_trace(go.Scatter(x=[xs], y=[y], mode="markers+text", hoverinfo="skip", text=[f"{y:.0f} %"],
                                  textposition="top center", textfont=dict(size=12, color=T.INK, family=T.FUENTE_UI),
                                  marker=dict(size=10, color=T.LAVENDER_INK, line=dict(width=2, color="white"))))
     fig.update_layout(height=alto, showlegend=False, margin=dict(l=0, r=0, t=14, b=20), dragmode=False,
-                      xaxis=dict(type="category", tickvals=x[:: max(1, len(x) // 3)], ticks="", fixedrange=True, tickangle=0),
+                      xaxis=dict(type="category", tickvals=x[:: max(1, len(x) // 4)], ticks="", fixedrange=True, tickangle=0),
                       yaxis=dict(range=[0, 108], ticksuffix=" %", tickvals=[0, 50, 100], fixedrange=True))
+    return fig
+
+
+AMBIENTALES = [("s1_agua_nueva_pct", "Agua superficial nueva · Sentinel-1 (% del área)", "line"),
+               ("temperatura_media_c", "Temperatura media · ERA5 (°C)", "line"),
+               ("humedad_relativa_media_pct", "Humedad relativa media · ERA5 (%)", "line")]
+
+
+def series_ambientales(h: pd.DataFrame, cod: str, anios: tuple[int, int], alto: int = 520) -> go.Figure:
+    """Cuatro paneles con el mismo eje de tiempo (sin doble eje Y). Datos observados por provincia y semana."""
+    d = h[(h.codigo_provincia == cod) & h.anio_epi.between(*anios)].sort_values("fecha_inicio")
+    fig = make_subplots(rows=len(AMBIENTALES), cols=1, shared_xaxes=True, vertical_spacing=0.07,
+                        subplot_titles=[t for _, t, _ in AMBIENTALES])
+    for i, (col, _, tipo) in enumerate(AMBIENTALES, 1):
+        color = T.TURQUESA if col == "lluvia_mm" else T.TURQUESA_INK if col.startswith("s1") else T.INK_2
+        if tipo == "bar":
+            fig.add_trace(go.Bar(x=d.fecha_inicio, y=d[col], marker=dict(color=color, line=dict(width=0)),
+                                 hovertemplate="%{x|%d %b %Y}<br>%{y:.0f} mm<extra></extra>"), row=i, col=1)
+        else:
+            fig.add_trace(go.Scatter(x=d.fecha_inicio, y=d[col], mode="lines", connectgaps=False, line=dict(color=color, width=1.8),
+                                     hovertemplate="%{x|%d %b %Y}<br>%{y:.1f}<extra></extra>"), row=i, col=1)
+    fig.update_layout(height=alto, showlegend=False, bargap=0.1, hovermode="x unified", margin=dict(l=0, r=0, t=26, b=10))
+    if len(d):
+        fechas_es(fig, d.fecha_inicio.min(), d.fecha_inicio.max(), cada_meses=3 if anios[1] - anios[0] < 2 else 6)
+    for an in fig.layout.annotations:
+        an.update(x=0, xanchor="left", font=dict(size=12.5, color=T.INK, family=T.FUENTE_UI))
     return fig
 
 
@@ -600,20 +630,20 @@ def barras_pronostico(a: pd.DataFrame, seleccion: str, dengue: bool) -> go.Figur
     nombres = [PROVINCIAS[c][0].replace("Santo Domingo de los Tsáchilas", "Sto. Domingo de los Tsáchilas") for c in d.provincia_cod]
     etq = [f"<b>{n}</b>" if c == seleccion else n for n, c in zip(nombres, d.provincia_cod)]
     niveles = d.nivel_riesgo.fillna("sin dato")
-    x = d.valor if dengue else d.valor * 100
-    texto = [(_coma(v) if dengue else f"{v:.0f} %") for v in x]
+    x = d.valor * 100  # probabilidad de brote, en ambas enfermedades
+    texto = [f"{v:.0f} %" for v in x]
     fig = go.Figure(go.Bar(
         x=x, y=etq, orientation="h", text=texto, textposition="outside", cliponaxis=False,
         textfont=dict(family=T.FUENTE_UI, size=11.5, color=T.INK_2),
         marker=dict(color=[T.RIESGO[n] for n in niveles],
                     line=dict(color=[T.INK if c == seleccion else "rgba(0,0,0,0)" for c in d.provincia_cod], width=1.5)),
         customdata=[[n.capitalize()] for n in niveles],
-        hovertemplate="%{y}<br>" + ("Tasa predicha: %{x:.1f} por 100 000 hab." if dengue else "Probabilidad de casos: %{x:.0f} %")
+        hovertemplate="%{y}<br>Probabilidad de brote: %{x:.0f} %"
                       + "<br>Riesgo %{customdata[0]}<extra></extra>"))
     fig.update_layout(height=22 * len(d) + 40, margin=dict(l=0, r=48, t=4, b=28), bargap=0.3, dragmode=False,
                       xaxis=dict(fixedrange=True, showgrid=True, gridcolor="#EDEDF0", nticks=6,
-                                 ticksuffix="" if dengue else " %",
-                                 title=dict(text="por 100 000 hab. (suma t+2 a t+4)" if dengue else "probabilidad de al menos un caso",
+                                 ticksuffix=" %",
+                                 title=dict(text="probabilidad de brote en las semanas 2 a 4",
                                             font=dict(size=11, color=T.INK_MUTED))),
                       yaxis=dict(fixedrange=True, tickfont=dict(family=T.FUENTE_UI, size=12, color=T.INK_2)))
     return fig

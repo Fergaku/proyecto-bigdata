@@ -154,6 +154,13 @@ def estado_fuente(fuente: str, alertas: pd.DataFrame, k, h: pd.DataFrame | None)
                          f' · reproducción histórica</span>')
     if h is not None:
         filas.append(f'{svg("file-text", 14)}<span>Observados MSP · CHIRPS, {int(h.anio_epi.min())}–{int(h.anio_epi.max())}</span>')
+    corto = {"Alertas sintéticas": "Demo", "Sin conexión": "Sin conexión", "Conectado": "Conectado"}.get(estado, "Revisar")
+    resumen = (f"Streaming de alertas: {estado}"
+               + (f" · {k.total} mensajes" if fuente != "demo" and k is not None else "")
+               + ". Despliega la barra lateral para ver el detalle.")
+    html(f'<div class="sb-mini" title="{escape(resumen)}" aria-label="{escape(resumen)}">'
+         f'<span class="sb-mini-ico">{svg("radio-tower", 18)}<i style="background:{punto}"></i></span>'
+         f'<span class="sb-mini-txt">{escape(corto)}</span></div>')
     html(f'<div class="sb-tit">{svg("radio-tower", 15)}<span>Streaming de alertas</span></div>'
          f'<div class="sb-estado"><div class="sb-estado-linea"><i style="background:{punto}"></i><b>{estado}</b></div>'
          + "".join(f'<div class="sb-fila">{f}</div>' for f in filas) + "</div>")
@@ -163,7 +170,7 @@ def aviso_fuente(fuente: str, error: str | None = None):
     """Aviso de una línea junto al contenido PREDICHO (no se muestra en vistas solo observadas)."""
     if fuente == "demo":
         html(f'<div class="aviso-fuente">{svg("flask-conical", 16)}<div><b>Modo demostración.</b> Niveles y probabilidades '
-             'sintéticos: no provienen del modelo. Cambia la fuente en la barra lateral para ver las alertas reales.</div></div>')
+             'sintéticos, no del modelo. Para ver las alertas reales, cambia la fuente en la barra lateral.</div></div>')
     elif error:
         html(f'<div class="aviso-fuente">{svg("cloud-off", 16)}<div><b>Sin conexión con Kafka.</b> {escape(error)}</div></div>')
     else:
@@ -261,13 +268,15 @@ def franja(celdas: list[dict]):
 
 
 # ================================================================== mini-visuales (SVG en línea, datos reales)
-def puntos24(colores: list[str], titulo: str) -> str:
-    """24 puntos = 24 provincias; el color marca las que están en el nivel del indicador."""
+def puntos24(colores: list[str], titulo: str, n: int | None = None) -> str:
+    """Un punto por provincia (12 por fila); el color marca las que cumplen la condición del indicador."""
     r, paso = 4.2, 12.5
+    cols = min(12, len(colores))
+    filas = (len(colores) + 11) // 12
     circ = "".join(f'<circle cx="{6 + (i % 12) * paso:.1f}" cy="{6 + (i // 12) * paso:.1f}" r="{r}" fill="{c}"/>'
                    for i, c in enumerate(colores))
-    return (f'<svg class="mini" width="{12 * paso + 2:.0f}" height="{2 * paso + 1:.0f}" role="img" aria-label="{escape(titulo)}">'
-            f'<title>{escape(titulo)}</title>{circ}</svg>')
+    return (f'<svg class="mini" width="{cols * paso + 2:.0f}" height="{filas * paso + 1:.0f}" role="img" '
+            f'aria-label="{escape(titulo)}"><title>{escape(titulo)}</title>{circ}</svg>')
 
 
 def sparkline(valores: list[float], color: str, titulo: str, ancho: int = 120, alto: int = 28) -> str:
@@ -365,15 +374,18 @@ def anillo(pct: float, color: str, centro: str, sub: str = "", tam: int = 148) -
             f'font-family="Geist, -apple-system, sans-serif">{escape(sub)}</text></svg>')
 
 
-def ranking(filas: list[dict], columnas: list[tuple[str, str]], seleccion: str | None = None):
+def ranking(filas: list[dict], columnas: list[tuple[str, str]], seleccion: str | None = None, corte: int | None = None):
     """Tabla de lectura (no hoja de cálculo): posición, provincia, nivel con forma, barra y cifra.
-    filas: [{cod, pos, prov, nivel, barra (0–1), color, celdas{col: html}}]; columnas: [(clave, título)]."""
+    filas: [{cod, pos, prov, nivel, barra (0–1), color, celdas{col: html}}]; columnas: [(clave, título)].
+    corte: dibuja una línea tras esa posición (p. ej. las 5 prioritarias)."""
     cab = "".join(f'<th class="{"n" if k != "nivel" else ""}">{t}</th>' for k, t in columnas)
     cuerpo = []
     for f in filas:
         celdas = "".join(f'<td class="{"n" if k != "nivel" else ""}">{f["celdas"].get(k, "")}</td>' for k, _ in columnas)
         barra = f'<div class="barra"><i style="width:{max(2, f["barra"] * 100):.0f}%;background:{f["color"]}"></i></div>'
-        cuerpo.append(f'<tr class="{"sel" if f["cod"] == seleccion else ""}"><td class="pos">{f["pos"]}</td>'
+        clases = " ".join(c for c in ("sel" if f["cod"] == seleccion else "", "top" if corte and f["pos"] <= corte else "",
+                                      "corte" if corte and f["pos"] == corte else "") if c)
+        cuerpo.append(f'<tr class="{clases}"><td class="pos">{f["pos"]}</td>'
                       f'<td class="prov">{f["prov"]}</td><td style="width:22%">{barra}</td>{celdas}</tr>')
     html(f'<table class="ranking"><thead><tr><th></th><th>Provincia</th><th></th>{cab}</tr></thead>'
          f'<tbody>{"".join(cuerpo)}</tbody></table>')
@@ -440,3 +452,103 @@ def requiere_alertas(ctx: dict, semana):
 
 def espacio(px: int):
     html(f'<div style="height:{px}px"></div>')
+
+
+def nombres_resumen(nombres: list[str], max_n: int = 3) -> str:
+    """«Napo, Pastaza y Orellana» o «Napo, Pastaza, Orellana y 4 más» (sin pills)."""
+    if not nombres:
+        return ""
+    if len(nombres) <= max_n:
+        return nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + " y " + nombres[-1]
+    return ", ".join(nombres[:max_n]) + f" y {len(nombres) - max_n} más"
+
+
+def ver_lista(nombres: list[str], etiqueta: str, clave: str, max_n: int = 3):
+    """Botón terciario que abre la lista completa cuando hay más nombres de los que caben en el texto."""
+    if len(nombres) > max_n:
+        with st.popover(f"Ver las {len(nombres)} provincias", icon=":material/list:", width="content"):
+            st.markdown(f"**{etiqueta}**")
+            st.markdown("\n".join(f"{i}. {n}" for i, n in enumerate(nombres, 1)))
+
+
+def leyenda_puntos(texto: str) -> str:
+    return f'<span class="puntos-ley">{escape(texto)}</span>'
+
+
+def proposito(semana_txt: str, horizonte_txt: str):
+    """Qué es Vigía, qué anticipa y cómo leerlo. Visible en Panorama (requisito de comprensión)."""
+    hechos = [
+        ("activity", "Qué vigila", "Dengue y leptospirosis en las 24 provincias de Ecuador."),
+        ("calendar-days", "Qué anticipa", "Si una provincia superará su <b>canal endémico</b> (más casos de lo habitual "
+         "para esa semana del año) en las <b>semanas 2 a 4</b> siguientes."),
+        ("database", "Con qué datos", "Gacetas del MSP, lluvia CHIRPS, clima ERA5, agua superficial Sentinel-1 y "
+         "población INEC, por provincia y semana."),
+        ("shield-check", "Para qué sirve", "Priorizar vigilancia y prevención. No diagnostica ni reemplaza la evaluación "
+         "de los equipos de salud."),
+    ]
+    tiempo = (f'<div class="prop-tiempo"><span>Semana consultada: <b>{semana_txt}</b></span><span class="sep">·</span>'
+              f'<span>Pronóstico para: <b>{horizonte_txt}</b></span></div>') if semana_txt else ""
+    items = "".join(f'<div class="prop-item"><i>{svg(ic, 16)}</i><div><b>{t}</b><span>{d}</span></div></div>'
+                    for ic, t, d in hechos)
+    html(f'<div class="proposito"><div class="prop-cab"><div><div class="prop-tit">Vigía es un sistema de alerta '
+         f'temprana de brotes tras lluvias e inundaciones</div>{tiempo}</div></div>'
+         f'<div class="prop-items">{items}</div>'
+         '<div class="prop-glosa"><b>Brote</b>: la provincia supera su canal endémico. <b>Alerta</b>: el modelo estima '
+         'una probabilidad de brote igual o mayor a su umbral (nivel medio o alto); puede no terminar en brote. '
+         '<b>Riesgo</b> es probabilidad, no gravedad clínica.</div></div>')
+
+
+def barras_mini(valores: list[float], color: str, titulo: str, ancho: int = 96, alto: int = 26) -> str:
+    """Columnas mínimas (lluvia semanal); un hueco = semana sin dato, no cero. La última, más intensa."""
+    v = [None if x is None or pd.isna(x) else float(x) for x in valores]
+    tope = max((x for x in v if x is not None), default=0) or 1
+    n = len(v) or 1
+    paso = ancho / n
+    rects = "".join(
+        f'<rect x="{i * paso + 1:.1f}" y="{alto - max(1.5, x / tope * (alto - 2)):.1f}" width="{paso - 2:.1f}" '
+        f'height="{max(1.5, x / tope * (alto - 2)):.1f}" rx="1" fill="{color}" opacity="{1 if i == n - 1 else .55}"/>'
+        for i, x in enumerate(v) if x is not None)
+    return (f'<svg class="mini" width="{ancho}" height="{alto}" role="img" aria-label="{escape(titulo)}">'
+            f'<title>{escape(titulo)}</title>{rects}</svg>')
+
+
+def barra_apilada(partes: list[tuple[str, int, str]], total: int, unidad: str) -> str:
+    """Una barra 100 % con categorías mutuamente excluyentes y su leyenda con cifras (denominador explícito)."""
+    seg = "".join(f'<i style="flex:{n};background:{c}" title="{escape(e)}: {n} de {total} {unidad}"></i>' for e, n, c in partes)
+    ley = "".join(f'<span><b style="background:{c}"></b>{escape(e)} <em class="num">{n}</em></span>' for e, n, c in partes)
+    return f'<div class="apilada"><div class="apilada-barra">{seg}</div><div class="apilada-ley">{ley}</div></div>'
+
+
+def limite(texto: str, enlace: str = "", pagina: str = ""):
+    """Advertencia corta que cambia la interpretación del componente; enlace opcional a la explicación."""
+    with st.container(key=f"limite_{pagina or 'x'}"):
+        html(f'<div class="limite">{svg("triangle-alert", 15)}<span>{texto}</span></div>')
+        if enlace and pagina:
+            st.page_link(st.session_state["paginas"][pagina], label=enlace, icon=":material/arrow_forward:")
+
+
+def acerca_vigia():
+    """Panel bajo demanda: qué es Vigía, qué anticipa, con qué datos y cómo leer brote / alerta / riesgo."""
+    with st.popover("Acerca de Vigía", icon=":material/info:", width="stretch"):
+        filas = [("activity", "Vigila", "Dengue y leptospirosis en las 24 provincias."),
+                 ("calendar-days", "Anticipa", "Si una provincia superará su canal endémico en las semanas 2 a 4."),
+                 ("database", "Usa", "Gacetas MSP, lluvia CHIRPS, clima ERA5, agua Sentinel-1, población INEC."),
+                 ("shield-check", "Sirve para", "Priorizar vigilancia y prevención. No diagnostica.")]
+        html('<div class="acerca">' + "".join(
+            f'<div class="acerca-fila">{svg(ic, 16)}<b>{t}</b><span>{d}</span></div>' for ic, t, d in filas)
+             + '<div class="acerca-glosa"><b>Brote</b> superar el canal endémico (media + 2 DE de esa semana, 2020–2024). '
+               '<b>Alerta</b> probabilidad ≥ umbral del modelo; puede no terminar en brote. '
+               '<b>Riesgo</b> es probabilidad, no gravedad clínica.</div></div>')
+
+
+def kpi_franja(celdas: list[dict]):
+    """Indicadores en una sola franja (una tarjeta, celdas separadas por líneas), no cuatro tarjetas idénticas.
+    Celda: icono, color, etiqueta, valor, unidad, detalle (comparación), lateral (mini-serie), pie (puntos)."""
+    out = []
+    for c in celdas:
+        u = f'<small>{c.get("unidad", "")}</small>' if c.get("unidad") else ""
+        out.append(f'<div class="kfr-c"><div class="kfr-etq" style="--c:{c["color"]}">{svg(c["icono"], 16)}'
+                   f'<span>{c["etiqueta"]}</span></div><div class="kfr-fila"><div class="kfr-val num">{c["valor"]}{u}</div>'
+                   f'{c.get("lateral", "")}</div><div class="kfr-det">{c.get("detalle", "")}</div>'
+                   f'<div class="kfr-pie">{c.get("pie", "")}</div></div>')
+    html(f'<div class="kfr">{"".join(out)}</div>')

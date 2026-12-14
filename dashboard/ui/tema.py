@@ -136,7 +136,7 @@ html, body, .stApp {{ font-family: var(--ui); -webkit-font-smoothing: antialiase
 .sb-fila .mono {{ font-size: 11.5px; }}
 
 /* ================================================================ tipografía */
-.migas {{ display:inline-flex; align-items:center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--pri);
+.migas {{ display:none !important; align-items:center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--pri);
   background: var(--pri-bg); border-radius: 999px; padding: 4px 12px 4px 9px; margin-bottom: {E['md']}px; }}
 .migas svg {{ color: var(--pri); }}
 .migas b {{ color: var(--ink-2); font-weight: 500; }}
@@ -521,6 +521,93 @@ div[class*="st-key-cardnoticia"] {{ min-height: 100%; }}
   .cob-fila, .cob-eje {{ grid-template-columns: 140px 1fr 110px; }}
   .kpi-val {{ font-size: 28px; }}
 }}
+.puntos-ley {{ display:block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }}
+.proposito {{ background: var(--surface, #fff); border: 1px solid var(--line, #E5E5EA); border-radius: 14px; padding: 18px 20px; margin: 4px 0 16px 0; }}
+.prop-tit {{ font-size: 17px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }}
+.prop-tiempo {{ display:flex; flex-wrap: wrap; gap: 6px 10px; font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }}
+.prop-tiempo b {{ color: var(--ink); font-weight: 600; }}
+.prop-tiempo .sep {{ color: var(--muted); }}
+.prop-items {{ display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }}
+.prop-item {{ display:flex; gap: 10px; align-items:flex-start; }}
+.prop-item i {{ font-style: normal; display:inline-flex; color: var(--ink-2); margin-top: 2px; }}
+.prop-item > div > b {{ display:block; font-size: 13px; font-weight: 600; color: var(--ink); }}
+.prop-item > div > span {{ display:block; font-size: 13px; color: var(--ink-2); line-height: 1.45; }}
+@media (max-width: 1100px) {{ .prop-items {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+.coinc {{ display:flex; flex-direction:column; }}
+.coinc-fila {{ display:grid; grid-template-columns: 1fr 92px 92px; align-items:center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line, #E5E5EA); font-size: 13.5px; color: var(--ink); }}
+.coinc-fila.cab {{ font-size: 12px; color: var(--muted); font-weight: 500; padding-top: 0; }}
+.coinc-fila:last-child {{ border-bottom: 0; }}
+.ctx {{ display:flex; flex-direction:column; }}
+.ctx-fila {{ display:grid; grid-template-columns: minmax(180px, 1.3fr) minmax(110px, .8fr) minmax(200px, 1.6fr) 120px; align-items:center;
+  gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--ink); }}
+.ctx-fila.cab {{ font-size: 12px; color: var(--muted); font-weight: 500; padding-top: 0; }}
+.ctx-fila:last-child {{ border-bottom: 0; }}
+.ctx-val small {{ color: var(--muted); font-size: 12px; }}
+.ctx-comp {{ color: var(--ink-2); }}
+.ctx .muted {{ color: var(--muted); }}
+.sb-mini {{ display:none; }}
+.prop-glosa {{ margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }}
+.prop-glosa b {{ color: var(--ink); font-weight: 600; }}
+.kpi-ley {{ display:flex; flex-wrap: wrap; align-items:center; gap: 6px; font-size: 12px; color: var(--muted);
+  margin: 14px 20px 0 20px; padding-top: 12px; border-top: 1px solid var(--line); }}
+.kpi-ley .sep {{ width: 16px; }}
+.kpi-ley svg {{ vertical-align: middle; }}
+.kpi-sec {{ color: var(--muted); font-weight: 400; }}
+div[class*="st-key-limite_"] {{ background: #FDF3E4; border-radius: 8px; padding: 8px 10px; gap: 2px !important; margin-top: 8px; }}
+div[class*="st-key-limite_"] [data-testid="stPageLink"] a {{ padding: 0 !important; min-height: 0; margin-left: 0; }}
+div[class*="st-key-limite_"] [data-testid="stPageLink"] p {{ font-size: 13px; font-weight: 600; color: #7A4A12; }}
+.limite {{ display:flex; gap: 8px; align-items:flex-start; font-size: 13px; line-height: 1.4; color: #7A4A12;
+  margin: 0; }}
+.limite svg {{ flex: 0 0 15px; margin-top: 2px; color: #B26A12; }}
+.limite b {{ font-weight: 600; }}
+table.ranking tr.corte td {{ border-bottom: 1.5px solid var(--ink-2) !important; }}
+table.ranking tr.top td.pos {{ color: var(--ink); font-weight: 700; }}
+.apilada {{ margin-top: 6px; }}
+.apilada-barra {{ display:flex; height: 14px; border-radius: 7px; overflow:hidden; gap: 2px; }}
+.apilada-barra i {{ display:block; min-width: 6px; }}
+.apilada-ley {{ display:flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; color: var(--ink-2); }}
+.apilada-ley span {{ display:inline-flex; align-items:center; gap: 6px; }}
+.apilada-ley b {{ width: 10px; height: 10px; border-radius: 3px; display:inline-block; }}
+.apilada-ley em {{ font-style: normal; font-weight: 600; color: var(--ink); }}
+.coinc-cab {{ display:flex; align-items: baseline; gap: 8px; }}
+.coinc-cab .num {{ font-size: 34px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }}
+.coinc-cab span:last-child {{ font-size: 13.5px; color: var(--ink-2); }}
+.coinc-nombres {{ font-size: 14px; color: var(--ink); margin-top: 4px; line-height: 1.45; }}
+.cambio {{ display:flex; gap: 8px; align-items:flex-start; font-size: 14px; color: var(--ink); margin-top: 8px; }}
+.cambio svg {{ flex: 0 0 15px; margin-top: 2px; }}
+.cambio.sube svg {{ color: {T.RIESGO_INK['alto']}; }}
+.cambio.baja svg {{ color: {T.RIESGO_INK['bajo']}; }}
+.acerca {{ display:flex; flex-direction:column; gap: 10px; max-width: 420px; }}
+.acerca-fila {{ display:grid; grid-template-columns: 18px 84px 1fr; gap: 8px; align-items: start; font-size: 13.5px; color: var(--ink-2); }}
+.acerca-fila svg {{ margin-top: 2px; color: var(--ink-2); }}
+.acerca-fila b {{ color: var(--ink); font-weight: 600; }}
+.acerca-glosa {{ border-top: 1px solid var(--line); padding-top: 10px; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }}
+.acerca-glosa b {{ color: var(--ink); font-weight: 600; }}
+div[class*="st-key-cardkpis"] {{ padding: 18px 8px !important; }}
+.kfr {{ display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }}
+.kfr-c {{ padding: 0 20px; border-left: 1px solid var(--line); display:flex; flex-direction:column; gap: 4px; min-width: 0; }}
+.kfr-c:first-child {{ border-left: 0; }}
+.kfr-etq {{ display:flex; align-items:center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--ink-2); }}
+.kfr-etq svg {{ color: var(--c); flex: 0 0 16px; }}
+.kfr-fila {{ display:flex; align-items:flex-end; justify-content: space-between; gap: 8px; }}
+.kfr-val {{ font-size: 34px; line-height: 1.05; font-weight: 600; letter-spacing: -.025em; color: var(--ink); white-space: nowrap; }}
+.kfr-val small {{ font-size: 14px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: 4px; }}
+.kfr-det {{ font-size: 12.5px; color: var(--ink-2); min-height: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.kfr-pie {{ margin-top: 6px; min-height: 26px; font-size: 12px; }}
+@media (max-width: 1100px) {{ .kfr {{ grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }}
+  .kfr-c:nth-child(3) {{ border-left: 0; }} }}
+.noticia-eti {{ background: none !important; padding: 0 !important; border-radius: 0 !important; font-weight: 500 !important; font-size: 13px !important; }}
+div[class*="st-key-limite_"] [data-testid="stPageLink"] [data-testid="stIconMaterial"], div[class*="st-key-limite_"] [data-testid="stPageLink"] svg,
+div[class*="st-key-limite_"] [data-testid="stPageLink"] img, div[class*="st-key-limite_"] [data-testid="stPageLink"] a::before {{ display:none !important; }}
+/* v6 · densidad: el mapa y el ranking deben asomar en el primer viewport (1440×900) sin achicar fuentes */
+.block-container {{ padding-top: 28px !important; }}
+div[class*="st-key-filtros"] {{ padding: 14px 24px 16px 24px; gap: 6px !important; }}
+.aviso-fuente {{ padding: 9px 16px; }}
+div[class*="st-key-card_kpis"] {{ padding: 16px 8px 14px 8px !important; }}
+.kpi-ley {{ margin-top: 10px; padding-top: 9px; }}
+.kfr-pie {{ margin-top: 4px; }}
+.st-key-acciones_pagina button p, div[class*="st-key-reset_"] button p {{ white-space: nowrap; }}
+@media (max-width: 1320px) {{ .st-key-acciones_pagina button {{ padding-left: 10px !important; padding-right: 10px !important; }} }}
 </style>
 """
     if compacta:
@@ -533,8 +620,12 @@ div[class*="st-key-cardnoticia"] {{ min-height: 100%; }}
 [data-testid="stPageLink"] a {{ justify-content:center; padding: 0 !important; width: 44px; margin: 0 auto; }}
 .sb-sep {{ margin: {E['sm']}px 8px; }}
 .st-key-sb_fuente {{ padding: 8px; align-items:center; }}
-.sb-estado-linea b {{ display:none; }}
-.sb-estado {{ align-items:center; }}
+.sb-tit, .sb-estado {{ display:none !important; }}
+.sb-mini {{ display:flex; flex-direction:column; align-items:center; gap: 6px; cursor: help; }}
+.sb-mini-ico {{ position: relative; display:inline-flex; color: var(--sb-txt); }}
+.sb-mini-ico i {{ position:absolute; right: -3px; top: -2px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #fff; }}
+.sb-mini-txt {{ font-size: 10.5px; line-height: 1.15; color: var(--sb-muted); text-align:center; max-width: 52px; word-break: normal; }}
+.st-key-sb_fuente {{ width: 60px; margin-left: auto; margin-right: auto; padding: 10px 4px !important; }}
 </style>
 """
     return base

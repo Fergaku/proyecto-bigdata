@@ -75,6 +75,13 @@ def mensaje_a_filas(msg: dict) -> list[dict]:
 
     if "anio_epi" in msg:  # formato de Spark
         anio, se = msg["anio_epi"], msg["semana_epi"]
+        if "dengue_prob_brote" in msg:  # contrato v2 (14-dic-2026): probabilidad de brote según el canal endémico
+            filas = [_fila(cod, "dengue", anio, se, msg.get("dengue_prob_brote"), msg.get("dengue_nivel"),
+                           msg.get("dengue_tasa_predicha_100k"), _primero(msg, CAMPOS_CASOS["dengue"]), lluvia,
+                           {**msg, "modelo": msg.get("modelo_dengue")})]
+            filas.append(_fila(cod, "leptospirosis", anio, se, msg.get("lepto_prob_brote"), msg.get("lepto_nivel"), None,
+                               _primero(msg, CAMPOS_CASOS["leptospirosis"]), lluvia, {**msg, "modelo": msg.get("modelo_lepto")}))
+            return filas
         filas = [_fila(cod, "dengue", anio, se, msg.get("dengue_prob_alto"), msg.get("dengue_nivel"),
                        msg.get("dengue_tasa_predicha_100k"), _primero(msg, CAMPOS_CASOS["dengue"]), lluvia, msg)]
         if "lepto_prob" in msg:
@@ -174,9 +181,8 @@ def generar_demo(semanas: int = 20, anio: int = 2025, semana_final: int = 40, se
             lluvia = max(0.0, rng.gamma(2.0, 20.0 if region != "sierra" else 8.0))
             for enf, factor in (("dengue", 1.0), ("leptospirosis", 0.6)):
                 p = float(np.clip(base * factor + 0.004 * lluvia + rng.normal(0, 0.08), 0, 1))
-                nivel = "alto" if p >= 0.6 else "medio" if p >= 0.3 else "bajo"
-                if enf == "leptospirosis":
-                    nivel = "alto" if p >= 0.5 else "bajo"
+                alto, medio = (0.6, 0.3) if enf == "dengue" else (0.5, 0.3)  # umbrales ficticios de la demo
+                nivel = "alto" if p >= alto else "medio" if p >= medio else "bajo"
                 filas.append({"provincia_cod": cod, "enfermedad": enf, "anio": anio, "se": se,
                               "semana_key": anio * 100 + se, "prob_brote": round(p, 3), "nivel_riesgo": nivel,
                               "tasa_100k": round(p * 40, 1) if enf == "dengue" else None,
