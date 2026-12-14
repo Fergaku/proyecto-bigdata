@@ -245,7 +245,12 @@ def regresion(ajuste_val, validacion, entrenamiento, prueba, salida: str, result
 
 
 def clasificacion(objetivo: str, feats: list[str], base: str, clave: str, ajuste_val, validacion, entrenamiento,
-                  prueba, salida: str, resultados: dict, pliegues_=()) -> DataFrame:
+                  prueba, salida: str, resultados: dict, pliegues_=(), regla: str = "fbeta") -> DataFrame:
+    """regla = "fbeta": medio = mejor F2 y alto = mejor F1 en la validación móvil.
+    regla = "proporcion" (dengue, decisión de Pau 14-dic): en la validación 2023-2024 la prevalencia de brotes fue 58 %
+    (epidemia), así que F1/F2 se maximizaban marcando casi todo (umbrales 0,01/0,03 -> 99,6 % «alto» en prueba).
+    Con esta regla el corte de «alto» marca, en las predicciones de validación, la misma proporción de provincia-semanas
+    que la frecuencia de brotes del entrenamiento (p); «medio», el doble (2p). Solo usa entrenamiento y validación."""
     filtro = lambda d: d.filter(F.col(objetivo).isNotNull()).withColumn("y", F.col(objetivo).cast("double"))
     en = filtro(entrenamiento)
     pr = prueba.withColumn("y", F.col(objetivo).cast("double"))
@@ -279,18 +284,30 @@ def clasificacion(objetivo: str, feats: list[str], base: str, clave: str, ajuste
             met["f1_umbral_0_5"] = metricas_clasificacion(p, "prob", "y")["f1"]
             met["por_anio"] = {a: metricas_clasificacion(p.filter(F.col("anio_epi") == a), "prob", "y", u)
                                for a in (2023, 2024)}
-            evaluados.append((met, modelo.getMaxDepth()))
-        met_val, profundidad = max(evaluados, key=lambda x: x[0]["auc_pr"])
-        umbral, umbral_alto = met_val["umbral"], met_val["umbral_f1"]
+            evaluados.append((met, modelo.getMaxDepth(), p))
+        met_val, profundidad, p_val = max(evaluados, key=lambda x: x[0]["auc_pr"])
+        umbral_f2, umbral_f1 = met_val["umbral"], met_val["umbral_f1"]
+        if regla == "proporcion":
+            prev = en.agg(F.avg("y")).first()[0]
+            umbral_alto, umbral = p_val.approxQuantile("prob", [1 - prev, max(0.0, 1 - 2 * prev)], 0.0)
+            umbral_alto, umbral = round(umbral_alto, 4), round(umbral, 4)
+        else:
+            prev = None
+            umbral, umbral_alto = umbral_f2, umbral_f1
         final = candidatos[[c.getMaxDepth() for c in candidatos].index(profundidad)].copy()
         modelo = Pipeline(stages=etapas(feats) + [final]).fit(en)
         modelo.write().overwrite().save(f"{salida}/models/{clave}_{nombre}")
         col = f"prob_{clave}_{nombre}"
         p = modelo.transform(pr).withColumn(col, vector_to_array("probability")[1])
         res[nombre] = {"profundidad_elegida": profundidad, "validacion_2024": met_val,
-                       "validacion_todas": [m for m, _ in evaluados],
-                       "umbral_elegido_en_2024_f2": umbral, "umbral_alto_2024_f1": umbral_alto,
-                       "umbral_medio_f2": umbral, "umbral_alto_f1": umbral_alto,
+                       "validacion_todas": [m for m, _, _ in evaluados],
+                       "umbral_elegido_en_2024_f2": umbral_f2, "umbral_alto_2024_f1": umbral_f1,
+                       "umbral_medio_f2": umbral_f2, "umbral_alto_f1": umbral_f1,
+                       # umbrales que usan el streaming y el dashboard (según la regla)
+                       "regla_umbrales": regla, "prevalencia_entrenamiento": prev,
+                       "umbral_medio": umbral, "umbral_alto": umbral_alto,
+                       "validacion_nivel_alto": metricas_clasificacion(p_val, "prob", "y", umbral_alto),
+                       "prueba_2025_2026_nivel_medio": metricas_clasificacion(p, col, "y", umbral),
                        "prueba_2025_2026": metricas_clasificacion(p, col, "y", umbral),
                        "prueba_2025_2026_nivel_alto": metricas_clasificacion(p, col, "y", umbral_alto),
                        "prueba_2025_2026_umbral_0_5": metricas_clasificacion(p, col, "y"),
@@ -331,7 +348,7 @@ def main() -> None:
     reg = regresion(ajuste_val, validacion, entrenamiento, prueba, args.salida, resultados)
     den = clasificacion("objetivo_dengue_brote_t2_t4", DENGUE + CANAL["dengue"] + CLIMA + POBLACION, "base_dengue_brote",
                         "dengue_brote", ajuste_val, validacion, entrenamiento, prueba, args.salida, resultados,
-                        pliegues(df))
+                        pliegues(df), regla="proporcion")
     lep = clasificacion("objetivo_lepto_brote_t2_t4", LEPTO + CANAL["lepto"] + CLIMA + POBLACION, "base_lepto_brote",
                         "lepto_brote", ajuste_val, validacion, entrenamiento, prueba, args.salida, resultados,
                         pliegues(df))

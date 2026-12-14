@@ -52,8 +52,10 @@ def main() -> None:
     metricas = json.loads("\n".join(r.value for r in spark.read.text(f"{H}/models/metricas", wholetext=True).collect()))
     alg = {"dengue": args.modelo_dengue or metricas["dengue_brote"]["algoritmo_elegido"],
            "lepto": args.modelo_lepto or metricas["lepto_brote"]["algoritmo_elegido"]}
-    umbral = {e: (metricas[f"{e}_brote"][alg[e]]["umbral_medio_f2"], metricas[f"{e}_brote"][alg[e]]["umbral_alto_f1"])
-              for e in alg}
+    def _u(e):  # «umbral_medio/alto» = regla vigente; *_f2/_f1 = métricas antiguas (compatibilidad)
+        b = metricas[f"{e}_brote"][alg[e]]
+        return b.get("umbral_medio", b["umbral_medio_f2"]), b.get("umbral_alto", b["umbral_alto_f1"])
+    umbral = {e: _u(e) for e in alg}
     modo_tasa = metricas["dengue_regresion"][args.modelo_tasa].get("modo_elegido", "directo")
     m_tasa = PipelineModel.load(f"{H}/models/dengue_regresion_{args.modelo_tasa}")
     m_brote = {e: PipelineModel.load(f"{H}/models/{e}_brote_{alg[e]}") for e in alg}
